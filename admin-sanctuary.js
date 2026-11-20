@@ -1254,92 +1254,92 @@
         { id: 7, title: '08. Publicado & Medición', icon: 'fa-circle-check', color: '#10b981' }
     ];
 
-    const defaultPipelineTasks = [
+        const defaultPipelineTasks = [
         {
             id: 'task-dittmar',
             colId: 7,
-            title: 'Stefan Dittmar (GEOMAR Kiel) - Muestreo de Micro y Nanoplásticos',
-            person: 'Stefan Dittmar (Investigador PLASTRAC)',
-            tags: ['#MarYMicroplásticos', '#PLASTRAC', '#GEOMAR', '#OcéanoPacífico'],
+            title: 'Stefan Dittmar (GEOMAR Kiel) - El misterio de los nanoplásticos en el mar profundo',
+            person: 'Stefan Dittmar (Ciencia de Frontera • Ciencias Exactas)',
+            tags: ['#CienciaExacta', '#MarYMicroplásticos', '#PLASTRAC', '#GEOMAR'],
             phase: 'Etapa 16: Publicado & Medición',
-            gapAlert: 'Artículo publicado en web y portada de Newsletter #1'
+            gapAlert: 'Reportaje publicado; portada oficial del Newsletter #1'
         },
         {
             id: 'task-aravena',
             colId: 6,
-            title: 'Patrick Aravena (Binario Tech) - Saneamiento Descentralizado',
-            person: 'Patrick Aravena (Embajador BID-Femsa)',
-            tags: ['#MarYMicroplásticos', '#AguasResiduales', '#InnovaciónHídrica'],
+            title: 'Patrick Aravena (Binario Tech) - Descentralizar el agua y recuperar efluentes en minutos',
+            person: 'Patrick Aravena (Innovación & I+D Aplicada • Empresas)',
+            tags: ['#Innovación', '#AguasResiduales', '#Descentralización', '#CPI'],
             phase: 'Etapa 11: Maquetación Web & CPI',
-            gapAlert: 'Entrevista editada; preparando carrusel de impacto territorial'
+            gapAlert: 'Diagrama de flujo de proceso electroquímico listo'
         },
         {
             id: 'task-parra',
             colId: 6,
-            title: 'Ale Parra (RADA) - Termodinámica vs Incineración de Basura',
-            person: 'Ale Parra (Activista RADA)',
-            tags: ['#MarYMicroplásticos', '#JusticiaAmbiental', '#Termodinámica'],
+            title: 'Ale Parra (RADA) - Violencia digital, IA y resistencia ambiental frente al plástico',
+            person: 'Ale Parra (La Mente del Cíborg • Activismo Territorial)',
+            tags: ['#LaMenteDelCíborg', '#ViolenciaDigital', '#BasuraCero', '#RADA'],
             phase: 'Etapa 12: Adaptaciones Web (Cíborg)',
-            gapAlert: 'Transcripción con timestamps lista; integrando citas'
+            gapAlert: 'Enfoque tecnopolítico validado con timestamps'
+        },
+        {
+            id: 'task-pescadores',
+            colId: 3,
+            title: 'Pescadores Artesanales Caleta Tumbes - Registro histórico de corrientes y varazones',
+            person: 'Comunidad Pesquera (Saberes Comunitarios & Tradicionales)',
+            tags: ['#SaberesPopulares', '#PescaArtesanal', '#MemoriaViva', '#Biobío'],
+            phase: 'Etapa 4: Grabación & Diálogo de Saberes',
+            gapAlert: 'Entrevistas en terreno coordinadas con sindicato local'
         },
         {
             id: 'task-fernandez',
             colId: 2,
-            title: 'Dra. Camila Fernández (COPAS Coastal) - El Océano como Actor Político',
-            person: 'Dra. Camila Fernández',
-            tags: ['#MarYMicroplásticos', '#COPASCoastal', '#Clima'],
+            title: 'Dra. Camila Fernández (COPAS Coastal) - El Océano como Actor Geopolítico',
+            person: 'Dra. Camila Fernández (Gobernanza & Decisión Pública)',
+            tags: ['#Gobernanza', '#COPASCoastal', '#Clima', '#Tratados'],
             phase: 'Etapa 3: Preparación de Guion',
-            gapAlert: 'Pauta de 7 preguntas enviada; coordinando ventana de grabación'
+            gapAlert: 'Pauta de 7 preguntas enviada; coordinando ventana Meet'
         },
         {
             id: 'task-quinones',
             colId: 1,
             title: 'Dr. Renato Quiñones (INCAR) - ¿Cómo producir desde el mar sin destruirlo?',
-            person: 'Dr. Renato Quiñones',
-            tags: ['#MarYMicroplásticos', '#INCAR', '#Acuicultura'],
+            person: 'Dr. Renato Quiñones (Académica • Ciencias Sociales & Industria)',
+            tags: ['#Académica', '#Acuicultura', '#INCAR', '#Sustentabilidad'],
             phase: 'Etapa 4: Outreach y Coordinación',
             gapAlert: 'Correo formal preparado con one-pager institucional'
         },
         {
             id: 'task-ulloa',
             colId: 1,
-            title: 'Dr. Osvaldo Ulloa (IMO) - Fosa de Atacama a 8.000 metros',
-            person: 'Dr. Osvaldo Ulloa',
-            tags: ['#MarYMicroplásticos', '#IMO', '#FosaDeAtacama'],
+            title: 'Dr. Osvaldo Ulloa (IMO) - Exploración abisal en la Fosa de Atacama a 8.000 metros',
+            person: 'Dr. Osvaldo Ulloa (Ciencia de Frontera • Soberanía Marina)',
+            tags: ['#CienciaExacta', '#Soberanía', '#IMO', '#FosaDeAtacama'],
             phase: 'Etapa 4: Outreach y Coordinación',
-            gapAlert: 'Contacto preliminar confirmado; enviando dossier de prensa'
-        },
-        {
-            id: 'task-metodologia',
-            colId: 5,
-            title: 'Ficha Técnica: Métodos de Muestreo Fraccionado (<1 μm vs >1 mm)',
-            person: 'Equipo Científico CIT',
-            tags: ['#MarYMicroplásticos', '#Metodología', '#Nanoplásticos'],
-            phase: 'Etapa 10: Fact-Check y Fuentes',
-            gapAlert: 'Verificando límites de retención de filtros de laboratorio'
+            gapAlert: 'Contacto preliminar confirmado; enviando dossier'
         },
         {
             id: 'task-regulatorio',
-            colId: 4,
-            title: 'Análisis Jurídico-Territorial: Ley REP y Falsas Soluciones',
-            person: 'Equipo Editorial & Defensores',
-            tags: ['#MarYMicroplásticos', '#LeyREP', '#BasuraCero'],
-            phase: 'Etapa 8: Limpieza y Citas',
-            gapAlert: 'Sintetizando citas de tratados internacionales y COP'
+            colId: 5,
+            title: 'Marco Regulatorio: Ley PUSU, plásticos certificados y gobernanza costera',
+            person: 'Equipo Jurídico-Editorial (Gobernanza & Ley)',
+            tags: ['#Gobernanza', '#LeyPUSU', '#LeyREP', '#PolíticasPúblicas'],
+            phase: 'Etapa 10: Fact-Check y Fuentes',
+            gapAlert: 'Comparativa de estándares de toxicidad y convenios globales'
         }
     ];
 
     function getStoredPipelineTasks() {
-        const local = localStorage.getItem('cit_pipeline_tasks');
+        const local = localStorage.getItem('cit_pipeline_tasks_v2');
         if (local) {
             try { return JSON.parse(local); } catch(e) { console.error(e); }
         }
-        localStorage.setItem('cit_pipeline_tasks', JSON.stringify(defaultPipelineTasks));
+        localStorage.setItem('cit_pipeline_tasks_v2', JSON.stringify(defaultPipelineTasks));
         return defaultPipelineTasks;
     }
 
     function savePipelineTasks(tasks) {
-        localStorage.setItem('cit_pipeline_tasks', JSON.stringify(tasks));
+        localStorage.setItem('cit_pipeline_tasks_v2', JSON.stringify(tasks));
     }
 
     function renderPipelineView() {
@@ -1449,7 +1449,7 @@
 
     function resetPipelineToDefault() {
         if (!confirm('¿Restablecer el pipeline con las 8 iniciativas oficiales de la Edición #1?')) return;
-        localStorage.setItem('cit_pipeline_tasks', JSON.stringify(defaultPipelineTasks));
+        localStorage.setItem('cit_pipeline_tasks_v2', JSON.stringify(defaultPipelineTasks));
         renderPipelineView();
     }
 

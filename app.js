@@ -987,13 +987,18 @@ const resources = [
 const initialBlogPosts = [
     {
         id: 'art-microplasticos-geomar',
-        slug: 'microplasticos-geomar-stefan-dittmar',
+        slug: 'stefan-dittmar-nanoplasticos-geomar',
+        editorialNature: 'ciencia_exacta',
+        editorialNatureLabel: { 
+            es: 'CIENCIA DE FRONTERA • CIENCIAS EXACTAS', 
+            en: 'FRONTIER SCIENCE • EXACT SCIENCES' 
+        },
+        tagClass: 'cyan-tag',
         category: 'oceanos',
-        categoryName: { es: '#MarYMicroplásticos • GEOMAR PLASTRAC', en: '#MarYMicroplastics • GEOMAR PLASTRAC' },
-        tagClass: 'yellow-tag',
+        categoryName: { es: 'OCÉANOS & NANOPLÁSTICOS', en: 'OCEANS & NANOPLASTICS' },
         title: { 
-            es: 'Invasores Invisibles: El Viaje de los Micro y Nanoplásticos en el Océano Profundo #MarYMicroplásticos', 
-            en: 'Invisible Invaders: The Journey of Micro and Nanoplastics in the Deep Ocean #MarYMicroplastics' 
+            es: 'El misterio de los nanoplásticos en el mar profundo: Stefan Dittmar y el proyecto PLASTRAC', 
+            en: 'The Mystery of Deep-Sea Nanoplastics: Stefan Dittmar and the PLASTRAC Project' 
         },
         author: 'Stefan Dittmar & Equipo Ciencia i Territorio',
         authorAvatar: 'assets/nicolas_clean.jpg',
@@ -1008,7 +1013,7 @@ const initialBlogPosts = [
         content: { 
             es: `<p class="lead-text">La presencia de partículas plásticas en los ecosistemas marinos ha superado con creces la imagen de las islas de basura superficiales. Hoy la ciencia oceánica de frontera enfrenta una amenaza mucho más insidiosa: la fragmentación de polímeros en microplásticos (&lt;5 mm) y nanoplásticos (&lt;1 μm), capaces de viajar miles de kilómetros y descender hacia las fosas oceánicas más profundas del planeta.</p>
             
-            <div class="natgeo-quote" style="background:#f8fafc; border-left:4px solid var(--natgeo-yellow); padding:1.2rem; margin:1.5rem 0;">
+            <div class="natgeo-quote" style="background:#f8fafc; border-left:4px solid #0284c7; padding:1.2rem; margin:1.5rem 0;">
                 <strong style="color:#0f172a; display:block; margin-bottom:0.4rem;">Diálogo con Stefan Dittmar (GEOMAR Helmholtz, Kiel):</strong>
                 <em>"En la comunidad científica somos muy conscientes de la complejidad. Los microplásticos están prácticamente en todas partes. El problema técnico fundamental hoy es el muestreo: para partículas grandes necesitas filtrar volúmenes inmensos de agua; para partículas nanométricas, el desafío es retenerlas sin destruirlas ni contaminar la muestra con el propio instrumental plástico de laboratorio."</em>
             </div>
@@ -1017,7 +1022,7 @@ const initialBlogPosts = [
             <p>Dentro del proyecto PLASTRAC en GEOMAR, el foco central está puesto en la metodología de toma de muestras. Trabajar con fracciones de distinto tamaño es indispensable porque la física del transporte marino opera a escalas dispares: las partículas mayores de 1 milímetro flotan o son consumidas por macrofauna; las partículas submicrométricas interactúan con la microbiota marina, adsorben metales pesados y son transportadas mediante agregados orgánicos ('nieve marina') hacia el lecho abisal.</p>
 
             <div style="background:rgba(14,165,233,0.08); border:1px solid #0ea5e9; border-radius:8px; padding:1.2rem; margin:1.5rem 0;">
-                <h4 style="color:#0284c7; margin-bottom:0.5rem;"><i class="fa-solid fa-microscope"></i> Cajas de Conceptos Clave #MarYMicroplásticos</h4>
+                <h4 style="color:#0284c7; margin-bottom:0.5rem;"><i class="fa-solid fa-microscope"></i> Cajas de Conceptos Clave</h4>
                 <ul style="margin:0; padding-left:1.2rem; line-height:1.7; color:#334155;">
                     <li><strong>Microplásticos (1 μm – 5 mm):</strong> Procedentes de fibras sintéticas textiles, desgaste de neumáticos y degradación de envases primarios.</li>
                     <li><strong>Nanoplásticos (&lt; 1 μm):</strong> Invisibles al microscopio óptico convencional, con capacidad de permear membranas biológicas y acumularse en tejidos orgánicos.</li>
@@ -1027,29 +1032,35 @@ const initialBlogPosts = [
 
             <p>Para Dittmar, existe además una correlación directa con la crisis climática: el calentamiento de las columnas de agua altera la estratificación oceánica y la velocidad de decantación. Sin normativas internacionales que obliguen a la reducción drástica de la producción de plásticos vírgenes, las tecnologías de limpieza superficial resultan meros paliativos cosméticos frente a un volumen que se acumula en las profundidades por siglos.</p>
             
-            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Hashtags temáticos: 
-                <span style="color:#0284c7;">#MarYMicroplásticos #PLASTRAC #GEOMAR #Nanoplásticos #OcéanoPacífico #CienciaYTerritorio #CienciaAbierta</span>
-            </p>`, 
+            <div style="background:#f1f5f9; border-radius:6px; padding:0.8rem 1rem; margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+                <span style="font-size:0.8rem; font-weight:700; color:#475569;"><i class="fa-solid fa-tags text-cyan"></i> Descriptores temáticos:</span>
+                <span style="color:#0284c7; font-size:0.85rem; font-weight:600;">#MarYMicroplásticos #PLASTRAC #GEOMAR #Nanoplásticos #OcéanoPacífico #CienciaYTerritorio #CienciaAbierta</span>
+            </div>`, 
             en: `<p class="lead-text">Plastic pollution in marine ecosystems has evolved far beyond surface garbage patches. Today, cutting-edge ocean science confronts a much more insidious threat: the fragmentation of polymers into microplastics (&lt;5 mm) and nanoplastics (&lt;1 μm), capable of traversing thousands of nautical miles and descending into the deepest ocean trenches on Earth.</p>
-            <div class="natgeo-quote" style="background:#f8fafc; border-left:4px solid var(--natgeo-yellow); padding:1.2rem; margin:1.5rem 0;">
+            <div class="natgeo-quote" style="background:#f8fafc; border-left:4px solid #0284c7; padding:1.2rem; margin:1.5rem 0;">
                 <strong style="color:#0f172a; display:block; margin-bottom:0.4rem;">Dialogue with Stefan Dittmar (GEOMAR Helmholtz, Kiel):</strong>
                 <em>"Wherever you look in the environment, you find microplastics. The critical challenge is sampling: detecting large particles requires filtering immense volumes of water; for nanoplastics, retention and contamination prevention during collection is the true barrier."</em>
             </div>
             <p>Within the PLASTRAC project at GEOMAR, our efforts center on fractionated sampling across vertical water columns to understand deep-sea sedimentation and toxicological vectors in food webs.</p>
-            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Topic hashtags: 
-                <span style="color:#0284c7;">#MarYMicroplastics #PLASTRAC #GEOMAR #Nanoplastics #PacificOcean #OpenScience</span>
-            </p>` 
+            <div style="background:#f1f5f9; border-radius:6px; padding:0.8rem 1rem; margin-top:1.5rem;">
+                <span style="color:#0284c7; font-size:0.85rem; font-weight:600;">#MarYMicroplastics #PLASTRAC #GEOMAR #Nanoplastics #PacificOcean #OpenScience</span>
+            </div>` 
         }
     },
     {
         id: 'art-agua-aravena',
-        slug: 'saneamiento-descentralizado-patrick-aravena',
+        slug: 'patrick-aravena-descentralizar-agua',
+        editorialNature: 'empresa_innovacion',
+        editorialNatureLabel: { 
+            es: 'INNOVACIÓN & I+D APLICADA • EMPRESAS', 
+            en: 'APPLIED R&D & INNOVATION • ENTERPRISE' 
+        },
+        tagClass: 'green-tag',
         category: 'territorios',
-        categoryName: { es: '#MarYMicroplásticos • TECNOLOGÍA & AGUA', en: '#MarYMicroplastics • TECH & WATER' },
-        tagClass: 'blue-tag',
+        categoryName: { es: 'TECNOLOGÍA & AGUA', en: 'TECH & WATER' },
         title: { 
-            es: 'Romper el Paradigma de 1950: Saneamiento Descentralizado y Rescate de Aguas Residuales #MarYMicroplásticos', 
-            en: 'Breaking the 1950s Paradigm: Decentralized Sanitation and Wastewater Recovery #MarYMicroplastics' 
+            es: 'Descentralizar el agua: Patrick Aravena y la tecnología para recuperar efluentes en minutos', 
+            en: 'Decentralizing Water: Patrick Aravena and Clean Technology to Recover Effluents in Minutes' 
         },
         author: 'Patrick Aravena P. & Daniel Santander',
         authorAvatar: 'assets/daniel_clean.jpg',
@@ -1064,7 +1075,7 @@ const initialBlogPosts = [
         content: { 
             es: `<p class="lead-text">La escasez hídrica en Chile no es solo un fenómeno de sequía meteorológica; es el resultado de un modelo de infraestructura obsoleto. Durante décadas, el saneamiento ha descansado en megaobras civiles centralizadas con enormes lagunas de estabilización bioquímica que tardan un promedio de 10 horas en tratar un metro cúbico de agua, dejando a las zonas periurbanas y rurales desamparadas y permitiendo que miles de toneladas de efluentes sin tratar lleguen a estuarios y costas.</p>
 
-            <div class="natgeo-quote" style="background:#f8fafc; border-left:4px solid #0ea5e9; padding:1.2rem; margin:1.5rem 0;">
+            <div class="natgeo-quote" style="background:#f8fafc; border-left:4px solid #10b981; padding:1.2rem; margin:1.5rem 0;">
                 <strong style="color:#0f172a; display:block; margin-bottom:0.4rem;">Patrick Aravena (Binario Tech / Embajador Premios BID-Femsa):</strong>
                 <em>"En Binario Tech desarrollamos Reiniger para transformar una planta de tratamiento desde una 'obra de construcción perpetua' a un 'producto tecnológico plug-and-play'. Mediante electrocoagulación integrada y oxidación avanzada con ozono, desarmamos los contaminantes a nivel molecular y los aglomeramos eléctricamente en minutos. Lo que antes demandaba piscinas de hectáreas enteras, hoy ocurre en una celda compacta."</em>
             </div>
@@ -1077,68 +1088,83 @@ const initialBlogPosts = [
                 <p style="margin:0; color:#334155; line-height:1.6;">Hoy los fondos de ciencia en Chile evalúan a los investigadores por la cantidad de papers publicados en revistas extranjeras. La evolución ineludible es medir el éxito por <strong>'Problemas Resueltos en el Territorio'</strong>. El Estado chileno debe convertirse en el primer comprador de tecnologías limpias locales a través de la Compra Pública de Innovación, resolviendo la emergencia hídrica comunal sin depender de corporaciones foráneas.</p>
             </div>
 
-            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Hashtags temáticos: 
-                <span style="color:#0284c7;">#MarYMicroplásticos #AguasResiduales #InnovaciónHídrica #SaneamientoDescentralizado #BinarioTech #CienciaYTerritorio</span>
-            </p>`, 
+            <div style="background:#f1f5f9; border-radius:6px; padding:0.8rem 1rem; margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+                <span style="font-size:0.8rem; font-weight:700; color:#475569;"><i class="fa-solid fa-tags text-green"></i> Descriptores temáticos:</span>
+                <span style="color:#059669; font-size:0.85rem; font-weight:600;">#MarYMicroplásticos #AguasResiduales #InnovaciónHídrica #SaneamientoDescentralizado #BinarioTech #CienciaYTerritorio</span>
+            </div>`, 
             en: `<p class="lead-text">Water scarcity in Chile is intimately tied to outdated sanitation paradigms. Conventional treatment plants require 10 hours of biological retention and massive civil engineering, leaving rural basins vulnerable and discharging microplastics and untreated runoffs directly into coastal rivers.</p>
             <p>Patrick Aravena and Binario Tech created Reiniger: a plug-and-play electrochemical system combining electrocoagulation and ozone, reducing retention times to minutes while capturing microfibers and industrial pollutants before they enter the marine ecosystem.</p>
-            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Topic hashtags: 
-                <span style="color:#0284c7;">#MarYMicroplastics #Wastewater #DecentralizedSanitation #CleanTech #TerritorialImpact</span>
-            </p>` 
+            <div style="background:#f1f5f9; border-radius:6px; padding:0.8rem 1rem; margin-top:1.5rem;">
+                <span style="color:#059669; font-size:0.85rem; font-weight:600;">#MarYMicroplastics #Wastewater #DecentralizedSanitation #CleanTech #TerritorialImpact</span>
+            </div>` 
         }
     },
     {
         id: 'art-residuos-parra',
-        slug: 'termodinamica-incineracion-ale-parra',
-        category: 'comunidad',
-        categoryName: { es: '#MarYMicroplásticos • JUSTICIA AMBIENTAL', en: '#MarYMicroplastics • ENVIRONMENTAL JUSTICE' },
+        slug: 'ale-parra-violencia-digital-ciborg',
+        editorialNature: 'mente_ciborg',
+        editorialNatureLabel: { 
+            es: 'LA MENTE DEL CÍBORG • ACTIVISMO & TECNOPOLÍTICA', 
+            en: 'THE CYBORG MIND • ACTIVISM & TECHNOPOLITICS' 
+        },
         tagClass: 'purple-tag',
+        category: 'ciborg',
+        categoryName: { es: 'TECNOPOLÍTICA & IA', en: 'TECHNOPOLITICS & AI' },
         title: { 
-            es: 'Termodinámica contra la Incineración: Por Qué Quemar Basura Viola la Física y Destruye el Mar #MarYMicroplásticos', 
-            en: 'Thermodynamics Against Incineration: Why Burning Waste Violates Physics and Destroys the Sea #MarYMicroplastics' 
+            es: 'Violencia digital, IA y resistencia ambiental: Ale Parra en La Mente del Cíborg', 
+            en: 'Digital Violence, AI and Environmental Resistance: Ale Parra on The Cyborg Mind' 
         },
         author: 'Ale Parra & La Mente del Cíborg',
         authorAvatar: 'assets/rienzi_clean.jpg',
         date: '15 Nov 2026',
         readTime: '11 min lectura',
         img: 'assets/ciborg_spectrogram.jpg',
-        quote: 'La primera ley de la termodinámica es ley natural irrefutable: la materia no se destruye, solo se transforma. Quemar plástico en una planta incineradora genera cenizas volantes y nanorresiduos que caen en las cuencas y envenenan el océano.',
+        quote: 'Cuando el debate ambiental amenaza intereses industriales, la disputa se traslada al plano informacional: se usan redes sociales, campañas coordinadas y piezas generadas con IA para erosionar reputaciones y aislar a activistas territoriales.',
         excerpt: { 
-            es: 'Ale Parra (Red de Acción por los Derechos Ambientales - RADA) desmonta el mito industrial de la valorización energética de residuos plásticos, analizando el racismo ambiental y las leyes físicas que condenan la incineración.', 
-            en: 'Ale Parra (RADA) exposes the industrial myth of waste-to-energy plastic incineration, discussing environmental racism and the thermodynamic laws that doom incineration models.' 
+            es: 'Ale Parra (Red de Acción por los Derechos Ambientales - RADA) analiza la violencia digital como infraestructura de disciplinamiento, la oposición a la incineración de basura y cómo sostener una organización frente a campañas automatizadas.', 
+            en: 'Ale Parra (RADA) examines digital violence as disciplining infrastructure, opposition to waste incineration, and how grassroots movements resist automated disinformation campaigns.' 
         },
         content: { 
-            es: `<p class="lead-text">En el discurso corporativo contemporáneo, la incineración de basura y el llamado 'reciclaje químico' se presentan con frecuencia como fórmulas milagrosas de economía circular. Sin embargo, confrontadas con las leyes más elementales de la física, estas propuestas revelan su verdadera naturaleza: mecanismos para acelerar la extracción de hidrocarburos trasladando la contaminación sólida hacia la atmósfera y los ecosistemas hídricos.</p>
+            es: `<p class="lead-text">En la intersección entre ecología y tecnología, los conflictos territoriales ya no se libran únicamente en audiencias públicas o cortes ambientales. Cuando los intereses corporativos de la industria del plástico y la incineración se ven amenazados por la evidencia científica y la movilización popular, la ofensiva muta hacia el ecosistema digital: campañas coordinadas de desprestigio, perfiles falsos y piezas audiovisuales manipuladas con Inteligencia Artificial.</p>
 
             <div class="natgeo-quote" style="background:#f8fafc; border-left:4px solid #8b5cf6; padding:1.2rem; margin:1.5rem 0;">
                 <strong style="color:#0f172a; display:block; margin-bottom:0.4rem;">Diálogo con Ale Parra (RADA / La Mente del Cíborg):</strong>
-                <em>"La primera ley de la termodinámica nos enseña que nada se crea ni desaparece en el universo; todo se transforma. Cuando incineras un kilo de plástico o basura, no lo haces desaparecer: lo conviertes en gases de efecto invernadero, furanos, dioxinas y cenizas cargadas de metales pesados. Los filtros magnéticos capturan parte de las partículas, pero generan un residuo altamente tóxico que termina en vertederos de zonas de sacrificio, filtrándose inexorablemente a las napas y al mar."</em>
+                <em>"La violencia digital opera como una infraestructura invisible que busca expulsarte del debate público. Cuando circularon imágenes y videos alterados con IA para vincularme falsamente a figuras políticas y desacreditar el trabajo de RADA, entendí que las redes sociales no son simples canales neutrales: son el campo de batalla donde el capital extractivo intenta quebrar la salud mental y la credibilidad de los defensores."</em>
             </div>
 
-            <h3 style="font-family:var(--font-heading); margin-top:1.8rem;">Zonas de Sacrificio y Racismo Ambiental</h3>
-            <p>Parra expone cómo la localización geográfica de estas infraestructuras replica patrones históricos de racismo ambiental: documentos desclasificados en California y casos en América Latina demuestran que las plantas de combustión y desecho se instalan deliberadamente en comunidades con menor capital político y vulnerabilidad socioeconómica.</p>
+            <h3 style="font-family:var(--font-heading); margin-top:1.8rem;">La Disputa Informacional y el Negocio de la Basura</h3>
+            <p>Parra detalla la larga lucha contra el proyecto de incineración WTE Araucanía y las trampas de la Ley de Plásticos de un Solo Uso (PUSU): bajo la fachada de 'plásticos compostables' o 'reciclaje químico', la industria desplaza la contaminación mientras promueve tecnologías de combustión que violan la primera ley de la termodinámica, transformando desechos sólidos en dioxinas, furanos y cenizas tóxicas.</p>
 
-            <p>Asimismo, los bioplásticos y plásticos 'compostables' suelen operar como distractores: requieren condiciones industriales de temperatura y presión para degradarse que no existen en el océano, comportándose en el agua salada exactamente como un polímero derivado del petróleo que fragmenta en micropartículas tróficas.</p>
+            <div style="background:rgba(139,92,246,0.08); border:1px solid #8b5cf6; border-radius:8px; padding:1.2rem; margin:1.5rem 0;">
+                <h4 style="color:#7c3aed; margin-bottom:0.5rem;"><i class="fa-solid fa-shield-halved"></i> Estrategias de Autocuidado y Resistencia Cíborg</h4>
+                <p style="margin:0; color:#334155; line-height:1.6;">Frente a la automatización del acoso, la respuesta de RADA y la Alianza Basura Cero no ha sido el aislamiento, sino la construcción de <strong>redes de cuidado territorial e informacional</strong>: protocolos de verificación colectiva, archivo descentralizado de evidencia, blindaje digital y el retorno a las asambleas comunitarias donde el algoritmo no puede distorsionar la verdad.</p>
+            </div>
 
-            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Hashtags temáticos: 
-                <span style="color:#0284c7;">#MarYMicroplásticos #BasuraCero #Termodinámica #RADA #JusticiaAmbiental #LaMenteDelCíborg #EconomíaCircular</span>
-            </p>`, 
-            en: `<p class="lead-text">Incineration and chemical recycling are often promoted as green magic bullets. Yet under the first law of thermodynamics, matter is never destroyed: burning plastic merely disperses toxic dioxins, furans and heavy-metal fly ashes into the atmosphere and coastal watersheds.</p>
-            <p>Environmental activist Ale Parra (RADA) explains the physical principles, debunking industrial false solutions like pseudo-compostable bioplastics and shedding light on environmental racism in sacrificed territories.</p>
-            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Topic hashtags: 
-                <span style="color:#0284c7;">#MarYMicroplastics #ZeroWaste #Thermodynamics #EnvironmentalJustice #CyborgMind</span>
-            </p>` 
+            <div style="background:#f1f5f9; border-radius:6px; padding:0.8rem 1rem; margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+                <span style="font-size:0.8rem; font-weight:700; color:#475569;"><i class="fa-solid fa-tags text-purple"></i> Descriptores temáticos:</span>
+                <span style="color:#7c3aed; font-size:0.85rem; font-weight:600;">#LaMenteDelCíborg #ViolenciaDigital #BasuraCero #RADA #JusticiaAmbiental #MarYMicroplásticos #Tecnopolítica</span>
+            </div>`, 
+            en: `<p class="lead-text">At the crossroads of ecology and technology, environmental disputes are increasingly weaponized in digital spheres. When corporate interests in plastic production and waste incineration face public scrutiny, pushback transforms into automated harassment campaigns, coordinated trolling and AI-generated disinformation.</p>
+            <p>Ale Parra (RADA) discusses surviving digital violence, combating corporate greenwashing in Chile, and building grassroots technopolitical resilience to protect both communities and ecosystems.</p>
+            <div style="background:#f1f5f9; border-radius:6px; padding:0.8rem 1rem; margin-top:1.5rem;">
+                <span style="color:#7c3aed; font-size:0.85rem; font-weight:600;">#CyborgMind #DigitalViolence #ZeroWaste #EnvironmentalJustice #Technopolitics</span>
+            </div>` 
         }
     },
     {
         id: 'art-oceanos-chile',
         slug: 'soberania-marina-oceanos-chile',
+        editorialNature: 'gobernanza_soberania',
+        editorialNatureLabel: { 
+            es: 'SOBERANÍA & GOBERNANZA PÚBLICA', 
+            en: 'SOVEREIGNTY & PUBLIC GOVERNANCE' 
+        },
+        tagClass: 'yellow-tag',
         category: 'oceanos',
-        categoryName: { es: '#MarYMicroplásticos • SOBERANÍA MARINA', en: '#MarYMicroplastics • MARINE SOVEREIGNTY' },
-        tagClass: 'cyan-tag',
+        categoryName: { es: 'SOBERANÍA MARINA & POLÍTICA', en: 'MARINE SOVEREIGNTY & POLICY' },
         title: { 
-            es: 'El Océano como Termómetro del Clima y Soberanía Científica desde Chile #MarYMicroplásticos', 
-            en: 'The Ocean as a Climate Thermometer and Scientific Sovereignty from Chile #MarYMicroplastics' 
+            es: 'El océano como soberanía y termómetro del clima: Tres pioneros de la ciencia marina en Chile', 
+            en: 'The Ocean as Sovereignty and Climate Thermometer: Three Pioneers of Marine Science in Chile' 
         },
         author: 'Equipo Editorial Ciencia i Territorio',
         authorAvatar: 'assets/daniel_clean.jpg',
@@ -1169,20 +1195,21 @@ const initialBlogPosts = [
                 </div>
             </div>
 
-            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Hashtags temáticos: 
-                <span style="color:#0284c7;">#MarYMicroplásticos #COPASCoastal #INCAR #IMO #FosaDeAtacama #SoberaníaCientífica #ChileMarítimo</span>
-            </p>`, 
+            <div style="background:#f1f5f9; border-radius:6px; padding:0.8rem 1rem; margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+                <span style="font-size:0.8rem; font-weight:700; color:#475569;"><i class="fa-solid fa-tags text-yellow"></i> Descriptores temáticos:</span>
+                <span style="color:#0284c7; font-size:0.85rem; font-weight:600;">#MarYMicroplásticos #COPASCoastal #INCAR #IMO #FosaDeAtacama #SoberaníaCientífica #ChileMarítimo</span>
+            </div>`, 
             en: `<p class="lead-text">Chile is fundamentally a maritime territory. From Patagonian fjords to the abyssal depth of the Atacama Trench, the South Pacific serves as the global climate thermometer and ultimate sink for human pollutants.</p>
             <p>Our first research series features three pioneers of Chilean oceanography: Dr. Camila Fernández (COPAS Coastal), Dr. Renato Quiñones (INCAR), and Dr. Osvaldo Ulloa (Millennium Institute of Oceanography - IMO), setting the roadmap for marine governance and autonomous scientific exploration.</p>
-            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Topic hashtags: 
-                <span style="color:#0284c7;">#MarYMicroplastics #COPASCoastal #INCAR #IMO #AtacamaTrench #MarineSovereignty</span>
-            </p>` 
+            <div style="background:#f1f5f9; border-radius:6px; padding:0.8rem 1rem; margin-top:1.5rem;">
+                <span style="color:#0284c7; font-size:0.85rem; font-weight:600;">#MarYMicroplastics #COPASCoastal #INCAR #IMO #AtacamaTrench #MarineSovereignty</span>
+            </div>` 
         }
     }
 ];
 
 // Sincronización de artículos con LocalStorage para el Panel de Administrador
-const CIT_POSTS_VERSION = 'v3_slugs_mar_microplasticos';
+const CIT_POSTS_VERSION = 'v4_editorial_taxonomy_methodology';
 const currentSavedVersion = localStorage.getItem('cit_posts_version');
 let storedBlogPosts = localStorage.getItem('cit_blog_posts');
 
