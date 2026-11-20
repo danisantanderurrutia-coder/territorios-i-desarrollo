@@ -417,213 +417,341 @@ const newsletterPages = [
         pageNumber: 1,
         content: {
             es: `
-                <div class="newsletter-page-slide">
-                    <span class="badge-tag yellow-tag mb-1"><span class="yellow-box" style="width:10px; height:14px; display:inline-block; vertical-align:middle;"></span> EDITORIAL & DOSSIER PRINCIPAL • PÁGINA 1 DE 3</span>
-                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Mar y Microplásticos: La Invasión Invisible en el Pacífico Sur #MarYMicroplásticos</h1>
-                    <div class="newsletter-meta mb-3" style="font-size:0.88rem; color:#666; font-family:var(--font-ui);">
-                        <span><i class="fa-regular fa-calendar"></i> Edición #1 • Noviembre 2026</span> • 
-                        <span><i class="fa-solid fa-book-open"></i> Revista Digital Ciencia y Territorio</span> • 
-                        <span style="color:#0284c7; font-weight:600;">#MarYMicroplásticos</span>
-                    </div>
+<div class="newsletter-editorial-dispatch">
+    <!-- MASTHEAD PERIODÍSTICO AUTÉNTICO -->
+    <header class="newsletter-masthead">
+        <div class="newsletter-masthead-topline">
+            <span><i class="fa-solid fa-water text-cyan"></i> BOLETÍN DIGITAL DE CIENCIA & TERRITORIO</span>
+            <span>EDICIÓN #1 • NOVIEMBRE 2026</span>
+            <span><i class="fa-regular fa-clock"></i> 6 MIN DE LECTURA</span>
+        </div>
 
-                    <!-- CARTA EDITORIAL DE LA REVISTA -->
-                    <div class="natgeo-quote" style="background:#f4f4f0; border-left:5px solid var(--natgeo-yellow); padding:1.5rem; border-radius:4px; margin-bottom:1.5rem;">
-                        <h4 style="font-family:var(--font-heading); font-size:1.1rem; color:#111; margin-bottom:0.4rem;"><i class="fa-solid fa-quote-left text-cyan"></i> Carta del Equipo Editorial</h4>
-                        <p style="font-family:var(--font-editorial); font-size:0.98rem; color:#333; line-height:1.6; font-style:italic;">
-                            "La basura plástica más devastadora no es la que flota en la superficie, sino las billones de partículas invisibles que se fragmentan, descienden por las columnas de agua e ingresan a las cadenas tróficas de nuestras comunidades costeras. Bienvenidos al primer número oficial de El Eco del Territorio: un esfuerzo por conectar la ciencia oceánica más rigurosa con la defensa territorial, sin muros de pago ni concesiones corporativas."
-                        </p>
-                    </div>
+        <h1 class="newsletter-masthead-title">EL ECO DEL TERRITORIO</h1>
+        <p class="newsletter-masthead-subtitle">Dossier Mensual: Mar y Microplásticos — El Viaje Invisible en el Pacífico Sur</p>
 
-                    <img src="assets/ocean.jpg" style="width:100%; height:320px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
-                    
-                    <h3 style="font-family:var(--font-heading); font-size:1.4rem; color:#111; margin-bottom:0.75rem;">1. El Enigma de los Nanoplásticos: Diálogo con GEOMAR (Kiel)</h3>
-                    <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
-                        En esta primera entrega conversamos en profundidad con <strong>Stefan Dittmar</strong>, investigador del prestigioso <em>Centro GEOMAR Helmholtz de Investigación Oceánica Kiel (Alemania)</em> y miembro del proyecto internacional <strong>PLASTRAC</strong>. La conclusión de la oceanografía moderna es categórica: el problema técnico fundamental ya no es censar botellas en la orilla, sino aislar y cuantificar los <strong>nanoplásticos (&lt;1 μm)</strong> antes de que atraviesen barreras biológicas celulares.
-                    </p>
+        <div class="newsletter-masthead-toolbar">
+            <span style="font-size:0.82rem; color:#64748b; font-weight:600;"><i class="fa-solid fa-language"></i> Idioma / Language:</span>
+            <button type="button" class="newsletter-lang-btn active" onclick="setLanguage('es')">Español</button>
+            <button type="button" class="newsletter-lang-btn" onclick="setLanguage('en')">English</button>
+            <span style="color:#cbd5e1;">|</span>
+            <button type="button" class="newsletter-lang-btn" onclick="downloadNewsletterPDF()" style="background:#fef3c7; color:#92400e; border-color:#fde68a;">
+                <i class="fa-solid fa-file-pdf"></i> Descargar PDF
+            </button>
+        </div>
+    </header>
 
-                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #0284c7; padding:1.2rem; border-radius:4px; margin:1.5rem 0;">
-                        <strong style="color:#0f172a; display:block; margin-bottom:0.4rem; font-family:var(--font-heading);">Stefan Dittmar (GEOMAR Helmholtz / PLASTRAC):</strong>
-                        <p style="font-size:0.95rem; color:#334155; line-height:1.6; margin:0; font-style:italic;">
-                            "At the same time, microplastics are essentially everywhere. Wherever you look in the environment, you find them. Para partículas grandes se necesitan filtrar volúmenes inmensos de agua; pero cuando llegas a nanoplásticos, el reto es evitar la contaminación cruzada del propio instrumental de polímeros. No podemos quedarnos en limpiezas cosméticas mientras la producción industrial virgen continúa desbordando los océanos."
-                        </p>
-                    </div>
-
-                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin:1.5rem 0;">
-                        <div style="background:#fff; border:1px solid #e2e8f0; padding:1rem; border-radius:4px;">
-                            <span style="color:#0284c7; font-weight:700; font-size:0.8rem; text-transform:uppercase;">MICROPLÁSTICOS (1 μm – 5 mm)</span>
-                            <p style="font-size:0.88rem; color:#64748b; margin:0.3rem 0 0 0; line-height:1.5;">Microfibras textiles y fragmentación de polímeros comerciales. Ingeridos masivamente por el zooplancton y peces costeros.</p>
-                        </div>
-                        <div style="background:#fff; border:1px solid #e2e8f0; padding:1rem; border-radius:4px;">
-                            <span style="color:#f59e0b; font-weight:700; font-size:0.8rem; text-transform:uppercase;">NANOPLÁSTICOS (&lt; 1 μm)</span>
-                            <p style="font-size:0.88rem; color:#64748b; margin:0.3rem 0 0 0; line-height:1.5;">Partículas submicrométricas que cruzan epitelios intestinales y adsorben pesticidas y metales pesados en su superficie.</p>
-                        </div>
-                    </div>
-
-                    <div style="border-top:1px solid #e2e8f0; padding-top:1rem; margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
-                        <span style="color:#0284c7; font-weight:600; font-size:0.85rem;">#MarYMicroplásticos #PLASTRAC #GEOMAR #OcéanoPacífico</span>
-                        <span style="font-size:0.85rem; color:#64748b;">Continúa en la Página 2 &rarr;</span>
-                    </div>
+    <div class="newsletter-dispatch-body">
+        <!-- CARTA DEL EQUIPO EDITORIAL -->
+        <section class="newsletter-editor-letter">
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+                <img src="assets/daniel_clean.jpg" alt="Editor" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid var(--natgeo-yellow);">
+                <div>
+                    <strong style="color:#0f172a; font-size:1rem; font-family:var(--font-heading); display:block;">Carta desde la Desembocadura</strong>
+                    <span style="font-size:0.8rem; color:#64748b; font-family:var(--font-ui);">Por Equipo Editorial Ciencia y Territorio • Noviembre 2026</span>
                 </div>
-            `,
+            </div>
+            <p>
+                "Estimada comunidad: Cuando pensamos en la contaminación por plástico en los océanos, solemos evocar imágenes de botellas varadas o islas de basura flotando en el horizonte. Sin embargo, la ciencia contemporánea de frontera revela que la mayor amenaza para la vida marina y las poblaciones costeras es precisamente lo que el ojo humano no puede ver: billones de partículas de microplásticos (&lt;5 mm) y nanoplásticos (&lt;1 μm) que fragmentan sin cesar, descienden por las columnas de agua y se acumulan en las fosas más profundas de nuestro Pacífico Sur. Bienvenidos al primer despacho oficial de El Eco del Territorio: periodismo con rigor de campo, sin muros de pago y al servicio de la soberanía de nuestras cuencas."
+            </p>
+        </section>
+
+        <!-- SUMARIO DEL DESPACHO -->
+        <section class="newsletter-toc-box">
+            <div class="newsletter-toc-title">
+                <i class="fa-solid fa-compass text-yellow"></i> EN ESTA EDICIÓN (SUMARIO)
+            </div>
+            <ul class="newsletter-toc-list">
+                <li><a href="#sec-dittmar"><i class="fa-solid fa-arrow-right text-cyan"></i> <strong>1. Ciencia de Frontera:</strong> El misterio de los nanoplásticos a 8.000 metros con Stefan Dittmar (GEOMAR Kiel)</a></li>
+                <li><a href="#sec-aravena"><i class="fa-solid fa-arrow-right text-green"></i> <strong>2. Innovación & I+D:</strong> Descentralizar el agua y recuperar efluentes en minutos con Patrick Aravena (Binario Tech)</a></li>
+                <li><a href="#sec-parra"><i class="fa-solid fa-arrow-right text-red"></i> <strong>3. Activismo Territorial:</strong> La física contra la incineración de basura con Ale Parra (RADA)</a></li>
+                <li><a href="#sec-pautas"><i class="fa-solid fa-arrow-right text-yellow"></i> <strong>4. En Preparación:</strong> Primera tanda de oceanografía chilena (Prototipo de Pauta)</a></li>
+            </ul>
+        </section>
+
+        <!-- SECCIÓN 1: STEFAN DITTMAR -->
+        <section id="sec-dittmar" class="newsletter-section-card">
+            <span class="badge-tag cyan-tag" style="margin-bottom:0.6rem; display:inline-block;">1. CIENCIA DE FRONTERA • CIENCIAS EXACTAS</span>
+            <h2 style="font-family:var(--font-heading); font-size:1.85rem; color:#0f172a; margin:0.3rem 0 0.85rem 0; line-height:1.25;">
+                El enigma de los nanoplásticos en el mar profundo: Stefan Dittmar y el proyecto PLASTRAC
+            </h2>
+            <img src="assets/interview_ocean.jpg" alt="Stefan Dittmar" style="width:100%; height:320px; object-fit:cover; border-radius:6px; margin-bottom:1.25rem;">
+            
+            <p>
+                Desde el <em>Centro GEOMAR Helmholtz de Investigación Oceánica en Kiel (Alemania)</em>, el investigador <strong>Stefan Dittmar</strong> lidera el desarrollo metodológico del proyecto internacional PLASTRAC. La conclusión de su equipo es tajante: la comunidad científica ya no debate si los microplásticos existen en el océano; la verdadera barrera técnica es <strong>aislar y cuantificar los nanoplásticos (&lt;1 μm)</strong> en columnas verticales de agua antes de que atraviesen barreras celulares orgánicas.
+            </p>
+
+            <blockquote class="natgeo-quote" style="margin:1.5rem 0; padding:1.2rem 1.5rem; border-left:4px solid #0284c7; background:#f0f9ff; border-radius:4px;">
+                <em>"Para partículas grandes necesitas filtrar volúmenes inmensos de agua; pero con nanoplásticos, el reto es evitar la contaminación cruzada del propio instrumental de polímeros. Las redes superficiales son cosméticas: la solución real es detener la fuente de plásticos vírgenes."</em>
+                <strong style="display:block; margin-top:0.4rem; color:#0369a1; font-size:0.85rem;">— Stefan Dittmar (GEOMAR)</strong>
+            </blockquote>
+
+            <div class="newsletter-card-cta-row">
+                <span style="font-size:0.9rem; color:#475569;"><i class="fa-solid fa-book-open text-cyan"></i> <strong>Entrevista completa disponible:</strong> 4 módulos con transcripción técnica Q&A.</span>
+                <button type="button" class="btn-primary-natgeo" onclick="openArticleModal('art-microplasticos-geomar')">
+                    Leer Reportaje & Entrevista Completa &rarr;
+                </button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: PATRICK ARAVENA -->
+        <section id="sec-aravena" class="newsletter-section-card">
+            <span class="badge-tag green-tag" style="margin-bottom:0.6rem; display:inline-block;">2. INNOVACIÓN & I+D APLICADA • EMPRESAS</span>
+            <h2 style="font-family:var(--font-heading); font-size:1.85rem; color:#0f172a; margin:0.3rem 0 0.85rem 0; line-height:1.25;">
+                Descentralizar el agua: Patrick Aravena y la tecnología para recuperar efluentes en minutos
+            </h2>
+            <img src="assets/interview_water.jpg" alt="Patrick Aravena" style="width:100%; height:320px; object-fit:cover; border-radius:6px; margin-bottom:1.25rem;">
+
+            <p>
+                Gran parte de las microfibras sintéticas y contaminantes que terminan en el mar provienen de descargas de aguas servidas no tratadas o procesadas mediante el obsoleto paradigma centralizado de 1950. El ingeniero ambiental <strong>Patrick Aravena</strong> (Binario Tech, Embajador BID-Femsa) desarrolló <em>Reiniger</em>: un sistema compacto que combina <strong>electrocoagulación y ozono</strong> para transformar el agua residual en minutos en vez de las 10 horas de las piscinas biológicas convencionales.
+            </p>
+
+            <blockquote class="natgeo-quote" style="margin:1.5rem 0; padding:1.2rem 1.5rem; border-left:4px solid #10b981; background:#f0fdf4; border-radius:4px;">
+                <em>"El agua no se 'gasta', se ensucia. Debemos dejar de evaluar a la ciencia chilena por cuántos papers publica en el extranjero y premiar 'Problemas Resueltos en el Territorio' mediante Compra Pública de Innovación (CPI)."</em>
+                <strong style="display:block; margin-top:0.4rem; color:#047857; font-size:0.85rem;">— Patrick Aravena (Binario Tech)</strong>
+            </blockquote>
+
+            <div class="newsletter-card-cta-row">
+                <span style="font-size:0.9rem; color:#475569;"><i class="fa-solid fa-book-open text-green"></i> <strong>Entrevista completa disponible:</strong> 8 módulos detallados sobre regeneración hídrica.</span>
+                <button type="button" class="btn-primary-natgeo" onclick="openArticleModal('art-agua-aravena')">
+                    Leer Reportaje & Entrevista Completa &rarr;
+                </button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: ALE PARRA -->
+        <section id="sec-parra" class="newsletter-section-card">
+            <span class="badge-tag red-tag" style="margin-bottom:0.6rem; display:inline-block;">3. ACTIVISMO & DEFENSA TERRITORIAL</span>
+            <h2 style="font-family:var(--font-heading); font-size:1.85rem; color:#0f172a; margin:0.3rem 0 0.85rem 0; line-height:1.25;">
+                Defender el territorio frente a la incineración: Ale Parra y la lucha contra el negocio de la basura
+            </h2>
+            <img src="assets/ciborg_spectrogram.jpg" alt="Ale Parra RADA" style="width:100%; height:320px; object-fit:cover; border-radius:6px; margin-bottom:1.25rem;">
+
+            <p>
+                Frente a la crisis de plásticos, corporaciones e industrias promueven incineradores de basura y 'reciclaje químico' como salidas ecológicas. La bióloga <strong>Ale Parra</strong> (co-fundadora de RADA y coordinadora de la Alianza Basura Cero Chile) desmonta esta falacia apelando a la física elemental: la primera ley de la termodinámica dicta que la materia no se destruye; quemar basura únicamente transforma el plástico en furanos, dioxinas y cenizas cargadas de metales pesados que la lluvia drena hacia los ríos y el océano.
+            </p>
+
+            <blockquote class="natgeo-quote" style="margin:1.5rem 0; padding:1.2rem 1.5rem; border-left:4px solid #ef4444; background:#fef2f2; border-radius:4px;">
+                <em>"Los bioplásticos y plásticos 'compostables' son un distractor peligroso bajo la Ley PUSU: en el mar chileno se comportan igual que el plástico derivado del petróleo. La alternativa real es Basura Cero, compostaje del 50% orgánico y defensa comunitaria frente al racismo ambiental."</em>
+                <strong style="display:block; margin-top:0.4rem; color:#b91c1c; font-size:0.85rem;">— Ale Parra (RADA / Basura Cero)</strong>
+            </blockquote>
+
+            <div class="newsletter-card-cta-row">
+                <span style="font-size:0.9rem; color:#475569;"><i class="fa-solid fa-book-open text-red"></i> <strong>Entrevista completa disponible:</strong> 5 módulos con análisis de la Ley PUSU y termodinámica.</span>
+                <button type="button" class="btn-primary-natgeo" onclick="openArticleModal('art-residuos-parra')">
+                    Leer Reportaje & Entrevista Completa &rarr;
+                </button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: EN PREPARACIÓN (PROTOTIPOS DE PAUTA) -->
+        <section id="sec-pautas" class="newsletter-section-card">
+            <span class="badge-tag yellow-tag" style="margin-bottom:0.6rem; display:inline-block;">4. EN PREPARACIÓN • PROTOTIPOS DE PAUTA TERRITORIAL</span>
+            <h2 style="font-family:var(--font-heading); font-size:1.6rem; color:#0f172a; margin:0.3rem 0 0.85rem 0; line-height:1.25;">
+                Próximas Investigaciones en el Pipeline Editorial
+            </h2>
+            <p style="color:#64748b; font-size:0.98rem;">
+                En cumplimiento estricto de nuestro compromiso de rigor factual, las siguientes investigaciones se encuentran actualmente en fase de pauta y coordinación previa (ningún párrafo simulado es publicado hasta concretar la entrevista de campo):
+            </p>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-top:1.25rem;">
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #06b6d4; padding:1rem; border-radius:4px;">
+                    <strong style="color:#0891b2; font-size:0.95rem;">• Dra. Camila Fernández</strong>
+                    <span style="display:block; font-size:0.8rem; color:#64748b;">Directora COPAS Coastal</span>
+                    <p style="font-size:0.85rem; color:#475569; margin:0.3rem 0 0 0;">Gobernanza costera, el mar como actor político y acuerdos internacionales.</p>
+                </div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #10b981; padding:1rem; border-radius:4px;">
+                    <strong style="color:#059669; font-size:0.95rem;">• Dr. Renato Quiñones</strong>
+                    <span style="display:block; font-size:0.8rem; color:#64748b;">Director INCAR</span>
+                    <p style="font-size:0.85rem; color:#475569; margin:0.3rem 0 0 0;">Acuicultura sustentable y preservación de fondos marinos.</p>
+                </div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #3b82f6; padding:1rem; border-radius:4px;">
+                    <strong style="color:#2563eb; font-size:0.95rem;">• Dr. Osvaldo Ulloa</strong>
+                    <span style="display:block; font-size:0.8rem; color:#64748b;">Director IMO</span>
+                    <p style="font-size:0.85rem; color:#475569; margin:0.3rem 0 0 0;">Exploración de la Fosa de Atacama a 8.000 metros de profundidad.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PIE DE FIRMA DEL BOLETÍN -->
+        <div style="margin-top:3rem; padding-top:2rem; border-top:2px dashed #cbd5e1; text-align:center;">
+            <p style="font-family:var(--font-heading); font-size:1.15rem; color:#0f172a; margin-bottom:0.5rem;">
+                "Conocimiento libre para la emancipación de los territorios"
+            </p>
+            <p style="font-size:0.88rem; color:#64748b; margin:0;">
+                Ciencia y Territorio • Revista Digital Abierta • Biobío, Chile • Noviembre 2026
+            </p>
+        </div>
+    </div>
+</div>
+`,
             en: `
-                <div class="newsletter-page-slide">
-                    <span class="badge-tag yellow-tag mb-1"><span class="yellow-box" style="width:10px; height:14px; display:inline-block; vertical-align:middle;"></span> EDITORIAL & COVER FEATURE • PAGE 1 OF 3</span>
-                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Oceans and Microplastics: The Invisible Invasion in the South Pacific #MarYMicroplastics</h1>
-                    <div class="newsletter-meta mb-3" style="font-size:0.88rem; color:#666; font-family:var(--font-ui);">
-                        <span><i class="fa-regular fa-calendar"></i> Issue #1 • November 2026</span> • 
-                        <span><i class="fa-solid fa-book-open"></i> Ciencia y Territorio Digital Journal</span> • 
-                        <span style="color:#0284c7; font-weight:600;">#MarYMicroplastics</span>
-                    </div>
+<div class="newsletter-editorial-dispatch">
+    <!-- AUTHENTIC EDITORIAL MASTHEAD -->
+    <header class="newsletter-masthead">
+        <div class="newsletter-masthead-topline">
+            <span><i class="fa-solid fa-water text-cyan"></i> SCIENCE & TERRITORY DIGITAL DISPATCH</span>
+            <span>ISSUE #1 • NOVEMBER 2026</span>
+            <span><i class="fa-regular fa-clock"></i> 6 MIN READ</span>
+        </div>
 
-                    <div class="natgeo-quote" style="background:#f4f4f0; border-left:5px solid var(--natgeo-yellow); padding:1.5rem; border-radius:4px; margin-bottom:1.5rem;">
-                        <h4 style="font-family:var(--font-heading); font-size:1.1rem; color:#111; margin-bottom:0.4rem;"><i class="fa-solid fa-quote-left text-cyan"></i> Editorial Board Letter</h4>
-                        <p style="font-family:var(--font-editorial); font-size:0.98rem; color:#333; line-height:1.6; font-style:italic;">
-                            "The most lethal plastic pollution is not floating visibly at the surface, but the trillions of invisible synthetic microfibers penetrating marine columns and trophic food webs. Welcome to Issue #1 of El Eco del Territorio: connecting rigorous ocean science with grassroots sovereignty."
-                        </p>
-                    </div>
+        <h1 class="newsletter-masthead-title">THE TERRITORIAL ECHO</h1>
+        <p class="newsletter-masthead-subtitle">Monthly Dossier: Oceans & Microplastics — The Invisible Journey in the South Pacific</p>
 
-                    <img src="assets/ocean.jpg" style="width:100%; height:320px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
-                    <h3 style="font-family:var(--font-heading); font-size:1.4rem; color:#111; margin-bottom:0.75rem;">1. The Nanoplastics Challenge: GEOMAR Helmholtz Interview</h3>
-                    <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
-                        In dialogue with Stefan Dittmar (GEOMAR, PLASTRAC project), we examine vertical particulate transport, fractionated sampling limitations, and deep-sea persistence in the Pacific.
-                    </p>
-                    <div style="border-top:1px solid #e2e8f0; padding-top:1rem; margin-top:1.5rem;">
-                        <span style="color:#0284c7; font-weight:600; font-size:0.85rem;">#MarYMicroplastics #PLASTRAC #GEOMAR #SouthPacific</span>
-                    </div>
+        <div class="newsletter-masthead-toolbar">
+            <span style="font-size:0.82rem; color:#64748b; font-weight:600;"><i class="fa-solid fa-language"></i> Language / Idioma:</span>
+            <button type="button" class="newsletter-lang-btn" onclick="setLanguage('es')">Español</button>
+            <button type="button" class="newsletter-lang-btn active" onclick="setLanguage('en')">English</button>
+            <span style="color:#cbd5e1;">|</span>
+            <button type="button" class="newsletter-lang-btn" onclick="downloadNewsletterPDF()" style="background:#fef3c7; color:#92400e; border-color:#fde68a;">
+                <i class="fa-solid fa-file-pdf"></i> Download PDF
+            </button>
+        </div>
+    </header>
+
+    <div class="newsletter-dispatch-body">
+        <!-- EDITORIAL BOARD LETTER -->
+        <section class="newsletter-editor-letter">
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+                <img src="assets/daniel_clean.jpg" alt="Editor" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid var(--natgeo-yellow);">
+                <div>
+                    <strong style="color:#0f172a; font-size:1rem; font-family:var(--font-heading); display:block;">Letter from the Rivermouth</strong>
+                    <span style="font-size:0.8rem; color:#64748b; font-family:var(--font-ui);">By Ciencia y Territorio Editorial Board • November 2026</span>
                 </div>
-            `
-        }
-    },
-    {
-        pageNumber: 2,
-        content: {
-            es: `
-                <div class="newsletter-page-slide">
-                    <span class="badge-tag yellow-tag mb-1"><span class="yellow-box" style="width:10px; height:14px; display:inline-block; vertical-align:middle;"></span> ACTIVISMO TERRITORIAL & INNOVACIÓN • PÁGINA 2 DE 3</span>
-                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Falsas Soluciones Industriales y Recuperación Hídrica: Ale Parra y Patrick Aravena</h1>
-                    <div class="newsletter-meta mb-3" style="font-size:0.88rem; color:#666; font-family:var(--font-ui);">
-                        <span><i class="fa-regular fa-calendar"></i> Edición #1 • Sección Tecnología & Ecología Política</span> • 
-                        <span style="color:#8b5cf6; font-weight:600;">#LaMenteDelCíborg</span>
-                    </div>
+            </div>
+            <p>
+                "Dear community: When we consider ocean plastic pollution, we often picture floating bottles or garbage patches on the horizon. Yet cutting-edge oceanography reveals that the greatest threat to marine life and coastal communities is precisely what remains invisible: trillions of microplastics (&lt;5 mm) and nanoplastics (&lt;1 μm) fragmenting endlessly, sinking down water columns, and gathering in the deepest abyssal trenches of the South Pacific. Welcome to our inaugural dispatch: field-grounded science without paywalls, committed to territorial sovereignty."
+            </p>
+        </section>
 
-                    <img src="assets/interview_water.jpg" style="width:100%; height:300px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
+        <!-- DISPATCH TABLE OF CONTENTS -->
+        <section class="newsletter-toc-box">
+            <div class="newsletter-toc-title">
+                <i class="fa-solid fa-compass text-yellow"></i> IN THIS ISSUE (TABLE OF CONTENTS)
+            </div>
+            <ul class="newsletter-toc-list">
+                <li><a href="#sec-dittmar-en"><i class="fa-solid fa-arrow-right text-cyan"></i> <strong>1. Frontier Science:</strong> The mystery of nanoplastics at 8,000 meters with Stefan Dittmar (GEOMAR Kiel)</a></li>
+                <li><a href="#sec-aravena-en"><i class="fa-solid fa-arrow-right text-green"></i> <strong>2. Applied R&D & Innovation:</strong> Decentralized water treatment in minutes with Patrick Aravena (Binario Tech)</a></li>
+                <li><a href="#sec-parra-en"><i class="fa-solid fa-arrow-right text-red"></i> <strong>3. Territorial Activism:</strong> Physics against waste incineration with Ale Parra (RADA)</a></li>
+                <li><a href="#sec-pautas-en"><i class="fa-solid fa-arrow-right text-yellow"></i> <strong>4. In Preparation:</strong> Chilean oceanography interview series (Interview Blueprint)</a></li>
+            </ul>
+        </section>
 
-                    <h3 style="font-family:var(--font-heading); font-size:1.4rem; color:#111; margin-bottom:0.75rem;">2. La Física contra la Incineración: Diálogo con Ale Parra (RADA)</h3>
-                    <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
-                        Desde el activismo y la defensa territorial, conversamos en profundidad con <strong>Ale Parra</strong> (Red de Acción por los Derechos Ambientales - RADA y Alianza Basura Cero Chile) (Red de Acción por los Derechos Ambientales - RADA). La primera ley de la termodinámica dicta que la materia no desaparece: quemar basura plástica solo la transforma en gases de efecto invernadero, furanos y cenizas tóxicas que la lluvia y el viento devuelven a las cuencas costeras y al mar.
-                    </p>
+        <!-- SECTION 1: STEFAN DITTMAR -->
+        <section id="sec-dittmar-en" class="newsletter-section-card">
+            <span class="badge-tag cyan-tag" style="margin-bottom:0.6rem; display:inline-block;">1. FRONTIER SCIENCE • EXACT SCIENCES</span>
+            <h2 style="font-family:var(--font-heading); font-size:1.85rem; color:#0f172a; margin:0.3rem 0 0.85rem 0; line-height:1.25;">
+                The mystery of deep-sea nanoplastics: Stefan Dittmar and the PLASTRAC project
+            </h2>
+            <img src="assets/interview_ocean.jpg" alt="Stefan Dittmar" style="width:100%; height:320px; object-fit:cover; border-radius:6px; margin-bottom:1.25rem;">
+            
+            <p>
+                From the <em>GEOMAR Helmholtz Centre for Ocean Research in Kiel (Germany)</em>, researcher <strong>Stefan Dittmar</strong> spearheads field sampling methods for the international PLASTRAC project. The scientific consensus is definitive: research no longer questions whether microplastics exist in marine habitats; the true methodological barrier is <strong>isolating and quantifying nanoplastics (&lt;1 μm)</strong> across vertical water columns before they traverse biological membranes.
+            </p>
 
-                    <div class="natgeo-quote" style="background:#f4f4f0; border-left:5px solid #8b5cf6; padding:1.25rem; border-radius:4px; margin:1.25rem 0;">
-                        <p style="font-family:var(--font-editorial); font-size:0.95rem; color:#333; margin:0; font-style:italic;">
-                            "Las plantas incineradoras y el llamado 'reciclaje químico' son mecanismos para perpetuar la extracción de hidrocarburos. Concentran los residuos tóxicos en comunidades empobrecidas mediante racismo ambiental y terminan descargando micropartículas en las costas." — Ale Parra (RADA)
-                        </p>
-                    </div>
+            <blockquote class="natgeo-quote" style="margin:1.5rem 0; padding:1.2rem 1.5rem; border-left:4px solid #0284c7; background:#f0f9ff; border-radius:4px;">
+                <em>"For larger particles you need to filter massive volumes of water; for nanoplastics, the challenge is avoiding cross-contamination from lab plastic apparatuses. Surface cleanup skimmers are merely cosmetic: the real answer is stopping virgin polymer production at the source."</em>
+                <strong style="display:block; margin-top:0.4rem; color:#0369a1; font-size:0.85rem;">— Stefan Dittmar (GEOMAR)</strong>
+            </blockquote>
 
-                    <h3 style="font-family:var(--font-heading); font-size:1.4rem; color:#111; margin-top:1.75rem; margin-bottom:0.75rem;">3. Romper el Paradigma Hídrico de 1950: Patrick Aravena (Binario Tech)</h3>
-                    <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
-                        ¿Cómo frenamos la llegada de microfibras al mar? Con el ingeniero ambiental <strong>Patrick Aravena</strong> (Embajador Premios BID-Femsa) abordamos la tecnología <em>Reiniger</em>: un sistema de <strong>electrocoagulación y ozono</strong> que procesa efluentes industriales y comunitarios en cuestión de minutos, eliminando las gigantescas piscinas de decantación del siglo pasado y atrapando microfibras sintéticas antes de que toquen los ríos.
-                    </p>
+            <div class="newsletter-card-cta-row">
+                <span style="font-size:0.9rem; color:#475569;"><i class="fa-solid fa-book-open text-cyan"></i> <strong>Full interview available:</strong> 4 modules with complete transcribed Q&A.</span>
+                <button type="button" class="btn-primary-natgeo" onclick="openArticleModal('art-microplasticos-geomar')">
+                    Read Full Feature & Interview &rarr;
+                </button>
+            </div>
+        </section>
 
-                    <div style="background:rgba(16,185,129,0.08); border:1px solid #10b981; border-radius:4px; padding:1rem; margin:1.25rem 0;">
-                        <strong style="color:#059669; font-size:0.95rem;"><i class="fa-solid fa-lightbulb"></i> Compra Pública de Innovación (CPI):</strong>
-                        <p style="margin:0.25rem 0 0 0; font-size:0.9rem; color:#334155; line-height:1.5;">
-                            Aravena plantea una exigencia urgente para Chile: evaluar la ciencia no por la cantidad de papers publicados en el extranjero, sino por <strong>"Problemas Resueltos en el Territorio"</strong>. El Estado debe comprar tecnologías limpias descentralizadas para resolver la sequía y proteger los estuarios locales.
-                        </p>
-                    </div>
+        <!-- SECTION 2: PATRICK ARAVENA -->
+        <section id="sec-aravena-en" class="newsletter-section-card">
+            <span class="badge-tag green-tag" style="margin-bottom:0.6rem; display:inline-block;">2. APPLIED R&D & INNOVATION • ENTERPRISE</span>
+            <h2 style="font-family:var(--font-heading); font-size:1.85rem; color:#0f172a; margin:0.3rem 0 0.85rem 0; line-height:1.25;">
+                Decentralizing water: Patrick Aravena and clean technology to recover effluents in minutes
+            </h2>
+            <img src="assets/interview_water.jpg" alt="Patrick Aravena" style="width:100%; height:320px; object-fit:cover; border-radius:6px; margin-bottom:1.25rem;">
 
-                    <div style="border-top:1px solid #e2e8f0; padding-top:1rem; margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
-                        <span style="color:#0284c7; font-weight:600; font-size:0.85rem;">#MarYMicroplásticos #BasuraCero #Termodinámica #InnovaciónHídrica</span>
-                        <span style="font-size:0.85rem; color:#64748b;">Continúa en la Página 3 &rarr;</span>
-                    </div>
+            <p>
+                A vast proportion of synthetic microfibers reaching oceans stem from untreated or poorly filtered wastewater processed through obsolete 1950s centralized structures. Environmental engineer <strong>Patrick Aravena</strong> (Binario Tech, IDB-Femsa Ambassador) built <em>Reiniger</em>: a modular system pairing <strong>electrocoagulation and ozone</strong> to treat effluents in minutes instead of 10 hours in conventional civil engineering lagoons.
+            </p>
+
+            <blockquote class="natgeo-quote" style="margin:1.5rem 0; padding:1.2rem 1.5rem; border-left:4px solid #10b981; background:#f0fdf4; border-radius:4px;">
+                <em>"Water is never consumed; it simply gets dirty. We must stop evaluating science merely by how many papers are published abroad and incentivize 'Problems Solved in the Territory' via Public Procurement of Innovation (CPI)."</em>
+                <strong style="display:block; margin-top:0.4rem; color:#047857; font-size:0.85rem;">— Patrick Aravena (Binario Tech)</strong>
+            </blockquote>
+
+            <div class="newsletter-card-cta-row">
+                <span style="font-size:0.9rem; color:#475569;"><i class="fa-solid fa-book-open text-green"></i> <strong>Full interview available:</strong> 8 detailed modules on water regeneration.</span>
+                <button type="button" class="btn-primary-natgeo" onclick="openArticleModal('art-agua-aravena')">
+                    Read Full Feature & Interview &rarr;
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 3: ALE PARRA -->
+        <section id="sec-parra-en" class="newsletter-section-card">
+            <span class="badge-tag red-tag" style="margin-bottom:0.6rem; display:inline-block;">3. TERRITORIAL ACTIVISM & ZERO WASTE</span>
+            <h2 style="font-family:var(--font-heading); font-size:1.85rem; color:#0f172a; margin:0.3rem 0 0.85rem 0; line-height:1.25;">
+                Defending the territory against incineration: Ale Parra and the struggle against the waste business
+            </h2>
+            <img src="assets/ciborg_spectrogram.jpg" alt="Ale Parra RADA" style="width:100%; height:320px; object-fit:cover; border-radius:6px; margin-bottom:1.25rem;">
+
+            <p>
+                Confronting plastic pollution, industrial lobbies market waste incinerators and 'chemical recycling' as green remedies. Biologist <strong>Ale Parra</strong> (co-founder of RADA and coordinator of the Zero Waste Chile Alliance) exposes this fallacy using elementary physics: the first law of thermodynamics states matter is never destroyed; burning garbage transforms solid plastic into dioxins, furans and heavy-metal ashes leached into river basins and seas.
+            </p>
+
+            <blockquote class="natgeo-quote" style="margin:1.5rem 0; padding:1.2rem 1.5rem; border-left:4px solid #ef4444; background:#fef2f2; border-radius:4px;">
+                <em>"Compostable bioplastics are a corporate distraction under current legislation: in cold seawater they fragment exactly like fossil polymers. The genuine answer is Zero Waste, composting 50% organic matter, and community defense against environmental racism."</em>
+                <strong style="display:block; margin-top:0.4rem; color:#b91c1c; font-size:0.85rem;">— Ale Parra (RADA / Zero Waste)</strong>
+            </blockquote>
+
+            <div class="newsletter-card-cta-row">
+                <span style="font-size:0.9rem; color:#475569;"><i class="fa-solid fa-book-open text-red"></i> <strong>Full interview available:</strong> 5 structured modules on thermodynamics and PUSU legislation.</span>
+                <button type="button" class="btn-primary-natgeo" onclick="openArticleModal('art-residuos-parra')">
+                    Read Full Feature & Interview &rarr;
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 4: IN PREPARATION (INTERVIEW BLUEPRINTS) -->
+        <section id="sec-pautas-en" class="newsletter-section-card">
+            <span class="badge-tag yellow-tag" style="margin-bottom:0.6rem; display:inline-block;">4. IN PREPARATION • TERRITORIAL INTERVIEW BLUEPRINTS</span>
+            <h2 style="font-family:var(--font-heading); font-size:1.6rem; color:#0f172a; margin:0.3rem 0 0.85rem 0; line-height:1.25;">
+                Upcoming Investigations in the Editorial Pipeline
+            </h2>
+            <p style="color:#64748b; font-size:0.98rem;">
+                Adhering to our strict factual standard, the following series is currently in preliminary outreach and drafting stages (no simulated interview text is published until field interviews are concluded):
+            </p>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-top:1.25rem;">
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #06b6d4; padding:1rem; border-radius:4px;">
+                    <strong style="color:#0891b2; font-size:0.95rem;">• Dr. Camila Fernández</strong>
+                    <span style="display:block; font-size:0.8rem; color:#64748b;">Director COPAS Coastal</span>
+                    <p style="font-size:0.85rem; color:#475569; margin:0.3rem 0 0 0;">Coastal governance, oceans as geopolitical actors and climate treaties.</p>
                 </div>
-            `,
-            en: `
-                <div class="newsletter-page-slide">
-                    <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-microchip"></i> CYBORG MIND • PAGE 2 OF 3</span>
-                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Thermodynamics, Wastewater & False Solutions #MarYMicroplastics</h1>
-                    <div class="newsletter-meta mb-3" style="font-size:0.88rem; color:#666; font-family:var(--font-ui);">
-                        <span><i class="fa-regular fa-calendar"></i> Issue #1 • Tech & Political Ecology</span>
-                    </div>
-
-                    <img src="assets/interview_water.jpg" style="width:100%; height:300px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
-                    <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
-                        Ale Parra (RADA) debunks waste-to-energy incineration under thermodynamic principles, while Patrick Aravena (Binario Tech) presents decentralized electrochemical wastewater recovery to capture microfibers before reaching coastal basins.
-                    </p>
-                    <div style="border-top:1px solid #e2e8f0; padding-top:1rem; margin-top:1.5rem;">
-                        <span style="color:#0284c7; font-weight:600; font-size:0.85rem;">#MarYMicroplastics #ZeroWaste #Thermodynamics #CleanTech</span>
-                    </div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #10b981; padding:1rem; border-radius:4px;">
+                    <strong style="color:#059669; font-size:0.95rem;">• Dr. Renato Quiñones</strong>
+                    <span style="display:block; font-size:0.8rem; color:#64748b;">Director INCAR</span>
+                    <p style="font-size:0.85rem; color:#475569; margin:0.3rem 0 0 0;">Sustainable aquaculture and benthic floor preservation.</p>
                 </div>
-            `
-        }
-    },
-    {
-        pageNumber: 3,
-        content: {
-            es: `
-                <div class="newsletter-page-slide">
-                    <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-users"></i> SOBERANÍA MARINA & EQUIPO • PÁGINA 3 DE 3</span>
-                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Próximas Investigaciones en Preparación: Tanda Oceánica desde Chile (Prototipo de Pauta)</h1>
-                    <div class="newsletter-meta mb-3" style="font-size:0.88rem; color:#666; font-family:var(--font-ui);">
-                        <span><i class="fa-regular fa-calendar"></i> Edición #1 • Directorio Científico & Llamado de Acción</span>
-                    </div>
-
-                    <img src="assets/patagonia.jpg" style="width:100%; height:280px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
-
-                    <h3 style="font-family:var(--font-heading); font-size:1.35rem; color:#111; margin-bottom:0.75rem;">4. En Producción: Pauta de la Primera Tanda de Investigación Oceánica</h3>
-                    <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
-                        Chile alberga el laboratorio natural marino más extenso del hemisferio sur. En nuestro pipeline editorial (fase de outreach e investigación previa) estamos preparando los kits de preguntas y pautas para las siguientes tres voces clave:
-                    </p>
-
-                    <div style="display:grid; grid-template-columns:1fr; gap:0.85rem; margin:1.25rem 0;">
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-left:4px solid #06b6d4; padding:0.85rem 1rem;">
-                            <strong style="color:#0891b2; font-size:0.95rem;">• Dra. Camila Fernández (Directora COPAS Coastal):</strong>
-                            <p style="margin:0.2rem 0 0 0; font-size:0.88rem; color:#475569;">Gobernanza de zonas costeras, el mar como actor geopolítico y la traducción de la biogeoquímica marina a las decisiones de Estado.</p>
-                        </div>
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-left:4px solid #10b981; padding:0.85rem 1rem;">
-                            <strong style="color:#059669; font-size:0.95rem;">• Dr. Renato Quiñones (Director INCAR):</strong>
-                            <p style="margin:0.2rem 0 0 0; font-size:0.88rem; color:#475569;">Acuicultura sustentable y producción de alimentos sin destruir los fondos marinos; control de residuos plásticos de la pesca intensiva.</p>
-                        </div>
-                        <div style="background:#fff; border:1px solid #e2e8f0; border-left:4px solid #3b82f6; padding:0.85rem 1rem;">
-                            <strong style="color:#2563eb; font-size:0.95rem;">• Dr. Osvaldo Ulloa (Director Instituto Milenio de Oceanografía - IMO):</strong>
-                            <p style="margin:0.2rem 0 0 0; font-size:0.88rem; color:#475569;">Exploración de la Fosa de Atacama a 8.000 metros; cómo lo invisible del mar profundo define la regulación del clima global.</p>
-                        </div>
-                    </div>
-
-                    <!-- CAJA DE DESCARGA Y DEBATE -->
-                    <div style="background:linear-gradient(135deg, rgba(15,23,42,0.95), rgba(6,78,59,0.8)); border:1px solid var(--natgeo-yellow); border-radius:6px; padding:1.5rem; text-align:center; color:#fff; margin:1.5rem 0;">
-                        <i class="fa-solid fa-water text-yellow" style="font-size:2rem; margin-bottom:0.5rem; display:block;"></i>
-                        <h4 style="font-family:var(--font-heading); font-size:1.25rem; margin-bottom:0.4rem; color:#fff;">Súmate a la Red de Monitoreo Comunitario</h4>
-                        <p style="color:#cbd5e1; font-size:0.9rem; max-width:550px; margin:0 auto 1rem auto; line-height:1.5;">
-                            Descarga la guía metodológica de muestreo libre de polímeros, comparte tus registros costeros y participa en el debate abierto de este número.
-                        </p>
-                        <button class="btn-primary-natgeo" onclick="downloadNewsletterPDF()" style="border-radius:30px; padding:0.75rem 1.75rem;">
-                            <i class="fa-solid fa-file-pdf"></i> Descargar Edición #1 Completa (PDF)
-                        </button>
-                    </div>
-
-                    <div style="border-top:1px solid #e2e8f0; padding-top:1rem; margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
-                        <span style="color:#0284c7; font-weight:700; font-size:0.85rem;">#MarYMicroplásticos #COPASCoastal #INCAR #IMO #FosaDeAtacama #CienciaYTerritorio</span>
-                        <span style="font-size:0.82rem; color:#64748b;">Fin de la Edición #1</span>
-                    </div>
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #3b82f6; padding:1rem; border-radius:4px;">
+                    <strong style="color:#2563eb; font-size:0.95rem;">• Dr. Osvaldo Ulloa</strong>
+                    <span style="display:block; font-size:0.8rem; color:#64748b;">Director IMO</span>
+                    <p style="font-size:0.85rem; color:#475569; margin:0.3rem 0 0 0;">Abyssal exploration in the Atacama Trench at 8,000 meters depth.</p>
                 </div>
-            `,
-            en: `
-                <div class="newsletter-page-slide">
-                    <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-users"></i> MARINE SOVEREIGNTY • PAGE 3 OF 3</span>
-                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Marine Sovereignty: Chilean Ocean Pioneers #MarYMicroplastics</h1>
-                    <div class="newsletter-meta mb-3" style="font-size:0.88rem; color:#666; font-family:var(--font-ui);">
-                        <span><i class="fa-regular fa-calendar"></i> Issue #1 • Scientific Directory & Action Call</span>
-                    </div>
+            </div>
+        </section>
 
-                    <img src="assets/patagonia.jpg" style="width:100%; height:280px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
-                    <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
-                        Featuring Dr. Camila Fernández (COPAS Coastal), Dr. Renato Quiñones (INCAR), and Dr. Osvaldo Ulloa (Millennium Institute of Oceanography - IMO) on abyssal exploration and marine governance in Chile.
-                    </p>
-                    <div style="border-top:1px solid #e2e8f0; padding-top:1rem; margin-top:1.5rem;">
-                        <span style="color:#0284c7; font-weight:700; font-size:0.85rem;">#MarYMicroplastics #MarineSovereignty #AtacamaTrench #OpenScience</span>
-                    </div>
-                </div>
-            `
+        <!-- FOOTER SIGNOFF -->
+        <div style="margin-top:3rem; padding-top:2rem; border-top:2px dashed #cbd5e1; text-align:center;">
+            <p style="font-family:var(--font-heading); font-size:1.15rem; color:#0f172a; margin-bottom:0.5rem;">
+                "Free knowledge for territorial emancipation"
+            </p>
+            <p style="font-size:0.88rem; color:#64748b; margin:0;">
+                Ciencia y Territorio • Open Digital Journal • Biobío, Chile • November 2026
+            </p>
+        </div>
+    </div>
+</div>
+`
         }
     }
 ];
@@ -988,6 +1116,122 @@ const initialBlogPosts = [
     {
         id: 'art-microplasticos-geomar',
         slug: 'stefan-dittmar-nanoplasticos-geomar',
+        fullInterviewHtml: {
+            es: `
+<div class="qa-section-header">
+    <i class="fa-solid fa-microscope text-cyan" style="font-size:1.4rem;"></i>
+    <h4>Módulo 1: Contexto de Investigación en GEOMAR y Proyecto PLASTRAC</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Cómo surge tu vinculación con el centro GEOMAR en Kiel y cuál es el objetivo central del proyecto PLASTRAC?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Stefan Dittmar:</strong> Mi formación es en ingeniería ambiental con especialización en el transporte y comportamiento de contaminantes. Más tarde, me trasladé a Kiel y me incorporé al Centro GEOMAR Helmholtz de Investigación Oceánica, donde actualmente trabajo en el proyecto PLASTRAC.</p>
+        <p>Dentro del proyecto, nuestro rol principal en GEOMAR se centra en el muestreo. Puede sonar simple, pero es el paso fundamental: sin un muestreo representativo y libre de contaminación, cualquier análisis toxicológico posterior carece de validez. La meta es mapear la presencia, transporte vertical y acumulación de partículas sintéticas en diferentes columnas de agua y sedimentos marinos.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-ruler-horizontal text-yellow" style="font-size:1.4rem;"></i>
+    <h4>Módulo 2: El Desafío Metodológico — Microplásticos vs. Nanoplásticos</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Por qué la distinción histórica de si los microplásticos comienzan en 5 milímetros o 1 milímetro ya no es suficiente para la ciencia actual?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Stefan Dittmar:</strong> La distinción histórica de si los microplásticos comienzan en 5 milímetros o en 1 milímetro no es tan relevante en la práctica de laboratorio. En la comunidad científica somos muy conscientes de esta complejidad: los microplásticos están prácticamente en todas partes. Dondequiera que se busque en el medio ambiente, se encuentran.</p>
+        <p>Pero el tamaño es solo una parte del problema: las partículas también difieren en densidad (algunas flotan y otras se hunden), en composición química y en su estado de degradación. La frontera crítica hoy son los <strong>nanoplásticos (<1 μm)</strong>. Mientras que una partícula mayor a 1 mm puede ser retenida por redes convencionales, las partículas submicrométricas tienen la capacidad potencial de atravesar barreras celulares, acumularse en tejidos orgánicos y actuar como esponjas químicas que adsorben metales pesados y contaminantes orgánicos persistentes.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-filter text-cyan" style="font-size:1.4rem;"></i>
+    <h4>Módulo 3: Métodos de Muestreo y Retención en Alta Mar</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Cuáles son los mayores desafíos técnicos al tomar muestras de agua y aislar partículas nanométricas?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Stefan Dittmar:</strong> La clave es que siempre trabajamos con fracciones de diferente tamaño. Para detectar partículas más grandes necesitas filtrar volúmenes inmensos de agua para obtener una señal estadística confiable. Pero cuando se trata de partículas diminutas, y especialmente de nanoplásticos, la retención se vuelve el desafío mayúsculo.</p>
+        <p>El reto es doble: desarrollar métodos de enriquecimiento que capturen estas partículas sin romperlas, y al mismo tiempo evitar la 'contaminación blanca' de la muestra, es decir, partículas desprendidas de la propia ropa sintética de los investigadores o de los tubos y filtros plásticos del laboratorio. Requiere protocolos analíticos ultrasensibles y salas limpias para asegurar que lo que medimos proviene realmente del océano profundo.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-earth-americas text-green" style="font-size:1.4rem;"></i>
+    <h4>Módulo 4: Perspectivas Globales y Urgencia Regulatoria</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>Frente a la magnitud de este fenómeno, ¿qué medidas deberían priorizar la ciencia y la política pública internacional?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Stefan Dittmar:</strong> Personalmente, considero que el cambio climático y la pérdida de biodiversidad son desafíos sistémicos mayores y urgentes, y la contaminación plástica interactúa directamente con ellos al alterar la química marina y la salud trófica.</p>
+        <p>Otro gran desafío es que resulta extremadamente difícil aplicar medidas que reviertan la presencia de plásticos una vez que han entrado al océano. Las tecnologías de recolección en superficie solo capturan una fracción mínima y visible. Por eso, el punto crítico no es inventar redes milagrosas de limpieza en el mar, sino detener la fuente: políticas regulatorias estrictas que reduzcan la producción primaria de polímeros vírgenes y regulen el diseño de materiales a nivel global.</p>
+    </div>
+</div>
+`,
+            en: `
+<div class="qa-section-header">
+    <i class="fa-solid fa-microscope text-cyan" style="font-size:1.4rem;"></i>
+    <h4>Module 1: Research Context at GEOMAR & the PLASTRAC Project</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>How did your work at GEOMAR in Kiel originate and what is the central goal of the PLASTRAC project?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Stefan Dittmar:</strong> My background is in environmental engineering with a focus on contaminant transport. Later, I moved to Kiel and joined the GEOMAR Helmholtz Centre for Ocean Research, where I now work on the PLASTRAC project.</p>
+        <p>Inside the project, our primary role at GEOMAR is focused on sampling. It sounds simple, but it is the foundational step: without rigorous, representative and contamination-free field sampling, any subsequent ecotoxicological analysis is flawed. We aim to understand particle transport, vertical sedimentation, and marine accumulation.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-ruler-horizontal text-yellow" style="font-size:1.4rem;"></i>
+    <h4>Module 2: Methodological Challenges — Microplastics vs. Nanoplastics</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>Why is the historical cutoff of 5 mm vs 1 mm no longer sufficient in contemporary ocean science?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Stefan Dittmar:</strong> The historical distinction of whether microplastics start at 5 millimeters or 1 millimeter is not the decisive point in everyday research. Within the scientific community, we know microplastics are essentially everywhere. Wherever you look in the marine environment, you find them.</p>
+        <p>Size is only one factor: density, chemical polymer composition, and weathering state matter immensely. Today's true frontier is <strong>nanoplastics (<1 μm)</strong>. While larger particles (>1 mm) can be skimmed or ingested by macrofauna, submicrometer particles can potentially cross cellular membranes, adsorb heavy metals via high surface-area ratios, and settle into deep marine snow aggregates.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-filter text-cyan" style="font-size:1.4rem;"></i>
+    <h4>Module 3: Open-Sea Sampling and Contamination Avoidance</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>What are the key technical hurdles when sampling water columns and isolating nanoplastics?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Stefan Dittmar:</strong> The key idea is that we always work with different size fractions. To detect larger particles, you need to filter massive volumes of water. When it comes to very small particles, retention becomes a major challenge.</p>
+        <p>We face a double challenge: developing enrichment methods that retain submicrometer particles without fragmenting them, while strictly preventing procedural contamination from synthetic clothing or lab filtration apparatuses. It demands clean-room standards and meticulous analytical verification.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-earth-americas text-green" style="font-size:1.4rem;"></i>
+    <h4>Module 4: Global Perspectives and Urgent Policy Priorities</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>Given the scale of plastic pollution, what priorities must international science and governance embrace?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Stefan Dittmar:</strong> Personally, climate change and ecosystem collapse represent even larger systemic crises, and plastic pollution directly exacerbates marine chemical imbalances.</p>
+        <p>Furthermore, taking countermeasures to reverse plastic once it has entered the open ocean is nearly impossible. Surface skimmers only collect a visible fraction. The critical answer lies at the source: binding international policies reducing primary virgin polymer production and mandating circular material design.</p>
+    </div>
+</div>
+`
+        },
         editorialNature: 'ciencia_exacta',
         editorialNatureLabel: { 
             es: 'CIENCIA DE FRONTERA • CIENCIAS EXACTAS', 
@@ -1050,6 +1294,219 @@ const initialBlogPosts = [
     {
         id: 'art-agua-aravena',
         slug: 'patrick-aravena-descentralizar-agua',
+        fullInterviewHtml: {
+            es: `
+<div class="qa-section-header">
+    <i class="fa-solid fa-user-gear text-green" style="font-size:1.4rem;"></i>
+    <h4>1. Presentación y Trayectoria</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Quién eres y cómo fue tu camino desde la ingeniería ambiental hacia el desarrollo de soluciones tecnológicas para el agua?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> Comencé en la ingeniería ambiental y durante una década me sumergí en el mundo corporativo, liderando proyectos en gestión de residuos sólidos, consultoría para el Estado y soluciones hídricas. Sin embargo, tras diez años de ver los mismos desafíos repetirse, sentí que la consultoría tradicional a veces solo 'administra' los problemas en lugar de resolverlos de raíz. Ese fue mi punto de inflexión hacia el emprendimiento y la innovación.</p>
+        <p>Gracias a una beca en Innovation Management, comprendí que la I+D+i no es solo un concepto académico, sino la llave maestra para crear soluciones tecnológicas que realmente aborden problemas que el mercado ya daba por 'resignados'. Hoy mi enfoque no es solo diagnosticar, sino desarrollar tecnología que transforme la relación que tenemos con el agua.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-flask-vial text-green" style="font-size:1.4rem;"></i>
+    <h4>2. Ciencia Aplicada a Problemas Reales: La Tecnología Reiniger</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Cuál fue el problema específico que quisieron resolver y cómo funciona el sistema para recuperar agua residual?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> El problema de fondo es que seguimos intentando resolver los desafíos del siglo XXI con la mentalidad de ingeniería de 1950. Actualmente, el saneamiento depende de un modelo centralizado: grandes plantas con piscinas bioquímicas gigantes que tardan en promedio 10 horas en tratar un efluente. Esto deja desamparadas a las comunidades rurales y periurbanas.</p>
+        <p>Nuestra tecnología, <em>Reiniger</em>, rompe con este esquema mediante un tratamiento electroquímico integrado que ocurre en un solo paso. Imaginemos que el agua residual es una 'sopa desordenada' de contaminantes: primero, mediante un 'ataque' oxidante con ozono u oxígeno atómico, desarmamos las moléculas complejas y patógenos; segundo, aplicamos un 'imán' eléctrico (electrocoagulación) que atrae las partículas invisibles hasta darles peso para ser filtradas. El salto disruptivo es el factor tiempo: logramos la pureza en cuestión de minutos, eliminando la necesidad de hectáreas de piscinas de decantación.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-cloud-sun-rain text-cyan" style="font-size:1.4rem;"></i>
+    <h4>3. Cambio Climático y Territorio</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Cómo se conecta la crisis hídrica con el cambio climático en Chile y qué rol juega la ingeniería modular?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> El agua no es solo un recurso ambiental, es el motor de la civilización: los 17 ODS dependen de ella y cerca del 45% del PIB global está vinculado a su disponibilidad. El cambio climático para los territorios no es una estadística lejana, es la pérdida de medios de vida.</p>
+        <p>El error histórico ha sido buscar agua cada vez más lejos (tuberías kilométricas o camiones aljibe). La ingeniería modular y descentralizada permite tratar y regenerar el agua en el mismo punto donde se produce la descarga, creando seguridad hídrica local inmediata.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-eye-slash text-yellow" style="font-size:1.4rem;"></i>
+    <h4>4. Lo que la Sociedad no Está Viendo</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Qué errores comunes ves en cómo abordamos el agua en Chile?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> Veo cuatro sesgos críticos:
+        <br>1. <em>El sesgo de la gran obra:</em> Creer que solo las megaobras de hormigón sirven.
+        <br>2. <em>El agua de descarte como residuo y no como activo:</em> El agua no se 'gasta', se ensucia. Con la tecnología adecuada, cada descarga es una fuente de agua pura.
+        <br>3. <em>La desconexión entre ciencia y mercado:</em> Tenemos científicos brillantes pero falta transferencia tecnológica al terreno.
+        <br>4. <em>El estigma del agua recuperada:</em> La sociedad aún tiene el prejuicio de que el agua de reúso es 'de segunda clase', cuando los análisis demuestran que puede tener mayor pureza que aguas de pozo contaminadas con arsénico o pesticidas.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-handshake-simple text-green" style="font-size:1.4rem;"></i>
+    <h4>5. Ciencia, Innovación y Compra Pública (CPI)</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Cómo podemos conectar mejor la ciencia, la tecnología y las decisiones públicas?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> Hoy los fondos públicos en Chile evalúan a los investigadores por cuántos papers publicaron en revistas extranjeras. La evolución ineludible es evaluar los proyectos por <strong>'Problemas Resueltos en el Territorio'</strong>.</p>
+        <p>Deben existir criterios de Compra Pública de Innovación (CPI), donde el Estado chileno sea el primer comprador y validador de tecnologías creadas por científicos y emprendedores locales para solucionar la escasez hídrica en municipios y servicios sanitarios rurales (APR).</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-infinity text-cyan" style="font-size:1.4rem;"></i>
+    <h4>6. Relación entre Tecnología, Medio Ambiente y Regeneración</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Crees que tendremos que normalizar la reutilización del agua en nuestra vida diaria?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> Sin ninguna duda. Estamos entrando en la era de la regeneración. Históricamente operamos bajo el modelo lineal: extraer, usar y descartar. Ante la escasez, ese modelo colapsó. La tecnología hoy nos permite cerrar el ciclo y pasar de la extracción continua a la custodia perpetua del agua.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-satellite-dish text-yellow" style="font-size:1.4rem;"></i>
+    <h4>7. Mirada a Futuro: El Escenario Hídrico a 20 o 30 Años</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Cómo imaginas el escenario del agua en Chile en las próximas décadas?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> Visualizo un territorio cubierto por una red de infraestructura hídrica inteligente y descentralizada. Células de tratamiento operadas con energías renovables en cada comunidad, escuela rural y polo industrial, monitoreadas por sensores abiertos y devolviendo agua limpia a los acuíferos y cuencas.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-seedling text-green" style="font-size:1.4rem;"></i>
+    <h4>8. Cierre Reflexivo y Mensaje a Nuevas Generaciones</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Qué mensaje dejarías a las nuevas generaciones de investigadoras e ingenieros?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> Que no se resignen a los problemas heredados. Las soluciones convencionales ya dieron lo que tenían que dar. El rol de la ciencia y la tecnología no es contemplar la crisis, sino tener la valentía ética y técnica de construir soluciones que devuelvan la dignidad a las personas en sus territorios.</p>
+    </div>
+</div>
+`,
+            en: `
+<div class="qa-section-header">
+    <i class="fa-solid fa-user-gear text-green" style="font-size:1.4rem;"></i>
+    <h4>1. Presentation & Career Trajectory</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>Who are you and how was your journey from environmental engineering to applied water tech?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> I began in environmental engineering and spent a decade in corporate consulting, leading projects in solid waste, government consulting, and water solutions. Seeing the same challenges repeat year after year convinced me that conventional consulting often merely manages problems rather than solving them at the root. That was my turning point toward technological innovation.</p>
+        <p>Through an Innovation Management scholarship, I realized R&D&I is not just an academic catchphrase, but the master key to build solutions that democratize water access. Today my purpose is developing clean technology that transforms our relationship with water.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-flask-vial text-green" style="font-size:1.4rem;"></i>
+    <h4>2. Applied Science: Reiniger Technology</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>What specific challenge did you tackle and how does your wastewater treatment system operate?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> We are trying to solve 21st-century water emergencies with 1950s engineering paradigms. Conventional sanitation depends on centralized megaplant structures requiring hectares of slow biochemical lagoons that take an average of 10 hours per cubic meter. Rural and peri-urban communities are left abandoned.</p>
+        <p>Our technology, <em>Reiniger</em>, changes this through integrated single-step electrochemistry: ozone oxidation dismantles complex pollutants and pathogens at the molecular level, while electrocoagulation acts as an electrical magnet attracting microscopic particles until they can be filtered. The breakthrough is time: we achieve potable purity in minutes, rendering sprawling civil lagoons obsolete.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-cloud-sun-rain text-cyan" style="font-size:1.4rem;"></i>
+    <h4>3. Climate Emergency & Territorial Impact</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>How does water scarcity connect with climate impacts in Chilean territories?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> Water is the engine of civilization: all 17 SDGs rely on it and roughly 45% of global GDP is tied to its availability. Climate disruption in local basins is not an abstract graph; it is the immediate loss of rural livelihoods. Modular, decentralized engineering allows communities to regenerate water right where it is consumed.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-eye-slash text-yellow" style="font-size:1.4rem;"></i>
+    <h4>4. Overcoming Societal Biases</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>What systemic misconceptions must we dismantle?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> Four crucial biases:
+        <br>1. <em>The mega-civil engineering bias:</em> Believing only gigantic centralized concrete projects work.
+        <br>2. <em>Treating discharged water as waste instead of an asset:</em> Water is never destroyed; it simply gets dirty.
+        <br>3. <em>The disconnection between academic research and commercial deployment.</em>
+        <br>4. <em>Cultural stigma against recovered water:</em> Laboratory metrics prove regenerated water often exhibits higher chemical purity than untreated wells contaminated with arsenic or pesticides.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-handshake-simple text-green" style="font-size:1.4rem;"></i>
+    <h4>5. Science, Innovation & Public Procurement (CPI)</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>How can we bridge research, technology, and public governance?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> Public funding currently ranks scientists by how many papers they publish in foreign journals. We must evolve to evaluate projects based on <strong>'Problems Solved in the Territory'</strong>. The State must become the primary buyer of local clean tech through Public Procurement of Innovation (CPI).</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-infinity text-cyan" style="font-size:1.4rem;"></i>
+    <h4>6. The Era of Regeneration</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>Are we entering a stage where recycled water becomes normal everyday reality?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> Absolutely. We are transitioning from the extractive linear model (take, make, discard) to an era of regeneration, treating water as a perpetual circular asset.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-seedling text-green" style="font-size:1.4rem;"></i>
+    <h4>7. Message to Future Generations</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>What is your message for emerging engineers and scientists?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Patrick Aravena:</strong> Do not surrender to inherited paradigms. The duty of technology is not merely to document crises, but to possess the ethical courage to build tools that restore territorial sovereignty and dignity.</p>
+    </div>
+</div>
+`
+        },
         editorialNature: 'empresa_innovacion',
         editorialNatureLabel: { 
             es: 'INNOVACIÓN & I+D APLICADA • EMPRESAS', 
@@ -1102,6 +1559,149 @@ const initialBlogPosts = [
     {
         id: 'art-residuos-parra',
         slug: 'ale-parra-defensa-territorial-residuos',
+        fullInterviewHtml: {
+            es: `
+<div class="qa-section-header">
+    <i class="fa-solid fa-users-rays text-red" style="font-size:1.4rem;"></i>
+    <h4>1. Trayectoria en RADA y Defensa Ambiental en La Araucanía</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Cómo nace tu compromiso con la defensa ambiental en La Araucanía y el trabajo de RADA?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Ale Parra:</strong> Soy bióloga de formación, especializada en gestión de recursos naturales. Cofundé la Red de Acción por los Derechos Ambientales (RADA) hace más de dos décadas porque vimos cómo se instalaban vertederos municipales de manera abusiva en comunidades campesinas y mapuche.</p>
+        <p>Desde el principio comprendimos que la defensa territorial requiere combinar el rigor científico con el trabajo comunitario e intercultural: saber leer un estudio de impacto ambiental, desenmascarar las trampas técnicas de las empresas y organizar a las comunidades para defender su salud y su tierra.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-fire text-yellow" style="font-size:1.4rem;"></i>
+    <h4>2. Incineración de Basura y Leyes de la Termodinámica</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>En el caso del proyecto incinerador WTE Araucanía, ¿por qué afirmas que quemar basura viola los principios de la física?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Ale Parra:</strong> Es algo muy básico que se enseña en la física elemental: las leyes de la termodinámica. La primera ley establece que la materia y la energía no se crean ni se destruyen, únicamente se transforman. Cuando una empresa incineradora te dice que 'hace desaparecer la basura para generar energía', te está mintiendo.</p>
+        <p>Al quemar un kilo de residuos plásticos, no eliminas nada: transformas ese sólido en toneladas de gases de efecto invernadero, furanos, dioxinas y cenizas volantes cargadas de metales pesados. Los filtros magnéticos pueden retener una parte de las partículas gruesas, pero esas cenizas tóxicas deben ser depositadas en algún vertedero, donde la lluvia las lava y terminan filtrándose a las napas subterráneas y a los ríos que desembocan en el océano.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-triangle-exclamation text-red" style="font-size:1.4rem;"></i>
+    <h4>3. Racismo Ambiental y Zonas de Sacrificio</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Cómo opera el racismo ambiental en la instalación de vertederos e incineradores?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Ale Parra:</strong> En La Araucanía lo hemos documentado con claridad: los vertederos e incineradores nunca se proyectan en los barrios de altos ingresos de las ciudades. Se instalan deliberadamente en territorios rurales empobrecidos, con alta población mapuche, donde las empresas suponen que existirá menor capacidad de resistencia legal y mediática.</p>
+        <p>Esto no es casualidad: documentos de la industria de incineradores en California ya señalaban en los años 80 que la ubicación óptima para estas plantas eran comunidades con bajo nivel de ingresos y menor capital político. La incineración es una herramienta de desplazamiento de la contaminación hacia las poblaciones más vulnerabilizadas.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-recycle text-green" style="font-size:1.4rem;"></i>
+    <h4>4. La Trampa de los Bioplásticos y la Ley PUSU</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Qué ocurre con los llamados 'bioplásticos' y plásticos 'compostables' amparados bajo la Ley de Plásticos de un Solo Uso?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Ale Parra:</strong> Los bioplásticos y plásticos 'compostables' son falsas soluciones que generan una tremenda desinformación. Para que un plástico etiquetado como 'compostable' se degrade, necesita estar en una planta de compostaje industrial con temperaturas continuas superiores a 60 °C y humedad controlada.</p>
+        <p>Si ese bioplástico termina en un río, en la orilla de una playa o en el agua fría del mar chileno, se comporta exactamente igual que un plástico derivado del petróleo: no se biodegrada, se fragmenta en microplásticos y asfixia a la fauna marina. Es el 'remedio peor que la enfermedad', una coartada de la industria para seguir produciendo envases desechables.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-hand-holding-heart text-red" style="font-size:1.4rem;"></i>
+    <h4>5. La Alternativa: Estrategia de Basura Cero</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>¿Cuál es el camino real que propone la Alianza Basura Cero para los municipios y comunidades?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Ale Parra:</strong> La solución real es la estrategia de Basura Cero: más del 50% de los residuos domiciliarios son materia orgánica que jamás debería llegar a un vertedero; debe compostarse en origen para regenerar los suelos agrícolas. El resto debe gestionarse mediante rediseño de envases, sistemas de depósito y retorno de botellas de vidrio, y la prohibición efectiva de plásticos innecesarios.</p>
+        <p>El reciclaje corporativo y la incineración son distracciones para evadir la responsabilidad del productor. La verdadera soberanía territorial consiste en producir menos descartes y recuperar la autonomía de nuestras cuencas.</p>
+    </div>
+</div>
+`,
+            en: `
+<div class="qa-section-header">
+    <i class="fa-solid fa-users-rays text-red" style="font-size:1.4rem;"></i>
+    <h4>1. Trajectory in RADA & Environmental Defense in La Araucanía</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>How did your commitment to territorial defense in La Araucanía and the work of RADA begin?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Ale Parra:</strong> I am a biologist specialized in natural resource management. I co-founded the Environmental Rights Action Network (RADA) over twenty years ago when municipal dumps were systematically forced upon rural campesino and Mapuche communities.</p>
+        <p>From day one, we understood that territorial defense requires fusing rigorous environmental science with intercultural grassroots mobilization: analyzing environmental impact assessments, exposing industry fallacies, and organizing communities to defend their ecosystems.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-fire text-yellow" style="font-size:1.4rem;"></i>
+    <h4>2. Waste Incineration and Thermodynamic Laws</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>In the struggle against the WTE Araucanía incinerator, why do you state that incineration violates physical laws?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Ale Parra:</strong> It is foundational physics: the first law of thermodynamics. Matter and energy are neither created nor destroyed; they only change form. When an incineration company promises to 'make waste disappear while generating clean energy', they are lying.</p>
+        <p>Burning a kilogram of plastic does not eliminate it: it transforms solid matter into greenhouse gases, dioxins, furans and heavy-metal fly ash. Magnetic baghouse filters capture a portion of particulate matter, but those hazardous ashes must be dumped somewhere, where rain leaches toxins into groundwater and rivers that empty into the ocean.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-triangle-exclamation text-red" style="font-size:1.4rem;"></i>
+    <h4>3. Environmental Racism & Sacrifice Zones</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>How does environmental racism manifest in landfill and incinerator sitings?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Ale Parra:</strong> In La Araucanía the pattern is undeniable: waste incinerators are never proposed in affluent city districts. They are deliberately placed in impoverished rural areas with high Mapuche populations, where companies anticipate minimal legal pushback.</p>
+        <p>This follows historic industrial tactics: California incineration manuals from the 1980s explicitly advised locating incinerators in lower-income communities with low political capital. Incineration displaces toxic pollution onto vulnerable populations.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-recycle text-green" style="font-size:1.4rem;"></i>
+    <h4>4. The Myth of Bioplastics and Single-Use Plastic Legislation</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>What is the reality behind 'compostable' bioplastics promoted under single-use plastic laws?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Ale Parra:</strong> Compostable bioplastics are false solutions causing profound public disorientation. A bioplastic requires commercial composting conditions with sustained temperatures over 60 °C and managed aeration to break down.</p>
+        <p>If that bioplastic enters a cold river or seawater, it behaves exactly like petroleum-based plastic: it fragments into microplastics and chokes marine life. It is corporate greenwashing to sustain throwaway packaging.</p>
+    </div>
+</div>
+
+<div class="qa-section-header">
+    <i class="fa-solid fa-hand-holding-heart text-red" style="font-size:1.4rem;"></i>
+    <h4>5. The Real Pathway: Zero Waste Strategy</h4>
+</div>
+<div class="qa-dialogue-block">
+    <div class="qa-question-box">
+        <p>What is the concrete alternative advocated by the Zero Waste Alliance?</p>
+    </div>
+    <div class="qa-answer-box">
+        <p><strong>Ale Parra:</strong> The genuine solution is Zero Waste: over 50% of municipal solid waste is organic matter that should never reach landfills, but rather undergo decentralized composting to regenerate agricultural soils. The rest must be addressed through packaging redesign, refillable deposit-return glass networks, and banning single-use plastics.</p>
+    </div>
+</div>
+`
+        },
         editorialNature: 'activismo_territorial',
         editorialNatureLabel: { 
             es: 'ACTIVISMO & DEFENSA TERRITORIAL', 
@@ -1157,7 +1757,7 @@ const initialBlogPosts = [
 ];
 
 // Sincronización de artículos con LocalStorage para el Panel de Administrador
-const CIT_POSTS_VERSION = 'v5_factual_real_only';
+const CIT_POSTS_VERSION = 'v6_in_depth_interviews';
 const currentSavedVersion = localStorage.getItem('cit_posts_version');
 let storedBlogPosts = localStorage.getItem('cit_blog_posts');
 
@@ -2042,6 +2642,30 @@ function openArticleModal(postId, updateHash = true) {
     modal.classList.add('active');
     renderCommentBoxComponent('articleCommentBox_' + post.id, 'article-' + post.id);
 }
+
+function toggleFullInterview(postId) {
+    const drawer = document.getElementById('qaDrawer_' + postId);
+    const btn = document.getElementById('btnToggleQa_' + postId);
+    if (!drawer || !btn) return;
+
+    if (drawer.style.display === 'none' || drawer.style.display === '') {
+        drawer.style.display = 'block';
+        btn.classList.add('active');
+        const span = btn.querySelector('span');
+        if (span) {
+            span.innerHTML = `<i class="fa-solid fa-book-open-reader text-yellow"></i> ${window.state.lang === 'es' ? 'Ocultar Transcripción Completa' : 'Hide Full Transcript'}`;
+        }
+    } else {
+        drawer.style.display = 'none';
+        btn.classList.remove('active');
+        const span = btn.querySelector('span');
+        if (span) {
+            span.innerHTML = `<i class="fa-solid fa-book-open text-yellow"></i> ${window.state.lang === 'es' ? 'Leer Entrevista Completa en Profundidad (Transcripción Q&A)' : 'Read Full In-Depth Interview (Transcribed Q&A)'}`;
+        }
+    }
+}
+window.toggleFullInterview = toggleFullInterview;
+
 window.openArticleModal = openArticleModal;
 window.closeArticleModal = function() {
     const modal = document.getElementById('articleModal');
