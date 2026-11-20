@@ -499,8 +499,8 @@ const newsletterPages = [
         content: {
             es: `
                 <div class="newsletter-page-slide">
-                    <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-microchip"></i> LA MENTE DEL CÍBORG • PÁGINA 2 DE 3</span>
-                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Termodinámica, Aguas Residuales y Falsas Soluciones #MarYMicroplásticos</h1>
+                    <span class="badge-tag yellow-tag mb-1"><span class="yellow-box" style="width:10px; height:14px; display:inline-block; vertical-align:middle;"></span> ACTIVISMO TERRITORIAL & INNOVACIÓN • PÁGINA 2 DE 3</span>
+                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Falsas Soluciones Industriales y Recuperación Hídrica: Ale Parra y Patrick Aravena</h1>
                     <div class="newsletter-meta mb-3" style="font-size:0.88rem; color:#666; font-family:var(--font-ui);">
                         <span><i class="fa-regular fa-calendar"></i> Edición #1 • Sección Tecnología & Ecología Política</span> • 
                         <span style="color:#8b5cf6; font-weight:600;">#LaMenteDelCíborg</span>
@@ -510,7 +510,7 @@ const newsletterPages = [
 
                     <h3 style="font-family:var(--font-heading); font-size:1.4rem; color:#111; margin-bottom:0.75rem;">2. La Física contra la Incineración: Diálogo con Ale Parra (RADA)</h3>
                     <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
-                        En la sección <em>La Mente del Cíborg</em>, desmontamos las falsas soluciones corporativas con <strong>Ale Parra</strong> (Red de Acción por los Derechos Ambientales - RADA). La primera ley de la termodinámica dicta que la materia no desaparece: quemar basura plástica solo la transforma en gases de efecto invernadero, furanos y cenizas tóxicas que la lluvia y el viento devuelven a las cuencas costeras y al mar.
+                        Desde el activismo y la defensa territorial, conversamos en profundidad con <strong>Ale Parra</strong> (Red de Acción por los Derechos Ambientales - RADA y Alianza Basura Cero Chile) (Red de Acción por los Derechos Ambientales - RADA). La primera ley de la termodinámica dicta que la materia no desaparece: quemar basura plástica solo la transforma en gases de efecto invernadero, furanos y cenizas tóxicas que la lluvia y el viento devuelven a las cuencas costeras y al mar.
                     </p>
 
                     <div class="natgeo-quote" style="background:#f4f4f0; border-left:5px solid #8b5cf6; padding:1.25rem; border-radius:4px; margin:1.25rem 0;">
@@ -562,16 +562,16 @@ const newsletterPages = [
             es: `
                 <div class="newsletter-page-slide">
                     <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-users"></i> SOBERANÍA MARINA & EQUIPO • PÁGINA 3 DE 3</span>
-                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">El Océano como Soberanía: Tres Voces desde Chile #MarYMicroplásticos</h1>
+                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Próximas Investigaciones en Preparación: Tanda Oceánica desde Chile (Prototipo de Pauta)</h1>
                     <div class="newsletter-meta mb-3" style="font-size:0.88rem; color:#666; font-family:var(--font-ui);">
                         <span><i class="fa-regular fa-calendar"></i> Edición #1 • Directorio Científico & Llamado de Acción</span>
                     </div>
 
                     <img src="assets/patagonia.jpg" style="width:100%; height:280px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
 
-                    <h3 style="font-family:var(--font-heading); font-size:1.35rem; color:#111; margin-bottom:0.75rem;">4. La Primera Tanda de Investigación Oceánica Nacional</h3>
+                    <h3 style="font-family:var(--font-heading); font-size:1.35rem; color:#111; margin-bottom:0.75rem;">4. En Producción: Pauta de la Primera Tanda de Investigación Oceánica</h3>
                     <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
-                        Chile alberga el laboratorio natural marino más extenso y extremo del hemisferio sur. En nuestro pipeline editorial de esta edición consolidamos los ejes de trabajo de tres líderes científicos clave:
+                        Chile alberga el laboratorio natural marino más extenso del hemisferio sur. En nuestro pipeline editorial (fase de outreach e investigación previa) estamos preparando los kits de preguntas y pautas para las siguientes tres voces clave:
                     </p>
 
                     <div style="display:grid; grid-template-columns:1fr; gap:0.85rem; margin:1.25rem 0;">
@@ -1101,115 +1101,63 @@ const initialBlogPosts = [
     },
     {
         id: 'art-residuos-parra',
-        slug: 'ale-parra-violencia-digital-ciborg',
-        editorialNature: 'mente_ciborg',
+        slug: 'ale-parra-defensa-territorial-residuos',
+        editorialNature: 'activismo_territorial',
         editorialNatureLabel: { 
-            es: 'LA MENTE DEL CÍBORG • ACTIVISMO & TECNOPOLÍTICA', 
-            en: 'THE CYBORG MIND • ACTIVISM & TECHNOPOLITICS' 
+            es: 'ACTIVISMO & DEFENSA TERRITORIAL', 
+            en: 'ACTIVISM & TERRITORIAL DEFENSE' 
         },
-        tagClass: 'purple-tag',
-        category: 'ciborg',
-        categoryName: { es: 'TECNOPOLÍTICA & IA', en: 'TECHNOPOLITICS & AI' },
+        tagClass: 'red-tag',
+        category: 'comunidad',
+        categoryName: { es: 'DEFENSA TERRITORIAL & BASURA CERO', en: 'TERRITORIAL DEFENSE & ZERO WASTE' },
         title: { 
-            es: 'Violencia digital, IA y resistencia ambiental: Ale Parra en La Mente del Cíborg', 
-            en: 'Digital Violence, AI and Environmental Resistance: Ale Parra on The Cyborg Mind' 
+            es: 'Defender el territorio frente a la incineración: Ale Parra y la lucha contra el negocio de la basura', 
+            en: 'Defending the Territory Against Incineration: Ale Parra and the Struggle Against the Waste Business' 
         },
-        author: 'Ale Parra & La Mente del Cíborg',
+        author: 'Ale Parra & Equipo Ciencia i Territorio',
         authorAvatar: 'assets/rienzi_clean.jpg',
         date: '15 Nov 2026',
         readTime: '11 min lectura',
         img: 'assets/ciborg_spectrogram.jpg',
-        quote: 'Cuando el debate ambiental amenaza intereses industriales, la disputa se traslada al plano informacional: se usan redes sociales, campañas coordinadas y piezas generadas con IA para erosionar reputaciones y aislar a activistas territoriales.',
+        quote: 'La primera ley de la termodinámica es implacable: la materia no se destruye, solo se transforma. Quemar basura en una planta incineradora no elimina el plástico: lo convierte en gases de efecto invernadero, dioxinas y cenizas cargadas de metales pesados que envenenan las cuencas y el mar.',
         excerpt: { 
-            es: 'Ale Parra (Red de Acción por los Derechos Ambientales - RADA) analiza la violencia digital como infraestructura de disciplinamiento, la oposición a la incineración de basura y cómo sostener una organización frente a campañas automatizadas.', 
-            en: 'Ale Parra (RADA) examines digital violence as disciplining infrastructure, opposition to waste incineration, and how grassroots movements resist automated disinformation campaigns.' 
+            es: 'Ale Parra (co-fundadora de la Red de Acción por los Derechos Ambientales - RADA y coordinadora de la Alianza Basura Cero Chile) analiza la oposición al proyecto de incineración WTE Araucanía, el racismo ambiental y las leyes físicas que desmontan las falsas soluciones corporativas.', 
+            en: 'Ale Parra (co-founder of RADA and coordinator of the Zero Waste Chile Alliance) discusses the opposition to the WTE Araucanía waste incineration project, environmental racism, and the physical laws debunking industrial false solutions.' 
         },
         content: { 
-            es: `<p class="lead-text">En la intersección entre ecología y tecnología, los conflictos territoriales ya no se libran únicamente en audiencias públicas o cortes ambientales. Cuando los intereses corporativos de la industria del plástico y la incineración se ven amenazados por la evidencia científica y la movilización popular, la ofensiva muta hacia el ecosistema digital: campañas coordinadas de desprestigio, perfiles falsos y piezas audiovisuales manipuladas con Inteligencia Artificial.</p>
+            es: `<p class="lead-text">En el debate ambiental contemporáneo, la industria del plástico y los promotores de la incineración de basura intentan presentar la combustión masiva y el llamado 'reciclaje químico' como alternativas ecológicas de vanguardia. Sin embargo, confrontadas con las leyes más elementales de la física y con la realidad de las comunidades de sacrificio, estas tecnologías revelan su verdadera función: perpetuar la extracción de hidrocarburos trasladando la contaminación sólida hacia la atmósfera, las aguas subterráneas y los océanos.</p>
 
-            <div class="natgeo-quote" style="background:#f8fafc; border-left:4px solid #8b5cf6; padding:1.2rem; margin:1.5rem 0;">
-                <strong style="color:#0f172a; display:block; margin-bottom:0.4rem;">Diálogo con Ale Parra (RADA / La Mente del Cíborg):</strong>
-                <em>"La violencia digital opera como una infraestructura invisible que busca expulsarte del debate público. Cuando circularon imágenes y videos alterados con IA para vincularme falsamente a figuras políticas y desacreditar el trabajo de RADA, entendí que las redes sociales no son simples canales neutrales: son el campo de batalla donde el capital extractivo intenta quebrar la salud mental y la credibilidad de los defensores."</em>
+            <div class="natgeo-quote" style="background:#f8fafc; border-left:4px solid #ef4444; padding:1.2rem; margin:1.5rem 0;">
+                <strong style="color:#0f172a; display:block; margin-bottom:0.4rem;">Diálogo con Ale Parra (Bióloga, Co-fundadora de RADA / Alianza Basura Cero Chile):</strong>
+                <em>"La primera ley de la termodinámica nos enseña que nada se crea ni desaparece en el universo; todo se transforma. Cuando incineras un kilo de plástico o basura, no lo haces desaparecer: lo conviertes en gases de efecto invernadero, furanos, dioxinas y cenizas cargadas de metales pesados. Los filtros magnéticos capturan parte de las partículas, pero generan un residuo altamente peligroso que termina en vertederos de zonas de sacrificio, filtrándose inexorablemente a las napas y llegando al mar a través de los ríos."</em>
             </div>
 
-            <h3 style="font-family:var(--font-heading); margin-top:1.8rem;">La Disputa Informacional y el Negocio de la Basura</h3>
-            <p>Parra detalla la larga lucha contra el proyecto de incineración WTE Araucanía y las trampas de la Ley de Plásticos de un Solo Uso (PUSU): bajo la fachada de 'plásticos compostables' o 'reciclaje químico', la industria desplaza la contaminación mientras promueve tecnologías de combustión que violan la primera ley de la termodinámica, transformando desechos sólidos en dioxinas, furanos y cenizas tóxicas.</p>
+            <h3 style="font-family:var(--font-heading); margin-top:1.8rem;">La Lucha contra WTE Araucanía y el Racismo Ambiental</h3>
+            <p>Parra expone cómo el proyecto de incineración WTE en La Araucanía replica patrones históricos de racismo ambiental: la instalación sistemática de basurales, vertederos e incineradores en comunidades rurales, campesinas y comunidades mapuche con menor capital político y capacidad de defensa legal. Documentos de la propia industria de incineración en California evidencian que las empresas eligen deliberadamente territorios vulnerabilizados para evitar la resistencia ciudadana.</p>
 
-            <div style="background:rgba(139,92,246,0.08); border:1px solid #8b5cf6; border-radius:8px; padding:1.2rem; margin:1.5rem 0;">
-                <h4 style="color:#7c3aed; margin-bottom:0.5rem;"><i class="fa-solid fa-shield-halved"></i> Estrategias de Autocuidado y Resistencia Cíborg</h4>
-                <p style="margin:0; color:#334155; line-height:1.6;">Frente a la automatización del acoso, la respuesta de RADA y la Alianza Basura Cero no ha sido el aislamiento, sino la construcción de <strong>redes de cuidado territorial e informacional</strong>: protocolos de verificación colectiva, archivo descentralizado de evidencia, blindaje digital y el retorno a las asambleas comunitarias donde el algoritmo no puede distorsionar la verdad.</p>
+            <h3 style="font-family:var(--font-heading); margin-top:1.8rem;">La Trampa de los Bioplásticos y la Ley PUSU</h3>
+            <p>Asimismo, la activista desmitifica la trampa de los 'bioplásticos' y plásticos 'compostables' amparados bajo reglamentos permisivos: estas materias requieren condiciones industriales controladas de temperatura y presión (más de 60 °C constantes) para degradarse. En el agua salada del océano o en el suelo frío del sur de Chile, un bioplástico se comporta exactamente como un plástico convencional derivado del petróleo, fragmentándose en microplásticos que asfixian la vida marina.</p>
+
+            <div style="background:rgba(239,68,68,0.08); border:1px solid #ef4444; border-radius:8px; padding:1.2rem; margin:1.5rem 0;">
+                <h4 style="color:#dc2626; margin-bottom:0.5rem;"><i class="fa-solid fa-recycle"></i> Basura Cero como Alternativa Real</h4>
+                <p style="margin:0; color:#334155; line-height:1.6;">La verdadera solución no es buscar nuevas formas de quemar residuos, sino implementar la estrategia de <strong>Basura Cero</strong>: rediseño de envases, prohibición efectiva de plásticos innecesarios, compostaje comunitario descentralizado de la fracción orgánica (que representa más del 50% de la basura) y respeto irrestricto a los derechos humanos y ambientales de los territorios.</p>
             </div>
 
             <div style="background:#f1f5f9; border-radius:6px; padding:0.8rem 1rem; margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
-                <span style="font-size:0.8rem; font-weight:700; color:#475569;"><i class="fa-solid fa-tags text-purple"></i> Descriptores temáticos:</span>
-                <span style="color:#7c3aed; font-size:0.85rem; font-weight:600;">#LaMenteDelCíborg #ViolenciaDigital #BasuraCero #RADA #JusticiaAmbiental #MarYMicroplásticos #Tecnopolítica</span>
+                <span style="font-size:0.8rem; font-weight:700; color:#475569;"><i class="fa-solid fa-tags text-red"></i> Descriptores temáticos:</span>
+                <span style="color:#dc2626; font-size:0.85rem; font-weight:600;">#ActivismoTerritorial #BasuraCero #RADA #NoALaIncineración #JusticiaAmbiental #Termodinámica #MarYMicroplásticos</span>
             </div>`, 
-            en: `<p class="lead-text">At the crossroads of ecology and technology, environmental disputes are increasingly weaponized in digital spheres. When corporate interests in plastic production and waste incineration face public scrutiny, pushback transforms into automated harassment campaigns, coordinated trolling and AI-generated disinformation.</p>
-            <p>Ale Parra (RADA) discusses surviving digital violence, combating corporate greenwashing in Chile, and building grassroots technopolitical resilience to protect both communities and ecosystems.</p>
+            en: `<p class="lead-text">Waste incineration and chemical recycling are frequently marketed as green solutions. Yet under the first law of thermodynamics, matter is never destroyed: burning municipal waste and plastics merely converts solid mass into toxic dioxins, furans and heavy metal ashes that settle into coastal watersheds and marine environments.</p>
+            <p>Biologist Ale Parra (co-founder of RADA and coordinator of the Zero Waste Chile Alliance) details the community struggle against the WTE Araucanía incinerator, exposing environmental racism in waste site selection and dismantling the corporate myth of compostable bioplastics.</p>
             <div style="background:#f1f5f9; border-radius:6px; padding:0.8rem 1rem; margin-top:1.5rem;">
-                <span style="color:#7c3aed; font-size:0.85rem; font-weight:600;">#CyborgMind #DigitalViolence #ZeroWaste #EnvironmentalJustice #Technopolitics</span>
-            </div>` 
-        }
-    },
-    {
-        id: 'art-oceanos-chile',
-        slug: 'soberania-marina-oceanos-chile',
-        editorialNature: 'gobernanza_soberania',
-        editorialNatureLabel: { 
-            es: 'SOBERANÍA & GOBERNANZA PÚBLICA', 
-            en: 'SOVEREIGNTY & PUBLIC GOVERNANCE' 
-        },
-        tagClass: 'yellow-tag',
-        category: 'oceanos',
-        categoryName: { es: 'SOBERANÍA MARINA & POLÍTICA', en: 'MARINE SOVEREIGNTY & POLICY' },
-        title: { 
-            es: 'El océano como soberanía y termómetro del clima: Tres pioneros de la ciencia marina en Chile', 
-            en: 'The Ocean as Sovereignty and Climate Thermometer: Three Pioneers of Marine Science in Chile' 
-        },
-        author: 'Equipo Editorial Ciencia i Territorio',
-        authorAvatar: 'assets/daniel_clean.jpg',
-        date: '12 Nov 2026',
-        readTime: '9 min lectura',
-        img: 'assets/ocean.jpg',
-        quote: 'Lo que no vemos del océano también define nuestro futuro. Chile tiene más de 4.000 kilómetros de costa y la Fosa de Atacama: es nuestra responsabilidad generar ciencia soberana que proteja los ecosistemas marinos. — Osvaldo Ulloa (IMO)',
-        excerpt: { 
-            es: 'Primera tanda de investigación: Camila Fernández (COPAS Coastal), Renato Quiñones (INCAR) y Osvaldo Ulloa (IMO/UdeC). Clima, acuicultura sustentable y exploración abisal para proteger el Pacífico sur.', 
-            en: 'First research round: Camila Fernández (COPAS Coastal), Renato Quiñones (INCAR) and Osvaldo Ulloa (IMO/UdeC). Climate, sustainable aquaculture and abyssal exploration to safeguard the South Pacific.' 
-        },
-        content: { 
-            es: `<p class="lead-text">Chile no es solo una faja estrecha de tierra; es ante todo un territorio marítimo con una de las zonas económicas exclusivas más extensas del planeta. Desde los fiordos patagónicos hasta las profundidades abisales de la Fosa de Atacama, el Pacífico sur representa el termómetro más sensible de la crisis climática y el sumidero final de contaminantes sintéticos.</p>
-
-            <h3 style="font-family:var(--font-heading); margin-top:1.5rem;">Tres Voces Clave para la Soberanía Oceánica</h3>
-            <div style="display:grid; grid-template-columns:1fr; gap:1.2rem; margin:1.5rem 0;">
-                <div style="background:#f8fafc; border-left:4px solid #06b6d4; padding:1rem;">
-                    <strong style="color:#0891b2;">1. Dra. Camila Fernández (Directora COPAS Coastal):</strong>
-                    <p style="margin:0.4rem 0 0 0; color:#334155; font-size:0.95rem;">El mar como actor geopolítico y regulador biogeoquímico. Cómo traducir la ciencia dura de las zonas costeras a políticas públicas y tratados climáticos vinculantes.</p>
-                </div>
-                <div style="background:#f8fafc; border-left:4px solid #10b981; padding:1rem;">
-                    <strong style="color:#059669;">2. Dr. Renato Quiñones (Director INCAR):</strong>
-                    <p style="margin:0.4rem 0 0 0; color:#334155; font-size:0.95rem;">¿Cómo producir desde el mar sin destruirlo? Las tensiones estructurales entre industria acuícola intensiva, microplásticos derivados de aparejos de pesca y preservación de ecosistemas bentónicos.</p>
-                </div>
-                <div style="background:#f8fafc; border-left:4px solid #3b82f6; padding:1rem;">
-                    <strong style="color:#2563eb;">3. Dr. Osvaldo Ulloa (Director Instituto Milenio de Oceanografía - IMO):</strong>
-                    <p style="margin:0.4rem 0 0 0; color:#334155; font-size:0.95rem;">Exploración a 8.000 metros en la Fosa de Atacama. Ciencia chilena de frontera y por qué lo invisible del océano profundo determina el equilibrio de la biósfera.</p>
-                </div>
-            </div>
-
-            <div style="background:#f1f5f9; border-radius:6px; padding:0.8rem 1rem; margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
-                <span style="font-size:0.8rem; font-weight:700; color:#475569;"><i class="fa-solid fa-tags text-yellow"></i> Descriptores temáticos:</span>
-                <span style="color:#0284c7; font-size:0.85rem; font-weight:600;">#MarYMicroplásticos #COPASCoastal #INCAR #IMO #FosaDeAtacama #SoberaníaCientífica #ChileMarítimo</span>
-            </div>`, 
-            en: `<p class="lead-text">Chile is fundamentally a maritime territory. From Patagonian fjords to the abyssal depth of the Atacama Trench, the South Pacific serves as the global climate thermometer and ultimate sink for human pollutants.</p>
-            <p>Our first research series features three pioneers of Chilean oceanography: Dr. Camila Fernández (COPAS Coastal), Dr. Renato Quiñones (INCAR), and Dr. Osvaldo Ulloa (Millennium Institute of Oceanography - IMO), setting the roadmap for marine governance and autonomous scientific exploration.</p>
-            <div style="background:#f1f5f9; border-radius:6px; padding:0.8rem 1rem; margin-top:1.5rem;">
-                <span style="color:#0284c7; font-size:0.85rem; font-weight:600;">#MarYMicroplastics #COPASCoastal #INCAR #IMO #AtacamaTrench #MarineSovereignty</span>
+                <span style="color:#dc2626; font-size:0.85rem; font-weight:600;">#TerritorialActivism #ZeroWaste #RADA #NoIncineration #EnvironmentalJustice #Thermodynamics</span>
             </div>` 
         }
     }
 ];
 
 // Sincronización de artículos con LocalStorage para el Panel de Administrador
-const CIT_POSTS_VERSION = 'v4_editorial_taxonomy_methodology';
+const CIT_POSTS_VERSION = 'v5_factual_real_only';
 const currentSavedVersion = localStorage.getItem('cit_posts_version');
 let storedBlogPosts = localStorage.getItem('cit_blog_posts');
 
