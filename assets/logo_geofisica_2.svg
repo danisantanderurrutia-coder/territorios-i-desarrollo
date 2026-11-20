@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1329"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="mantle2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#075985"/>
+    </linearGradient>
+    <radialGradient id="core2" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Globe Base -->
+  <circle cx="250" cy="250" r="175" fill="url(#bg2)" stroke="#38bdf8" stroke-width="2"/>
+  
+  <!-- Contour Elevation Lines (Andes relief) -->
+  <path d="M 120 200 Q 150 170 190 190 T 210 260 T 180 340 T 150 380" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.8"/>
+  <path d="M 135 220 Q 160 195 185 210 T 200 270 T 175 330" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.6"/>
+  <path d="M 150 240 Q 170 220 180 230 T 190 280 T 170 310" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.4"/>
+
+  <!-- Topographic Nodes / GPS Sensors -->
+  <circle cx="190" cy="190" r="4" fill="#facc15"/>
+  <circle cx="210" cy="260" r="4" fill="#facc15"/>
+  <circle cx="180" cy="340" r="4" fill="#facc15"/>
+  <line x1="190" y1="190" x2="210" y2="260" stroke="#facc15" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="210" y1="260" x2="180" y2="340" stroke="#facc15" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Isometric Wedge Cutaway with Isoline Facets -->
+  <path d="M 250 250 L 373 127 A 175 175 0 0 1 425 250 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M 250 250 L 425 250 A 175 175 0 0 1 373 373 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+
+  <!-- Topographic Steps inside the Cut -->
+  <path d="M 250 250 L 345 155 A 135 135 0 0 1 385 250 Z" fill="none" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M 250 250 L 385 250 A 135 135 0 0 1 345 345 Z" fill="none" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <path d="M 250 250 L 315 185 A 90 90 0 0 1 340 250 Z" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M 250 250 L 340 250 A 90 90 0 0 1 315 315 Z" fill="none" stroke="#38bdf8" stroke-width="2"/>
+
+  <!-- High-Precision Cyan Core -->
+  <path d="M 250 250 L 285 215 A 50 50 0 0 1 300 250 Z" fill="url(#core2)"/>
+  <path d="M 250 250 L 300 250 A 50 50 0 0 1 285 285 Z" fill="url(#core2)"/>
+  <circle cx="250" cy="250" r="14" fill="#ffffff"/>
+  
+  <!-- Outer Compass Markings -->
+  <circle cx="250" cy="250" r="190" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="2 8"/>
+  <line x1="250" y1="50" x2="250" y2="70" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="50" y1="250" x2="70" y2="250" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="250" y1="430" x2="250" y2="450" stroke="#38bdf8" stroke-width="2"/>
+</svg>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santuario de Administración | Ciencia i Territorio</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;0,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Hoja de Estilo del Santuario de Administración -->
+    <link rel="stylesheet" href="admin-sanctuary.css">
+</head>
+<body class="sanctuary-wrapper">
+
+    <!-- ================= 1. GATEKEEPER - PANTALLA DE BLOQUEO ================= -->
+    <div id="sanctuaryGatekeeperView" class="gatekeeper-container">
+        <div class="gatekeeper-card">
+            <div class="gatekeeper-icon-badge">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h1 class="gatekeeper-title">Admin Sanctuary</h1>
+            <p class="gatekeeper-subtitle">Ciencia i Territorio • Centro de Operaciones</p>
+
+            <div class="gatekeeper-pin-dots">
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+            </div>
+
+            <div class="gatekeeper-input-wrap">
+                <input type="password" id="gatekeeperPinInput" class="gatekeeper-pin-input" placeholder="••••" maxlength="8" autofocus>
+            </div>
+
+            <div class="gatekeeper-keypad">
+                <button type="button" class="keypad-btn" data-val="1">1</button>
+                <button type="button" class="keypad-btn" data-val="2">2</button>
+                <button type="button" class="keypad-btn" data-val="3">3</button>
+                <button type="button" class="keypad-btn" data-val="4">4</button>
+                <button type="button" class="keypad-btn" data-val="5">5</button>
+                <button type="button" class="keypad-btn" data-val="6">6</button>
+                <button type="button" class="keypad-btn" data-val="7">7</button>
+                <button type="button" class="keypad-btn" data-val="8">8</button>
+                <button type="button" class="keypad-btn" data-val="9">9</button>
+                <button type="button" class="keypad-btn keypad-btn-special" data-val="clear"><i class="fa-solid fa-trash-can"></i></button>
+                <button type="button" class="keypad-btn" data-val="0">0</button>
+                <button type="button" class="keypad-btn keypad-btn-special" data-val="backspace"><i class="fa-solid fa-delete-left"></i></button>
+            </div>
+
+            <button type="button" id="gatekeeperSubmitBtn" class="gatekeeper-btn-submit">
+                <i class="fa-solid fa-unlock-keyhole"></i> Desbloquear Sanctuary
+            </button>
+
+            <div id="gatekeeperErrorMsg" class="gatekeeper-error-msg"></div>
+
+            <div style="margin-top:1.5rem;">
+                <a href="index.html" style="color:var(--sanctuary-text-dim); font-size:0.82rem; text-decoration:none;">
+                    <i class="fa-solid fa-arrow-left"></i> Volver a la plataforma pública
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 2. DASHBOARD PRINCIPAL DEL SANTUARIO ================= -->
+    <div id="sanctuaryDashboardView" class="sanctuary-dashboard" style="display:none;">
+        
+        <!-- Topbar -->
+        <header class="sanctuary-topbar">
+            <div class="sanctuary-brand">
+                <img src="assets/logo_nodo_territorio.svg" alt="Logo" style="height:32px; width:auto;">
+                <span class="sanctuary-brand-title">Ciencia <span style="color:var(--sanctuary-gold);">i</span> Territorio</span>
+                <span class="sanctuary-brand-badge">Sanctuary v2.0</span>
+            </div>
+
+            <div class="sanctuary-topbar-actions">
+                <a href="index.html" target="_blank" class="sanctuary-btn-pill" title="Ver sitio web en vivo">
+                    <i class="fa-solid fa-globe"></i> Ver Sitio Web
+                </a>
+                <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.openArticleEditor()" title="Crear nuevo artículo">
+                    <i class="fa-solid fa-plus"></i> Nuevo Artículo
+                </button>
+                <button type="button" class="sanctuary-btn-pill btn-red" onclick="window.adminSanctuary.logout()" title="Cerrar sesión de administrador">
+                    <i class="fa-solid fa-right-from-bracket"></i> Salir
+                </button>
+            </div>
+        </header>
+
+        <!-- Body Layout (Sidebar + Main Content) -->
+        <div class="sanctuary-body">
+            
+            <!-- Sidebar Navigation -->
+            <aside class="sanctuary-sidebar">
+                <span class="sidebar-nav-title">Contenidos & Media</span>
+                <button type="button" class="sidebar-nav-btn active" data-section="articulos" onclick="window.adminSanctuary.switchSection('articulos')">
+                    <div><i class="fa-solid fa-newspaper text-yellow"></i> Artículos & Blog</div>
+                </button>
+                <button type="button" class="sidebar-nav-btn" data-section="comunidad" onclick="window.adminSanctuary.switchSection('comunidad')">
+                    <div><i class="fa-solid fa-comments text-cyan"></i> Moderación Comunidad</div>
+                    <span id="sidebarCommunityBadge" class="sidebar-badge sidebar-badge-purple" style="display:none;">0</span>
+                </button>
+                <button type="button" class="sidebar-nav-btn" data-section="multimedia" onclick="window.adminSanctuary.switchSection('multimedia')">
+                    <div><i class="fa-solid fa-images"></i> Galerías & Fotos</div>
+                </button>
+
+                <span class="sidebar-nav-title">Estructura & Monetización</span>
+                <button type="button" class="sidebar-nav-btn" data-section="menu" onclick="window.adminSanctuary.switchSection('menu')">
+                    <div><i class="fa-solid fa-bars-staggered text-green"></i> Menús & Navegación</div>
+                </button>
+                <button type="button" class="sidebar-nav-btn" data-section="servicios" onclick="window.adminSanctuary.switchSection('servicios')">
+                    <div><i class="fa-solid fa-briefcase"></i> Servicios & Tarifas</div>
+                </button>
+                <button type="button" class="sidebar-nav-btn" data-section="cursos" onclick="window.adminSanctuary.switchSection('cursos')">
+                    <div><i class="fa-solid fa-graduation-cap"></i> Cursos & Talleres</div>
+                </button>
+
+                <span class="sidebar-nav-title">Seguridad & Sistema</span>
+                <button type="button" class="sidebar-nav-btn" data-section="respaldos" onclick="window.adminSanctuary.switchSection('respaldos')">
+                    <div><i class="fa-solid fa-database text-yellow"></i> Respaldos JSON</div>
+                </button>
+                <button type="button" class="sidebar-nav-btn" data-section="ajustes" onclick="window.adminSanctuary.switchSection('ajustes')">
+                    <div><i class="fa-solid fa-gear"></i> Ajustes & Clave PIN</div>
+                </button>
+            </aside>
+
+            <!-- Main Panel Area -->
+            <main class="sanctuary-main">
+                
+                <!-- SECCIÓN 1: ARTÍCULOS & BLOG -->
+                <section id="section-articulos" class="sanctuary-section active">
+                    <div class="section-header-row">
+                        <div class="section-title-wrap">
+                            <h2>Gestor Editorial de Artículos</h2>
+                            <p>Crea, edita, publica o archiva reportajes e investigaciones territoriales.</p>
+                        </div>
+                        <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.openArticleEditor()">
+                            <i class="fa-solid fa-feather-pointed"></i> Redactar Nuevo Artículo
+                        </button>
+                    </div>
+
+                    <!-- Toolbar de búsqueda y filtros -->
+                    <div class="sanctuary-toolbar">
+                        <input type="text" id="articleSearchInput" class="toolbar-search-input" placeholder="Buscar por título o autor..." oninput="window.adminSanctuary.articleSearch = this.value; window.adminSanctuary.switchSection('articulos');">
+                        
+                        <div class="toolbar-pills-group">
+                            <button type="button" class="toolbar-pill-btn active" onclick="document.querySelectorAll('#section-articulos .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.articleFilter='todos'; window.adminSanctuary.switchSection('articulos');">Todos</button>
+                            <button type="button" class="toolbar-pill-btn" onclick="document.querySelectorAll('#section-articulos .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.articleFilter='publicado'; window.adminSanctuary.switchSection('articulos');">Publicados</button>
+                            <button type="button" class="toolbar-pill-btn" onclick="document.querySelectorAll('#section-articulos .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.articleFilter='borrador'; window.adminSanctuary.switchSection('articulos');">Borradores</button>
+                            <button type="button" class="toolbar-pill-btn" onclick="document.querySelectorAll('#section-articulos .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.articleFilter='destacado'; window.adminSanctuary.switchSection('articulos');">Destacados</button>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de artículos -->
+                    <div class="sanctuary-table-wrap">
+                        <table class="sanctuary-table">
+                            <thead>
+                                <tr>
+                                    <th>Artículo & Pilar</th>
+                                    <th>Autor</th>
+                                    <th>Fecha</th>
+                                    <th>Estado</th>
+                                    <th>Lectura</th>
+                                    <th style="text-align:right;">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="articlesTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 2: MODERACIÓN DE COMUNIDAD VIRTUAL -->
+                <section id="section-comunidad" class="sanctuary-section">
+                    <div class="section-header-row">
+                        <div class="section-title-wrap">
+                            <h2>Bandeja de Moderación • Comunidad Virtual</h2>
+                            <p>Revisa y aprueba tesis de grado, investigaciones de campo y proyectos enviados por la ciudadanía.</p>
+                        </div>
+                    </div>
+
+                    <div class="sanctuary-toolbar">
+                        <div class="toolbar-pills-group">
+                            <button type="button" class="toolbar-pill-btn active" onclick="document.querySelectorAll('#section-comunidad .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.communityFilter='pendientes'; window.adminSanctuary.switchSection('comunidad');">
+                                <i class="fa-solid fa-clock"></i> Pendientes de Revisión
+                            </button>
+                            <button type="button" class="toolbar-pill-btn" onclick="document.querySelectorAll('#section-comunidad .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.communityFilter='aprobado'; window.adminSanctuary.switchSection('comunidad');">
+                                <i class="fa-solid fa-circle-check"></i> Aprobados (En el Muro)
+                            </button>
+                            <button type="button" class="toolbar-pill-btn" onclick="document.querySelectorAll('#section-comunidad .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.communityFilter='rechazado'; window.adminSanctuary.switchSection('comunidad');">
+                                <i class="fa-solid fa-circle-xmark"></i> Rechazados
+                            </button>
+                            <button type="button" class="toolbar-pill-btn" onclick="document.querySelectorAll('#section-comunidad .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.communityFilter='todos'; window.adminSanctuary.switchSection('comunidad');">
+                                Ver Todos
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="communityModerationContainer" class="moderation-grid"></div>
+                </section>
+
+                <!-- SECCIÓN 3: MULTIMEDIA & GALERÍAS -->
+                <section id="section-multimedia" class="sanctuary-section">
+                    <div class="section-header-row">
+                        <div class="section-title-wrap">
+                            <h2>Galería Fotográfica del Repositorio</h2>
+                            <p>Vista unificada de todas las imágenes de portadas y colecciones complementarias del proyecto.</p>
+                        </div>
+                    </div>
+                    <div id="multimediaGalleryContainer" class="gallery-preview-grid"></div>
+                </section>
+
+                <!-- SECCIÓN 4: GESTOR DE MENÚS Y NAVEGACIÓN -->
+                <section id="section-menu" class="sanctuary-section">
+                    <div class="section-header-row">
+                        <div class="section-title-wrap">
+                            <h2>Arquitectura de Información & Menús</h2>
+                            <p>Modifica dinámicamente las etiquetas de los botones del menú y del pie de página sin tocar código fuente.</p>
+                        </div>
+                        <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.saveMenuLabels()">
+                            <i class="fa-solid fa-floppy-disk"></i> Guardar y Aplicar al Menú
+                        </button>
+                    </div>
+
+                    <div id="menuEditorGrid" class="menu-editor-grid"></div>
+                </section>
+
+                <!-- SECCIÓN 5: SERVICIOS Y MONETIZACIÓN -->
+                <section id="section-servicios" class="sanctuary-section">
+                    <div class="section-header-row">
+                        <div class="section-title-wrap">
+                            <h2>Catálogo de Servicios Profesionales & Tarifas Éticas</h2>
+                            <p>Propuestas de consultoría, peritajes ambientales y apoyo técnico a comunidades.</p>
+                        </div>
+                    </div>
+                    <div id="servicesAdminContainer"></div>
+                </section>
+
+                <!-- SECCIÓN 6: CURSOS Y FORMACIÓN -->
+                <section id="section-cursos" class="sanctuary-section">
+                    <div class="section-header-row">
+                        <div class="section-title-wrap">
+                            <h2>Oferta de Cursos Gratuitos y Especializaciones</h2>
+                            <p>Programas de formación popular y especializaciones técnicas avanzadas.</p>
+                        </div>
+                    </div>
+                    <div id="coursesAdminContainer"></div>
+                </section>
+
+                <!-- SECCIÓN 7: RESPALDOS JSON (EXPORT / IMPORT) -->
+                <section id="section-respaldos" class="sanctuary-section">
+                    <div class="section-header-row">
+                        <div class="section-title-wrap">
+                            <h2>Persistencia & Copia de Seguridad JSON</h2>
+                            <p>Empaqueta o restaura todos los contenidos, menús, fotos en base64 y cursos en un único archivo portable.</p>
+                        </div>
+                    </div>
+
+                    <div class="backup-grid">
+                        <!-- Card Exportar -->
+                        <div class="backup-card">
+                            <div class="backup-card-icon export">
+                                <i class="fa-solid fa-cloud-arrow-down"></i>
+                            </div>
+                            <h3 style="font-family:var(--sanctuary-font-heading); font-size:1.3rem; color:#ffffff;">Exportar Respaldo JSON</h3>
+                            <p style="font-size:0.9rem; color:var(--sanctuary-text-muted); line-height:1.6;">
+                                Genera un archivo <code>.json</code> completo con todos los artículos, galerías, menús configurados, aportes ciudadanos y servicios actuales.
+                            </p>
+                            <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.exportBackupJSON()">
+                                <i class="fa-solid fa-download"></i> 📥 Exportar Respaldo JSON
+                            </button>
+                        </div>
+
+                        <!-- Card Importar -->
+                        <div class="backup-card">
+                            <div class="backup-card-icon import">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <h3 style="font-family:var(--sanctuary-font-heading); font-size:1.3rem; color:#ffffff;">Importar Respaldo JSON</h3>
+                            <p style="font-size:0.9rem; color:var(--sanctuary-text-muted); line-height:1.6;">
+                                Carga un archivo JSON de respaldo previo. Se validará su contenido y se restaurarán todos los datos de la plataforma en un clic.
+                            </p>
+                            <label class="sanctuary-btn-pill" style="cursor:pointer;">
+                                <i class="fa-solid fa-upload"></i> 📤 Seleccionar Archivo JSON
+                                <input type="file" accept=".json" style="display:none;" onchange="window.adminSanctuary.importBackupJSON(this)">
+                            </label>
+                        </div>
+
+                        <!-- Card Reset de Fábrica -->
+                        <div class="backup-card" style="grid-column: 1 / -1;">
+                            <div class="backup-card-icon reset">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <h3 style="font-family:var(--sanctuary-font-heading); font-size:1.3rem; color:#ffffff;">Restablecer Datos de Fábrica (Seed)</h3>
+                            <p style="font-size:0.9rem; color:var(--sanctuary-text-muted); line-height:1.6;">
+                                Limpia las modificaciones guardadas en el navegador y recarga los contenidos semilla originales de Ciencia i Territorio.
+                            </p>
+                            <button type="button" class="sanctuary-btn-pill btn-red" onclick="window.adminSanctuary.resetToSeedData()">
+                                <i class="fa-solid fa-rotate-left"></i> Restablecer a Datos Iniciales
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 8: AJUSTES Y CLAVE PIN -->
+                <section id="section-ajustes" class="sanctuary-section">
+                    <div class="section-header-row">
+                        <div class="section-title-wrap">
+                            <h2>Ajustes del Santuario & Seguridad</h2>
+                            <p>Configura la clave maestra o PIN de seguridad para acceder a este panel de administración.</p>
+                        </div>
+                    </div>
+
+                    <div style="background:var(--sanctuary-surface); border:1px solid var(--sanctuary-border); border-radius:var(--sanctuary-radius-lg); padding:2rem; max-width:600px;">
+                        <h3 style="font-family:var(--sanctuary-font-heading); font-size:1.2rem; color:#ffffff; margin-bottom:0.75rem;">
+                            <i class="fa-solid fa-key text-yellow"></i> Cambiar Clave Maestra / PIN
+                        </h3>
+                        <p style="font-size:0.9rem; color:var(--sanctuary-text-muted); line-height:1.6; margin-bottom:1.5rem;">
+                            El PIN actual por defecto es <code>2026</code>. Puedes cambiarlo por cualquier clave numérica o alfanumérica para proteger el acceso a la plataforma.
+                        </p>
+                        <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.changeMasterPin()">
+                            <i class="fa-solid fa-shield-halved"></i> Modificar Clave Maestra
+                        </button>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ================= 3. MODAL DE CREACIÓN / EDICIÓN DE ARTÍCULO ================= -->
+    <div id="articleEditModal" class="sanctuary-edit-modal">
+        <div class="edit-modal-dialog">
+            <div class="edit-modal-header">
+                <h3 id="editModalHeading">Editar Artículo</h3>
+                <button type="button" class="btn-icon-action" onclick="window.adminSanctuary.closeArticleEditModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="edit-modal-body">
+                <input type="hidden" id="editArticleId">
+
+                <!-- Título y Categoría -->
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Título (Español) *</label>
+                        <input type="text" id="editTitleEs" class="form-input" placeholder="Título del artículo...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Título (Inglés)</label>
+                        <input type="text" id="editTitleEn" class="form-input" placeholder="Title in English...">
+                    </div>
+                </div>
+
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label class="form-label">Categoría Clave</label>
+                        <select id="editCategory" class="form-select">
+                            <option value="territorios">Territorios & Glaciares</option>
+                            <option value="astronomia">Astronomía Popular</option>
+                            <option value="ecosistemas">Ecosistemas & Cuencas</option>
+                            <option value="oceanografia">Oceanografía & Mares</option>
+                            <option value="ciborg">Tecnología & Cíborg</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Etiqueta Visual (Pilar)</label>
+                        <input type="text" id="editCategoryNameEs" class="form-input" placeholder="ECOLOGÍA & VENTISQUEROS">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Autor / Equipo</label>
+                        <input type="text" id="editAuthor" class="form-input" placeholder="Nombre del autor...">
+                    </div>
+                </div>
+
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label class="form-label">Fecha de Publicación</label>
+                        <input type="text" id="editDate" class="form-input" placeholder="28 Ago 2026">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tiempo de Lectura</label>
+                        <input type="text" id="editReadTime" class="form-input" placeholder="10 min lectura">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Estado de Publicación</label>
+                        <select id="editStatus" class="form-select">
+                            <option value="publicado">Publicado</option>
+                            <option value="borrador">Borrador</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="display:flex; align-items:center; gap:0.6rem; cursor:pointer; color:var(--sanctuary-gold); font-weight:600; font-size:0.9rem;">
+                        <input type="checkbox" id="editFeatured" style="accent-color:var(--sanctuary-gold); width:18px; height:18px;">
+                        Fijar como Artículo Destacado de Portada en Inicio
+                    </label>
+                </div>
+
+                <!-- Imagen de Portada Principal -->
+                <div class="form-group">
+                    <label class="form-label">Imagen de Portada Principal (Banner)</label>
+                    <div style="display:flex; gap:0.75rem;">
+                        <input type="text" id="editCoverUrl" class="form-input" placeholder="Ruta local o URL externa (https://...)" onchange="window.adminSanctuary.updateCoverPreview(this.value)">
+                        <label class="sanctuary-btn-pill" style="cursor:pointer; white-space:nowrap;">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Subir desde Disco
+                            <input type="file" accept="image/*" style="display:none;" onchange="window.adminSanctuary.handleCoverFileUpload(this)">
+                        </label>
+                    </div>
+
+                    <div id="editCoverPreviewBox" class="cover-preview-card mt-1" style="display:none;">
+                        <span class="cover-preview-badge"><i class="fa-solid fa-star"></i> Portada Principal</span>
+                        <img id="editCoverPreviewImg" src="" alt="Portada" class="cover-preview-img">
+                    </div>
+                </div>
+
+                <!-- Galería Complementaria de Fotos -->
+                <div class="form-group">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                        <label class="form-label">Galería de Fotos Complementaria del Artículo</label>
+                        <div style="display:flex; gap:0.5rem;">
+                            <button type="button" class="sanctuary-btn-pill" onclick="window.adminSanctuary.addGalleryPhotoByUrl()">
+                                <i class="fa-solid fa-link"></i> Añadir por URL
+                            </button>
+                            <label class="sanctuary-btn-pill btn-gold" style="cursor:pointer;">
+                                <i class="fa-solid fa-plus"></i> Subir Foto Local
+                                <input type="file" accept="image/*" style="display:none;" onchange="window.adminSanctuary.handleGalleryFileUpload(this)">
+                            </label>
+                        </div>
+                    </div>
+                    <div id="editGalleryGrid" class="gallery-preview-grid"></div>
+                </div>
+
+                <!-- Podcast / Audio y Cita Destacada -->
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Enlace de Audio / Podcast (Opcional)</label>
+                        <input type="text" id="editAudioUrl" class="form-input" placeholder="https://soundcloud.com/... o enlace MP3">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Cita Destacada de Autor (Opcional)</label>
+                        <input type="text" id="editAuthorQuote" class="form-input" placeholder='"La ciencia comunitaria transforma la realidad..."'>
+                    </div>
+                </div>
+
+                <!-- Resumen / Excerpt -->
+                <div class="form-group">
+                    <label class="form-label">Resumen / Bajada Editorial</label>
+                    <textarea id="editExcerptEs" class="form-textarea" rows="2" placeholder="Breve síntesis que aparecerá en las tarjetas de la revista..."></textarea>
+                </div>
+
+                <!-- Editor de Texto Enriquecido / Markdown -->
+                <div class="form-group">
+                    <label class="form-label">Cuerpo del Artículo (Editor Visual & Markdown)</label>
+                    <div class="editor-toolbar">
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('**', '**')" title="Negrita"><i class="fa-solid fa-bold"></i></button>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('*', '*')" title="Cursiva"><i class="fa-solid fa-italic"></i></button>
+                        <span class="editor-toolbar-separator"></span>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('### ', '\n')" title="Encabezado 3">H3</button>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('#### ', '\n')" title="Encabezado 4">H4</button>
+                        <span class="editor-toolbar-separator"></span>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('> ', '\n')" title="Cita Destacada"><i class="fa-solid fa-quote-left"></i></button>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('- ', '\n')" title="Lista con Viñetas"><i class="fa-solid fa-list-ul"></i></button>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('[', '](https://...)')" title="Enlace"><i class="fa-solid fa-link"></i></button>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('```\n', '\n```')" title="Bloque de Código"><i class="fa-solid fa-code"></i></button>
+                        <span class="editor-toolbar-separator"></span>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFigureBlock()" title="Insertar Figura con Pie"><i class="fa-regular fa-image text-cyan"></i></button>
+                    </div>
+                    <textarea id="editContentEs" class="form-textarea editor-textarea" placeholder="Escribe el contenido del artículo..."></textarea>
+                </div>
+            </div>
+
+            <div class="edit-modal-footer">
+                <button type="button" class="sanctuary-btn-pill" onclick="window.adminSanctuary.closeArticleEditModal()">
+                    Cancelar
+                </button>
+                <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.saveArticleFromModal()">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar Artículo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script del Santuario -->
+    <script src="admin-sanctuary.js"></script>
+</body>
+</html>

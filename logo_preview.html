@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciencia i Territorio — Evolución Logo Geofísica Libre & Isotipos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #07090e;
+      --card-bg: #0f1420;
+      --card-border: #1e2638;
+      --accent-cyan: #38bdf8;
+      --accent-gold: #fbbf24;
+      --accent-emerald: #34d399;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2.5rem 1.5rem;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.5rem 1.2rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 30px;
+      background: rgba(56, 189, 248, 0.08);
+      transition: all 0.2s ease;
+    }
+    .btn-back:hover {
+      background: var(--accent-cyan);
+      color: #07090e;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .header-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: var(--accent-gold);
+      padding: 0.4rem 1.2rem;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+    }
+    .header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.75rem;
+    }
+    .header p {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Comparison Section */
+    .comparison-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      background: #0d121f;
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-bottom: 4rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    @media (max-width: 900px) {
+      .comparison-strip { grid-template-columns: 1fr; }
+    }
+    .comp-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .comp-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+    .comp-badge.heritage {
+      background: rgba(37, 99, 235, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(37, 99, 235, 0.3);
+    }
+    .comp-badge.evolution {
+      background: rgba(250, 204, 21, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+    }
+    .comp-img-wrap {
+      width: 280px;
+      height: 280px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #080a10;
+      border: 2px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .comp-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Master Canvas Showcase */
+    .master-canvas-section {
+      background: #0b0f19;
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-bottom: 4rem;
+      text-align: center;
+    }
+    .canvas-preview-img {
+      width: 100%;
+      max-height: 800px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid #1f293d;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.7);
+      margin: 1.5rem 0;
+      cursor: pointer;
+    }
+
+    /* 8 Variants Grid */
+    .grid-8 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.75rem;
+      margin-bottom: 4rem;
+    }
+    .card-variant {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+    }
+    .card-variant:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 15px 35px rgba(56, 189, 248, 0.15);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .card-svg-wrap {
+      width: 100%;
+      height: 240px;
+      background: #080b12;
+      border-radius: 12px;
+      border: 1px solid #182236;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .card-svg-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.3rem;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+    }
+    .btn-apply-logo {
+      width: 100%;
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #0f172a;
+      border: none;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+    .btn-apply-logo:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 15px rgba(250, 204, 21, 0.4);
+    }
+    .btn-download-svg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 0.6rem;
+      text-align: center;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="index.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Volver a Ciencia i Territorio</a>
+      <span style="color:var(--text-muted); font-size:0.9rem;"><i class="fa-solid fa-layer-group text-yellow"></i> Laboratorio de Identidad Visual</span>
+      <a href="admin.html" class="btn-back" style="border-color:rgba(251, 191, 36, 0.4); color:var(--accent-gold);"><i class="fa-solid fa-shield-halved"></i> Admin Sanctuary</a>
+    </div>
+
+    <div class="header">
+      <div class="header-tag"><i class="fa-solid fa-earth-americas"></i> HERENCIA VISUAL & EVOLUCIÓN EDITORIAL</div>
+      <h1>De "Geofísica Libre" a "Ciencia i Territorio"</h1>
+      <p>Exploración de la iconografía de la Tierra con corte transversal geológico (manto y núcleo radiante), adaptada a la estética contemporánea, cartográfica y editorial de Ciencia i Territorio.</p>
+    </div>
+
+    <!-- COMPARISON HERO -->
+    <div class="comparison-strip">
+      <div class="comp-col">
+        <span class="comp-badge heritage"><i class="fa-solid fa-clock-rotate-left"></i> Logo Referencia Original</span>
+        <div class="comp-img-wrap">
+          <img src="/Users/danielsantander/.gemini/antigravity/brain/ab9437a7-41a7-4901-9867-7195b3c729db/.user_uploaded/media_1786601680065.png" alt="Geofísica Libre Original" onerror="this.src='assets/logo_geofisica_8.svg'">
+        </div>
+        <h3 style="color:#ffffff; font-size:1.2rem; margin-bottom:0.4rem;">Geofísica Libre</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; max-width:320px;">Globo terráqueo con corte transversal en cuña de 90°, manto naranja, núcleo amarillo y tipografía hand-drawn curva.</p>
+      </div>
+
+      <div class="comp-col">
+        <span class="comp-badge evolution"><i class="fa-solid fa-wand-magic-sparkles"></i> Evolución Editorial de Alta Gama</span>
+        <div class="comp-img-wrap" style="border-color:rgba(250, 204, 21, 0.4);">
+          <img src="assets/earth_cutaway_evolution_concept.jpg" alt="Evolución Ciencia i Territorio">
+        </div>
+        <h3 style="color:var(--accent-gold); font-size:1.2rem; margin-bottom:0.4rem;">Ciencia i Territorio</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem; max-width:320px;">Corte geológico 3D con estratigrafía fina, núcleo brillante, masa continental patagónica y tipografía serif suiza editorial.</p>
+      </div>
+    </div>
+
+    <!-- MASTER CANVAS 2X4 SHOWCASE (NANOBANANA & GEMINI IMAGEN) -->
+    <div class="master-canvas-section" style="border-color:rgba(250, 204, 21, 0.4);">
+      <span class="header-tag" style="background:rgba(250, 204, 21, 0.15); border-color:rgba(250, 204, 21, 0.4); color:var(--accent-gold);">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> CANVA NANOBANANA / GEMINI IMAGEN (2x4)
+      </span>
+      <h2 style="font-family:'Outfit', sans-serif; font-size:2.4rem; color:#ffffff; margin-bottom:0.5rem;">Lienzo de 8 Variantes de Isotipo Generado con IA</h2>
+      <p style="color:var(--text-muted); max-width:850px; margin:0 auto 1.5rem auto;">Generado directamente con el modelo de imagen Gemini / Nanobanana a partir de la evolución conceptual del logo original de <em>Geofísica Libre</em>: 8 cuadrículas con estética de estudio de diseño internacional.</p>
+
+      <a href="assets/nanobanana_2x4_lineup_gemini.jpg" target="_blank">
+        <img src="assets/nanobanana_2x4_lineup_gemini.jpg" alt="Canva 2x4 Nanobanana Generado con IA" class="canvas-preview-img" style="border:2px solid rgba(250, 204, 21, 0.3);">
+      </a>
+
+      <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; margin-bottom:3rem;">
+        <a href="assets/nanobanana_2x4_lineup_gemini.jpg" download class="btn-back" style="background:var(--accent-gold); color:#0f172a; border-color:var(--accent-gold); font-weight:800;">
+          <i class="fa-solid fa-download"></i> Descargar Board IA Alta Resolución (16:9)
+        </a>
+      </div>
+
+      <!-- Vector Canvas Companion -->
+      <div style="border-top:1px solid #1e293b; padding-top:2.5rem;">
+        <span class="header-tag" style="background:rgba(56, 189, 248, 0.1); border-color:rgba(56, 189, 248, 0.3); color:var(--accent-cyan);">
+          <i class="fa-solid fa-bezier-curve"></i> LIENZO VECTORIAL PRODUCCIÓN (2x4)
+        </span>
+        <h3 style="font-family:'Outfit', sans-serif; font-size:1.8rem; color:#ffffff; margin-bottom:0.4rem;">Paquete Vectorial 2x4 Exportable</h3>
+        <p style="color:var(--text-muted); max-width:750px; margin:0 auto 1rem auto;">Montaje vectorial geométrico listo para favicon, app icon, membrete institucional y bordados.</p>
+
+        <a href="assets/nanobanana_geofisica_2x4_lineup.png" target="_blank">
+          <img src="assets/nanobanana_geofisica_2x4_lineup.png" alt="Canva 2x4 Vectorial Nanobanana" class="canvas-preview-img">
+        </a>
+
+        <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+          <a href="assets/nanobanana_geofisica_2x4_lineup.png" download class="btn-back">
+            <i class="fa-solid fa-download"></i> Descargar Lienzo Vectorial PNG (1720x1080)
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 VARIANTS GRID -->
+    <div class="header" style="margin-bottom:2rem;">
+      <h2 style="font-family:'Outfit', sans-serif; font-size:2.2rem; color:#ffffff; margin-bottom:0.5rem;">Explora las 8 Propuestas Vectoriales en Detalle</h2>
+      <p style="color:var(--text-muted);">Haz clic en "Aplicar en el Sitio Web" para probar cualquier versión de inmediato en Ciencia i Territorio.</p>
+    </div>
+
+    <div class="grid-8">
+      <!-- 01 -->
+      <div class="card-variant">
+        <div>
+          <div class="card-head">
+            <span style="font-size:0.75rem; font-weight:700; color:var(--accent-gold); letter-spacing:0.05em;">01 • EDITORIAL</span>
+            <span style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-vector-square"></i> SVG Vector</span>
+          </div>
+          <div class="card-svg-wrap">
+            <img src="assets/logo_geofisica_1.svg" alt="NatGeo Clásico">
+          </div>
+          <h3 class="card-title">NatGeo Editorial Clásico</h3>
+          <p class="card-desc">Océano azul marino profundo, manto ámbar en cuña de 90°, núcleo radiante con resplandor dorado y paralelos tenues.</p>
+        </div>
+        <div>
+          <button class="btn-apply-logo" onclick="applySiteLogo('assets/logo_geofisica_1.svg', 'NatGeo Clásico')"><i class="fa-solid fa-check"></i> Aplicar en el Sitio Web</button>
+          <a href="assets/logo_geofisica_1.svg" download class="btn-download-svg"><i class="fa-solid fa-download"></i> Descargar SVG</a>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="card-variant">
+        <div>
+          <div class="card-head">
+            <span style="font-size:0.75rem; font-weight:700; color:var(--accent-cyan); letter-spacing:0.05em;">02 • TOPOGRAFÍA</span>
+            <span style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-vector-square"></i> SVG Vector</span>
+          </div>
+          <div class="card-svg-wrap">
+            <img src="assets/logo_geofisica_2.svg" alt="Isolíneas Andinas">
+          </div>
+          <h3 class="card-title">Topografía & Isolíneas</h3>
+          <p class="card-desc">Curvas de nivel andinas en cyan glacial, nodos de sensores de campo, corte con estratos geológicos y dial de compás náutico.</p>
+        </div>
+        <div>
+          <button class="btn-apply-logo" onclick="applySiteLogo('assets/logo_geofisica_2.svg', 'Topografía & Isolíneas')"><i class="fa-solid fa-check"></i> Aplicar en el Sitio Web</button>
+          <a href="assets/logo_geofisica_2.svg" download class="btn-download-svg"><i class="fa-solid fa-download"></i> Descargar SVG</a>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="card-variant">
+        <div>
+          <div class="card-head">
+            <span style="font-size:0.75rem; font-weight:700; color:#f8fafc; letter-spacing:0.05em;">03 • MINIMALISTA</span>
+            <span style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-vector-square"></i> SVG Vector</span>
+          </div>
+          <div class="card-svg-wrap">
+            <img src="assets/logo_geofisica_3.svg" alt="Suizo Bauhaus">
+          </div>
+          <h3 class="card-title">Línea Pura Suiza (Bauhaus)</h3>
+          <p class="card-desc">Contraste de alto impacto en líneas blancas ultra limpias, silueta continental minimalista y punto focal en núcleo cálido.</p>
+        </div>
+        <div>
+          <button class="btn-apply-logo" onclick="applySiteLogo('assets/logo_geofisica_3.svg', 'Suizo Bauhaus')"><i class="fa-solid fa-check"></i> Aplicar en el Sitio Web</button>
+          <a href="assets/logo_geofisica_3.svg" download class="btn-download-svg"><i class="fa-solid fa-download"></i> Descargar SVG</a>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="card-variant">
+        <div>
+          <div class="card-head">
+            <span style="font-size:0.75rem; font-weight:700; color:#d946ef; letter-spacing:0.05em;">04 • CÍBORG</span>
+            <span style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-vector-square"></i> SVG Vector</span>
+          </div>
+          <div class="card-svg-wrap">
+            <img src="assets/logo_geofisica_4.svg" alt="Holográfico Cyber">
+          </div>
+          <h3 class="card-title">Holográfico Cyber-Tierra</h3>
+          <p class="card-desc">Conexión con "La Mente del Cíborg": red neuronal de sensores de territorio, manto en gradiente magenta y núcleo cuántico.</p>
+        </div>
+        <div>
+          <button class="btn-apply-logo" onclick="applySiteLogo('assets/logo_geofisica_4.svg', 'Holográfico Cyber')"><i class="fa-solid fa-check"></i> Aplicar en el Sitio Web</button>
+          <a href="assets/logo_geofisica_4.svg" download class="btn-download-svg"><i class="fa-solid fa-download"></i> Descargar SVG</a>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="card-variant">
+        <div>
+          <div class="card-head">
+            <span style="font-size:0.75rem; font-weight:700; color:var(--accent-emerald); letter-spacing:0.05em;">05 • ESTRATIGRAFÍA</span>
+            <span style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-vector-square"></i> SVG Vector</span>
+          </div>
+          <div class="card-svg-wrap">
+            <img src="assets/logo_geofisica_5.svg" alt="Estratigrafía Orgánica">
+          </div>
+          <h3 class="card-title">Estratigrafía Viva</h3>
+          <p class="card-desc">Tonos del bosque valdiviano, sedimentos de arcilla y ocre, calor geotérmico central y anillo de brote territorial.</p>
+        </div>
+        <div>
+          <button class="btn-apply-logo" onclick="applySiteLogo('assets/logo_geofisica_5.svg', 'Estratigrafía Viva')"><i class="fa-solid fa-check"></i> Aplicar en el Sitio Web</button>
+          <a href="assets/logo_geofisica_5.svg" download class="btn-download-svg"><i class="fa-solid fa-download"></i> Descargar SVG</a>
+        </div>
+      </div>
+
+      <!-- 06 -->
+      <div class="card-variant">
+        <div>
+          <div class="card-head">
+            <span style="font-size:0.75rem; font-weight:700; color:var(--accent-gold); letter-spacing:0.05em;">06 • GEODÉSICO</span>
+            <span style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-vector-square"></i> SVG Vector</span>
+          </div>
+          <div class="card-svg-wrap">
+            <img src="assets/logo_geofisica_6.svg" alt="Prisma Poligonal">
+          </div>
+          <h3 class="card-title">Geodésico Low-Poly</h3>
+          <p class="card-desc">Tierra facetada en mallas triangulares representando la computación y modelación geofísica 3D con núcleo cristalino.</p>
+        </div>
+        <div>
+          <button class="btn-apply-logo" onclick="applySiteLogo('assets/logo_geofisica_6.svg', 'Geodésico Low-Poly')"><i class="fa-solid fa-check"></i> Aplicar en el Sitio Web</button>
+          <a href="assets/logo_geofisica_6.svg" download class="btn-download-svg"><i class="fa-solid fa-download"></i> Descargar SVG</a>
+        </div>
+      </div>
+
+      <!-- 07 -->
+      <div class="card-variant">
+        <div>
+          <div class="card-head">
+            <span style="font-size:0.75rem; font-weight:700; color:#f59e0b; letter-spacing:0.05em;">07 • EXPEDICIÓN</span>
+            <span style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-vector-square"></i> SVG Vector</span>
+          </div>
+          <div class="card-svg-wrap">
+            <img src="assets/logo_geofisica_7.svg" alt="Sello Científico">
+          </div>
+          <h3 class="card-title">Sello Científico 53°S</h3>
+          <p class="card-desc">Emblema circular vintage con coordenadas patagónicas, retícula cartográfica, rosa náutica y herencia expedicionaria.</p>
+        </div>
+        <div>
+          <button class="btn-apply-logo" onclick="applySiteLogo('assets/logo_geofisica_7.svg', 'Sello Científico 53°S')"><i class="fa-solid fa-check"></i> Aplicar en el Sitio Web</button>
+          <a href="assets/logo_geofisica_7.svg" download class="btn-download-svg"><i class="fa-solid fa-download"></i> Descargar SVG</a>
+        </div>
+      </div>
+
+      <!-- 08 -->
+      <div class="card-variant">
+        <div>
+          <div class="card-head">
+            <span style="font-size:0.75rem; font-weight:700; color:#60a5fa; letter-spacing:0.05em;">08 • TRIBUTO DIRECTO</span>
+            <span style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-vector-square"></i> SVG Vector</span>
+          </div>
+          <div class="card-svg-wrap">
+            <img src="assets/logo_geofisica_8.svg" alt="Arco Geofísica Libre">
+          </div>
+          <h3 class="card-title">Arco Tributo Geofísica</h3>
+          <p class="card-desc">Fiel a los colores vibrantes del logo original (azul oceánico, verde continente, naranja y amarillo) con pastilla editorial contemporánea.</p>
+        </div>
+        <div>
+          <button class="btn-apply-logo" onclick="applySiteLogo('assets/logo_geofisica_8.svg', 'Arco Tributo Geofísica')"><i class="fa-solid fa-check"></i> Aplicar en el Sitio Web</button>
+          <a href="assets/logo_geofisica_8.svg" download class="btn-download-svg"><i class="fa-solid fa-download"></i> Descargar SVG</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function applySiteLogo(svgPath, logoName) {
+      localStorage.setItem('cit_custom_logo', svgPath);
+      alert(`¡Excelente elección!\nSe ha seleccionado "${logoName}" como el nuevo isotipo de Ciencia i Territorio.\nAl volver a la página web o recargar, verás este logo en el encabezado.`);
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciencia i Territorio | Soberanía y Popularización del Conocimiento</title>
+    <meta name="description" content="Plataforma de divulgación científica, justicia ambiental y comunicación popular inspirada en la ciencia al servicio de la humanidad y los territorios.">
+    
+    <!-- Favicon del Navegador (Icono de Pestaña) -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="shortcut icon" href="assets/favicon.svg">
+    
+    <!-- Tipografías Google Fonts: Merriweather, Lora & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Íconos CDN (Incluye TikTok, Instagram, Facebook, YouTube, X, Telegram) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Hojas de Estilo -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-sanctuary.css">
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR DE CIENCIA ABIERTA + REDES SOCIALES + SELECTOR DE IDIOMA + ACCESO ADMIN -->
+    <div class="top-banner">
+        <div class="container top-banner-content">
+            <div class="top-notice-text">
+                <i class="fa-solid fa-unlock-keyhole text-yellow"></i> <strong>Ciencia Abierta & Popular:</strong> 
+                <span data-i18n="topBannerNotice">Acceso libre al conocimiento sin barreras ni paywalls. Inspirados en Paulo Freire & Alexandra Elbakyan.</span>
+            </div>
+
+            <!-- DERECHA BARRA SUPERIOR: REDES SOCIALES + SELECTOR DE IDIOMA (ES/EN) + BOTÓN ADMIN -->
+            <div class="top-right-bar">
+                <div class="top-social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://x.com" target="_blank" rel="noopener" title="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://t.me" target="_blank" rel="noopener" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                </div>
+
+                <div class="lang-selector-btn-group" title="Seleccionar Idioma / Select Language">
+                    <button class="btn-lang-option active" id="btnLangES" onclick="window.setLanguage('es')">
+                        <span>🇪🇸</span> ES
+                    </button>
+                    <button class="btn-lang-option" id="btnLangEN" onclick="window.setLanguage('en')">
+                        <span>🇬🇧</span> EN
+                    </button>
+                </div>
+
+                <button class="btn-sanctuary-trigger" onclick="window.adminSanctuary.openSanctuaryModal()" title="Panel de Administración (Ctrl+Shift+A)">
+                    <i class="fa-solid fa-shield-halved text-yellow"></i> <span>Admin</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVEGACIÓN PRINCIPAL DESPEJADA Y COMPACTA -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="brand-logo" onclick="switchTab('inicio')">
+                <img src="assets/logo_nodo_territorio.svg" class="brand-logo-img" alt="Ciencia i Territorio Logo">
+                <div class="brand-text">
+                    <span class="brand-title">CIENCIA <span class="brand-accent">i</span> TERRITORIO</span>
+                    <span class="brand-sub">Soberanía & Justicia Ambiental</span>
+                </div>
+            </div>
+
+            <!-- MENÚ DE PESTAÑAS PRINCIPAL DESPEJADO Y PROPORCIONADO (7 PESTAÑAS) -->
+            <nav class="nav-menu">
+                <button class="nav-link active" data-tab="inicio" onclick="switchTab('inicio')">
+                    <i class="fa-solid fa-compass"></i> <span data-i18n="navInicio">Inicio</span>
+                </button>
+
+                <!-- DROPDOWN COMPACTO DE PUBLICACIONES -->
+                <div class="nav-dropdown" id="navDropdownPublicaciones">
+                    <button type="button" class="nav-dropdown-toggle" id="dropdownPublicacionesToggle" aria-haspopup="true" aria-expanded="false">
+                        <i class="fa-solid fa-newspaper"></i> <span>Publicaciones</span> <i class="fa-solid fa-chevron-down" style="font-size:0.65rem; margin-left:0.2rem;"></i>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <button type="button" class="nav-dropdown-item nav-link" data-tab="blog" onclick="switchTab('blog')">
+                            <i class="fa-solid fa-file-lines text-yellow"></i> <span data-i18n="navBlog">Blog Territorial</span>
+                        </button>
+                        <button type="button" class="nav-dropdown-item nav-link" data-tab="entrevistas" onclick="switchTab('entrevistas')">
+                            <i class="fa-solid fa-microphone-lines text-cyan"></i> <span data-i18n="navEntrevistas">Entrevistas</span>
+                        </button>
+                        <button type="button" class="nav-dropdown-item nav-link" data-tab="ciborg" onclick="switchTab('ciborg')">
+                            <i class="fa-solid fa-microchip text-purple"></i> <span data-i18n="navCiborg">La Mente del Cíborg</span>
+                        </button>
+                        <button type="button" class="nav-dropdown-item nav-link" data-tab="newsletter" onclick="switchTab('newsletter')">
+                            <i class="fa-solid fa-paper-plane text-green"></i> <span data-i18n="navNewsletter">El Eco del Territorio</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="nav-link" data-tab="biblioteca" onclick="switchTab('biblioteca')">
+                    <i class="fa-solid fa-book-bookmark"></i> <span data-i18n="navBiblioteca">Biblioteca</span>
+                </button>
+                <button class="nav-link" data-tab="cursos" onclick="switchTab('cursos')">
+                    <i class="fa-solid fa-graduation-cap"></i> <span data-i18n="navCursos">Cursos</span>
+                </button>
+                <button class="nav-link" data-tab="comunidad" onclick="switchTab('comunidad')">
+                    <i class="fa-solid fa-comments"></i> <span data-i18n="navComunidad">Comunidad</span>
+                </button>
+                <button class="nav-link" data-tab="servicios" onclick="switchTab('servicios')">
+                    <i class="fa-solid fa-briefcase"></i> <span data-i18n="navServicios">Servicios</span>
+                </button>
+                <button class="nav-link" data-tab="somos" onclick="switchTab('somos')">
+                    <i class="fa-solid fa-feather-pointed"></i> <span data-i18n="navSomos">Editorial</span>
+                </button>
+            </nav>
+
+            <!-- ACCIONES HEADER COMPACTAS: BÚSQUEDA + GOOGLE + ADMIN -->
+            <div class="header-actions">
+                <button class="btn-search-trigger" onclick="openSearchModal()" title="Buscar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="btn-community" onclick="openGoogleAuthModal()">
+                    <i class="fa-brands fa-google"></i> <span id="userStatusText">Google</span>
+                </button>
+                <button class="btn-sanctuary-trigger" onclick="window.adminSanctuary.openSanctuaryModal()" title="Abrir Admin Sanctuary (Ctrl+Shift+A)">
+                    <i class="fa-solid fa-shield-halved text-yellow"></i> Sanctuary
+                </button>
+            </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL (SPA TABS) -->
+    <main class="main-content">
+
+        <!-- ================= PESTAÑA 1: INICIO ================= -->
+        <section id="tab-inicio" class="tab-pane active">
+            <div class="hero-natgeo" style="background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.7) 100%), url('assets/patagonia_expedition.jpg');">
+                <div class="container hero-container">
+                    <div class="hero-editorial-box">
+                        <div class="hero-split-layout">
+                            <!-- LEFT: Subtle Isotype Logo -->
+                            <div class="hero-logo-side">
+                                <img src="assets/logo_isotype.svg" class="hero-isotype-subtle" alt="Ciencia i Territorio Isotipo">
+                            </div>
+
+                            <!-- RIGHT: Presentation Text -->
+                            <div class="hero-text-side">
+                                <div class="natgeo-badge-category">
+                                    <span class="yellow-box"></span> <span data-i18n="heroBadge">HISTORIA DE PORTADA • CIENCIA & TERRITORIOS</span>
+                                </div>
+                                <h1 class="hero-title" data-i18n="heroTitle">Conocimiento Libre para la Emancipación de los Territorios</h1>
+                                <p class="hero-subtitle" data-i18n="heroSubtitle">
+                                    Investigación científica rigurosa, ecología política y comunicación popular al servicio de las comunidades. Transformamos la información técnica en decisiones transformadoras para la humanidad.
+                                </p>
+
+                                <div class="hero-cta-group">
+                                    <button class="btn-primary-natgeo" onclick="switchTab('somos')">
+                                        <i class="fa-solid fa-users"></i> <span data-i18n="btnHeroTeam">Conocer al Equipo (Somos)</span>
+                                    </button>
+                                    <button class="btn-secondary-natgeo" onclick="switchTab('ciborg')">
+                                        <i class="fa-solid fa-microchip"></i> <span data-i18n="btnHeroCiborg">Explorar "La Mente del Cíborg"</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="thinkers-quote-banner text-left mt-4">
+                        <div class="thinker-card">
+                            <div class="thinker-avatar" style="background:var(--natgeo-yellow); color:#000; font-size:1.1rem;"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div class="thinker-info">
+                                <h4>Paulo Freire <span style="font-size:0.75rem; color:#64748b; font-family:var(--font-ui); font-weight:600;">• Pedagogía Crítica</span></h4>
+                                <p class="quote-text" data-i18n="freireQuote">"La educación no cambia al mundo: cambia a las personas que van a cambiar el mundo. La ciencia debe ser un diálogo popular de saberes."</p>
+                            </div>
+                        </div>
+
+                        <div class="divider-line"></div>
+
+                        <div class="thinker-card">
+                            <div class="thinker-avatar" style="background:#0284c7; color:#fff; font-size:1.1rem;"><i class="fa-solid fa-unlock-keyhole"></i></div>
+                            <div class="thinker-info">
+                                <h4>Alexandra Elbakyan <span style="font-size:0.75rem; color:#64748b; font-family:var(--font-ui); font-weight:600;">• Sci-Hub & Ciencia Abierta</span></h4>
+                                <p class="quote-text" data-i18n="elbakyanQuote">"El conocimiento científico es un bien común acumulado por la especie humana. No debe existir propiedad ni barreras comerciales sobre él."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN EQUIPO PREVIEW -->
+            <div class="section-padding bg-darker">
+                <div class="container">
+                    <div class="section-header-flex">
+                        <div>
+                            <span class="sub-label"><i class="fa-solid fa-users text-yellow"></i> SOMOS</span>
+                            <h2 class="section-heading" data-i18n="homeTeamTitle">El Equipo Detrás de Ciencia i Territorio</h2>
+                        </div>
+                        <button class="btn-text-link" onclick="switchTab('somos')">Ver perfiles <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="grid-3-cards" id="homeTeamGrid"></div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN EDITORIAL STYLE NATIONAL GEOGRAPHIC -->
+            <div class="section-padding">
+                <div class="container">
+                    <div class="section-header-flex">
+                        <div class="natgeo-brand-frame">
+                            <span class="sub-label"><span class="yellow-box" style="display:inline-block; width:12px; height:18px; vertical-align:middle; margin-right:6px;"></span> EDICIÓN DESTACADA • CIENCIA & TERRITORIOS</span>
+                            <h2 class="section-heading" data-i18n="homeBlogTitle">Investigación & Reportajes Territoriales</h2>
+                        </div>
+                        <button class="btn-text-link" onclick="switchTab('blog')">Explorar todas las historias <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    
+                    <!-- GRID ASIMÉTRICO DE REVISTA EDITORIAL -->
+                    <div class="natgeo-editorial-grid" id="homeBlogGrid"></div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN VIDEOS -->
+            <div class="section-padding bg-darker">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="sub-label"><i class="fa-brands fa-youtube text-red"></i> AUDIOVISUAL</span>
+                        <h2 class="section-heading" data-i18n="homeVideoTitle">Canal de Contenido Audiovisual</h2>
+                    </div>
+                    <div class="grid-3-cards">
+                        <div class="video-card" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ', 'Microplásticos en el Océano Pacífico')">
+                            <div class="video-thumbnail" style="background-image: url('assets/ocean.jpg');">
+                                <div class="play-btn-circle"><i class="fa-solid fa-play"></i></div>
+                                <span class="video-duration">18:45</span>
+                            </div>
+                            <div class="video-content">
+                                <span class="badge-tag">Oceanografía</span>
+                                <h3 class="video-title">Microplásticos en el Océano Pacífico: El Viaje Invisible</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CALL TO ACTION: PARTICIPACIÓN TERRITORIAL & CIENCIA POPULAR -->
+            <div class="section-padding" style="padding-top:0;">
+                <div class="container">
+                    <div class="cta-territorial-banner">
+                        <div class="cta-header-wrap">
+                            <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-bullhorn"></i> CONVOCATORIA ABIERTA</span>
+                            <h2 class="cta-title">¡Súmate a la Red Territorial de Ciencia Comunitaria!</h2>
+                            <p class="cta-subtitle">
+                                Ciencia i Territorio es una plataforma viva construida desde los saberes locales, la investigación rigurosa y la justicia ambiental. Existen tres caminos concretos para que participes y transformes tu realidad:
+                            </p>
+                        </div>
+
+                        <div class="cta-grid-avenues">
+                            <div class="cta-avenue-card">
+                                <div>
+                                    <div class="cta-avenue-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                                    <h3 class="cta-avenue-title">Investigadores y Estudiantes</h3>
+                                    <p class="cta-avenue-desc">¿Tienes una tesis, paper o datos de campo? Publícalo en nuestra Comunidad Virtual o propón un artículo para el Blog.</p>
+                                </div>
+                                <button class="btn-primary-natgeo w-100" onclick="switchTab('comunidad')">
+                                    <i class="fa-solid fa-plus"></i> Publicar en Comunidad
+                                </button>
+                            </div>
+
+                            <div class="cta-avenue-card">
+                                <div>
+                                    <div class="cta-avenue-icon"><i class="fa-solid fa-hands-holding-circle"></i></div>
+                                    <h3 class="cta-avenue-title">Comunidades y Defensores</h3>
+                                    <p class="cta-avenue-desc">¿Tu territorio enfrenta amenazas socioambientales? Solicita peritaje hídrico, monitoreo participativo o apoyo técnico.</p>
+                                </div>
+                                <button class="btn-secondary-natgeo w-100" onclick="switchTab('servicios')">
+                                    <i class="fa-solid fa-briefcase"></i> Ver Servicios & Peritajes
+                                </button>
+                            </div>
+
+                            <div class="cta-avenue-card">
+                                <div>
+                                    <div class="cta-avenue-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+                                    <h3 class="cta-avenue-title">Formación Popular y Saberes</h3>
+                                    <p class="cta-avenue-desc">Inscríbete en nuestros cursos gratuitos de monitoreo de cuencas o en especializaciones con arancel solidario.</p>
+                                </div>
+                                <button class="btn-primary-natgeo w-100" onclick="switchTab('cursos')">
+                                    <i class="fa-solid fa-laptop-code"></i> Explorar Cursos
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PESTAÑA 2: BLOG ================= -->
+        <section id="tab-blog" class="tab-pane">
+            <div class="section-header-banner">
+                <div class="container">
+                    <span class="badge-tag yellow-tag">REPORTAJES & ENSAYOS</span>
+                    <h1 class="page-header-title" data-i18n="blogHeaderTitle">Blog: Territorio y Saber</h1>
+                    <p class="page-header-desc" data-i18n="blogHeaderDesc">Artículos de divulgación pública, análisis de ecología política y estudios de caso socioambientales.</p>
+                </div>
+            </div>
+            <div class="section-padding">
+                <div class="container">
+                    <div class="grid-3-cards" id="blogPostsGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PESTAÑA 3: ENTREVISTAS ================= -->
+        <section id="tab-entrevistas" class="tab-pane">
+            <div class="section-header-banner dark-banner" style="background-image: linear-gradient(180deg, rgba(7,10,18,0.85), rgba(7,10,18,0.98)), url('assets/patagonia.jpg');">
+                <div class="container">
+                    <span class="badge-tag yellow-tag">VOCES Y PERFILES</span>
+                    <h1 class="page-header-title text-white" data-i18n="interviewHeaderTitle">Diálogos y Entrevistas Territoriales</h1>
+                    <p class="page-header-desc text-light" data-i18n="interviewHeaderDesc">Entrevistas en profundidad con investigadoras, científicos comunitarios y educadores populares.</p>
+                </div>
+            </div>
+            <div class="section-padding">
+                <div class="container">
+                    <div class="grid-3-cards" id="interviewsGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PESTAÑA 4: LA MENTE DEL CÍBORG ================= -->
+        <section id="tab-ciborg" class="tab-pane">
+            <div class="section-header-banner ciborg-banner text-center">
+                <div class="container">
+                    <span class="cyber-badge"><i class="fa-solid fa-microchip"></i> SIMBIOSIS TECNOLÓGICA &amp; HUMANA // NEONWAVE</span>
+                    <h1 class="page-header-title" data-i18n="ciborgHeaderTitle">La Mente del Cíborg</h1>
+                    <p class="page-header-desc" data-i18n="ciborgHeaderDesc">Artículos de investigación, perspectiva tecnológica y ensayos sobre la unión entre la Inteligencia Artificial y el saber humano.</p>
+                </div>
+            </div>
+            <div class="section-padding bg-darker">
+                <div class="container">
+                    <div class="grid-3-cards" id="ciborgArticlesGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PESTAÑA 5: BIBLIOTECA MULTIMEDIA & REPOSITORIO ================= -->
+        <section id="tab-biblioteca" class="tab-pane">
+            <div class="section-header-banner">
+                <div class="container">
+                    <span class="badge-tag green-tag">REPOSITORIO CIENTÍFICO ABIERTO</span>
+                    <h1 class="page-header-title" data-i18n="libraryHeaderTitle">Biblioteca de Geociencias, Territorio & Medios</h1>
+                    <p class="page-header-desc" data-i18n="libraryHeaderDesc">Catálogo abierto de documentales audiovisuales, papers revisados por pares, tesis de grado, libros fundacionales y apuntes universitarios de libre descarga.</p>
+                </div>
+            </div>
+            <div class="section-padding">
+                <div class="container">
+                    <div class="library-subnav-container">
+                        <div class="library-pills-wrap" id="libraryFilterPills">
+                            <button type="button" class="toolbar-pill-btn active" onclick="filterLibraryCategory('todos', this)"><i class="fa-solid fa-layer-group"></i> Todos los Recursos</button>
+                            <button type="button" class="toolbar-pill-btn" onclick="filterLibraryCategory('documental', this)"><i class="fa-solid fa-film text-yellow"></i> Documentales & Videos</button>
+                            <button type="button" class="toolbar-pill-btn" onclick="filterLibraryCategory('paper', this)"><i class="fa-solid fa-newspaper text-cyan"></i> Papers Científicos</button>
+                            <button type="button" class="toolbar-pill-btn" onclick="filterLibraryCategory('tesis', this)"><i class="fa-solid fa-graduation-cap text-purple"></i> Tesis Pasadas</button>
+                            <button type="button" class="toolbar-pill-btn" onclick="filterLibraryCategory('libro', this)"><i class="fa-solid fa-book text-green"></i> Libros & Manuales</button>
+                            <button type="button" class="toolbar-pill-btn" onclick="filterLibraryCategory('apunte', this)"><i class="fa-solid fa-file-lines text-orange"></i> Apuntes Universitarios</button>
+                        </div>
+
+                        <div class="library-search-box">
+                            <i class="fa-solid fa-magnifying-glass" style="color:#94a3b8;"></i>
+                            <input type="text" id="librarySearchInput" placeholder="Buscar por título, autor o tema..." oninput="filterLibrary()">
+                        </div>
+                    </div>
+
+                    <div class="grid-3-cards" id="libraryGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PESTAÑA 6: NEWSLETTER ================= -->
+        <section id="tab-newsletter" class="tab-pane">
+            <div class="section-header-banner">
+                <div class="container">
+                    <span class="badge-tag yellow-tag">PUBLICACIÓN PERIÓDICA</span>
+                    <h1 class="page-header-title" data-i18n="newsletterHeaderTitle">El Eco del Territorio — Newsletter Mensual</h1>
+                    <p class="page-header-desc" data-i18n="newsletterHeaderDesc">Edición interactiva desglosada en páginas deslizables y descarga en PDF.</p>
+                </div>
+            </div>
+
+            <div class="section-padding">
+                <div class="container">
+                    <div class="newsletter-sub-box mb-4" style="background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(6,78,59,0.5)); border: 1px solid var(--natgeo-yellow); border-radius:12px; padding:2.5rem; text-align:center;">
+                        <i class="fa-solid fa-paper-plane text-yellow" style="font-size:2.5rem; margin-bottom:1rem;"></i>
+                        <h2 style="font-family:var(--font-heading); color:#fff; font-size:1.8rem; margin-bottom:0.5rem;">Suscríbete al Newsletter</h2>
+                        <p style="color:var(--text-secondary); max-width:600px; margin:0 auto 1.5rem auto;">Recibe mensualmente en tu correo las nuevas ediciones, ensayos en ciencia abierta y avisos de nuevas entrevistas.</p>
+
+                        <form onsubmit="handleSubscribeForm(event)" style="display:flex; max-width:550px; margin:0 auto; gap:0.75rem; flex-wrap:wrap;">
+                            <input type="email" id="subEmailInput" placeholder="Tu correo electrónico (ej. nombre@correo.com)" required style="flex:1; padding:0.85rem 1.25rem; border-radius:30px; border:1px solid var(--border-glow); background:rgba(7,10,18,0.9); color:#fff; font-size:0.95rem; outline:none;">
+                            <button type="submit" class="btn-primary-natgeo" style="border-radius:30px; padding:0.85rem 1.75rem;"><i class="fa-solid fa-bell"></i> Suscribirme</button>
+                        </form>
+                    </div>
+
+                    <div class="featured-newsletter-card">
+                        <div class="newsletter-header-bar">
+                            <span class="edition-number"><i class="fa-solid fa-fire text-yellow"></i> EDICIÓN #1</span>
+                            
+                            <div class="newsletter-page-nav">
+                                <button class="btn-planet-option" id="btnPrevNewsletterPage" onclick="prevNewsletterPage()">
+                                    <i class="fa-solid fa-chevron-left"></i> Anterior
+                                </button>
+                                <span class="page-indicator-pill" id="newsletterPageIndicator">Página 1 de 3</span>
+                                <button class="btn-planet-option" id="btnNextNewsletterPage" onclick="nextNewsletterPage()">
+                                    Siguiente <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+
+                            <button class="btn-download-pdf" onclick="downloadNewsletterPDF()">
+                                <i class="fa-solid fa-file-pdf"></i> Descargar Edición #1 (PDF)
+                            </button>
+                        </div>
+
+                        <div class="newsletter-body" id="newsletterPageContainer"></div>
+
+                        <div class="newsletter-body" style="padding-top:0;">
+                            <div class="newsletter-comments-wrapper">
+                                <h3 class="comments-heading"><i class="fa-solid fa-comments text-cyan"></i> Debate & Comentarios</h3>
+                                <div class="comment-box-component" id="newsletterCommentBox"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <div class="section-header mb-2">
+                            <span class="sub-label text-yellow"><i class="fa-solid fa-box-archive"></i> EDICIONES ANTERIORES</span>
+                            <h2 class="section-heading">Archivo Histórico</h2>
+                        </div>
+                        <div class="grid-2-cards" id="pastNewslettersGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PESTAÑA 7: EDITORIAL (CONSEJO EDITORIAL & MANIFIESTO) ================= -->
+        <section id="tab-somos" class="tab-pane">
+            <div class="section-header-banner">
+                <div class="container">
+                    <span class="badge-tag yellow-tag">CONSEJO EDITORIAL & MANIFIESTO</span>
+                    <h1 class="page-header-title" data-i18n="somosHeaderTitle">Editorial Ciencia i Territorio</h1>
+                    <p class="page-header-desc" data-i18n="somosHeaderDesc">Un equipo interdisciplinario de comunicadores, historiadores y geofísicos al servicio de la soberanía del conocimiento.</p>
+                </div>
+            </div>
+
+            <div class="section-padding">
+                <div class="container">
+                    <div class="grid-3-cards mb-4" id="teamMembersGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PESTAÑA 8: SERVICIOS (MONETIZACIÓN ÉTICA & SUSTENTABILIDAD) ================= -->
+        <section id="tab-servicios" class="tab-pane">
+            <div class="section-header-banner">
+                <div class="container">
+                    <span class="badge-tag yellow-tag">MONETIZACIÓN ÉTICA & SUSTENTABILIDAD</span>
+                    <h1 class="page-header-title" data-i18n="servicesHeaderTitle">Servicios Profesionales, Planes & Alianzas</h1>
+                    <p class="page-header-desc" data-i18n="servicesHeaderDesc">Ciencia aplicada independiente, peritajes socioambientales, asesoría editorial y plataformas de divulgación. Tarifas transparentes con aranceles solidarios y fondo pro-bono.</p>
+                </div>
+            </div>
+
+            <div class="section-padding">
+                <div class="container">
+
+                    <!-- SECCIÓN 1: LANDING DE PRECIOS TRANSPARENTES (PLANES INTEGRALES) -->
+                    <div class="pricing-section-title-wrap">
+                        <span class="badge-tag yellow-tag"><i class="fa-solid fa-tags"></i> PROPUESTAS INTEGRALES LLAVE EN MANO</span>
+                        <h2 style="font-family:var(--font-heading); font-size:2rem; color:#0f172a; margin-top:0.4rem; margin-bottom:0.6rem;">Planes de Acompañamiento & Plataformas</h2>
+                        <p style="color:#64748b; font-size:0.95rem;">Diseñados específicamente para facultades, proyectos de investigación (Fondecyt, Fondap, Anid), ONG ambientales y colectivos comunitarios.</p>
+                    </div>
+
+                    <div class="pricing-plans-grid">
+                        <!-- PLAN SEMILLA -->
+                        <div class="pricing-card">
+                            <h3 class="pricing-plan-name">Plan Semilla Territorial</h3>
+                            <p class="pricing-plan-target">Para colectivos emergentes, tesistas y organizaciones comunitarias de base.</p>
+                            <div class="pricing-price-box">
+                                <span class="pricing-price-num">$280.000</span>
+                                <span class="pricing-price-period">CLP / Pago único (Arancel Solidario)</span>
+                            </div>
+                            <ul class="pricing-features-list">
+                                <li><i class="fa-solid fa-check"></i> 1 Taller participativo de comunicación y vocería territorial</li>
+                                <li><i class="fa-solid fa-check"></i> Asesoría de 4 sesiones en sistematización de datos de campo</li>
+                                <li><i class="fa-solid fa-check"></i> Redacción de 1 comunicado de prensa o policy brief divulgativo</li>
+                                <li><i class="fa-solid fa-check"></i> Difusión garantizada en la red y newsletter de Ciencia i Territorio</li>
+                            </ul>
+                            <button type="button" class="btn-primary-natgeo" style="width:100%; justify-content:center;" onclick="selectPricingPlan('Plan Semilla Territorial ($280.000 CLP)')">
+                                <i class="fa-solid fa-paper-plane"></i> Solicitar Plan Semilla
+                            </button>
+                        </div>
+
+                        <!-- PLAN CENTRO / FONDECYT (DESTACADO) -->
+                        <div class="pricing-card featured">
+                            <div class="pricing-card-badge-top">MÁS SOLICITADO POR CENTROS</div>
+                            <h3 class="pricing-plan-name">Plan Centro de Investigación</h3>
+                            <p class="pricing-plan-target">Para proyectos de investigación aplicada, facultades universitarias y ONG consolidadas.</p>
+                            <div class="pricing-price-box">
+                                <span class="pricing-price-num">$650.000</span>
+                                <span class="pricing-price-period">CLP / Pago único por proyecto o informe</span>
+                            </div>
+                            <ul class="pricing-features-list">
+                                <li><i class="fa-solid fa-check"></i> Estrategia integral de divulgación científica y relacionamiento con medios</li>
+                                <li><i class="fa-solid fa-check"></i> Diseño y maquetación editorial de informe técnico (hasta 45 páginas)</li>
+                                <li><i class="fa-solid fa-check"></i> 3 Infografías de datos georreferenciados de alta resolución para prensa</li>
+                                <li><i class="fa-solid fa-check"></i> Reportaje a fondo publicado en Ciencia i Territorio con entrevista de autor</li>
+                                <li><i class="fa-solid fa-check"></i> Kit multimedia para redes (cápsulas breves y gráficos explicativos)</li>
+                            </ul>
+                            <button type="button" class="btn-primary-natgeo" style="width:100%; justify-content:center; background:var(--natgeo-yellow); color:#000; font-weight:800;" onclick="selectPricingPlan('Plan Centro de Investigación ($650.000 CLP)')">
+                                <i class="fa-solid fa-star"></i> Elegir Plan Centro
+                            </button>
+                        </div>
+
+                        <!-- PLAN PLATAFORMA WEB -->
+                        <div class="pricing-card">
+                            <h3 class="pricing-plan-name">Plan Plataforma Web Completa</h3>
+                            <p class="pricing-plan-target">Montaje y entrega llave en mano de un portal web institucional moderno como este.</p>
+                            <div class="pricing-price-box">
+                                <span class="pricing-price-num">$1.400.000</span>
+                                <span class="pricing-price-period">CLP / Llave en mano sin arriendos ocultos</span>
+                            </div>
+                            <ul class="pricing-features-list">
+                                <li><i class="fa-solid fa-check"></i> Portal web a medida ultra rápido, responsivo y autoadministrable</li>
+                                <li><i class="fa-solid fa-check"></i> Panel Sanctuary para publicar noticias, tesis, biblioteca y servicios</li>
+                                <li><i class="fa-solid fa-check"></i> Módulo de newsletter, descargas de recursos y autenticación Google</li>
+                                <li><i class="fa-solid fa-check"></i> Capacitación al equipo y soporte técnico durante 6 meses</li>
+                                <li><i class="fa-solid fa-check"></i> Alojamiento sin costos de mantenimiento recurrentes forzados</li>
+                            </ul>
+                            <button type="button" class="btn-primary-natgeo" style="width:100%; justify-content:center;" onclick="selectPricingPlan('Plan Plataforma Web Completa ($1.400.000 CLP)')">
+                                <i class="fa-solid fa-laptop-code"></i> Solicitar Portal Web
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN 2: MEMBRESÍAS & SUSCRIPCIONES AL NEWSLETTER -->
+                    <div class="pricing-section-title-wrap">
+                        <span class="badge-tag green-tag"><i class="fa-solid fa-hand-holding-heart"></i> APOYO EDITORIAL CIUDADANO</span>
+                        <h2 style="font-family:var(--font-heading); font-size:2rem; color:#0f172a; margin-top:0.4rem; margin-bottom:0.6rem;">Suscripciones al Newsletter & Membresías</h2>
+                        <p style="color:#64748b; font-size:0.95rem;">Sostén el periodismo de investigación socioambiental independiente y el fondo de peritajes pro-bono con una membresía comunitaria.</p>
+
+                        <div class="membership-toggle-container">
+                            <button type="button" class="membership-toggle-btn active" id="btnMemMonthly" onclick="toggleMembershipBilling('monthly')">Aporte Mensual</button>
+                            <button type="button" class="membership-toggle-btn" id="btnMemYearly" onclick="toggleMembershipBilling('yearly')">
+                                Aporte Anual <span class="membership-discount-badge">Ahorra 20%</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="membership-cards-grid">
+                        <div class="membership-card">
+                            <h4 class="membership-title">Suscripción Libre</h4>
+                            <p style="font-size:0.85rem; color:#64748b;">Para toda la ciudadanía interesada en ciencia y territorio.</p>
+                            <div class="membership-price" id="priceMemFree">$0 <span style="font-size:0.85rem; color:#64748b; font-weight:normal;">/ siempre libre</span></div>
+                            <ul class="membership-features">
+                                <li><i class="fa-solid fa-check"></i> Newsletter mensual en tu correo electrónico</li>
+                                <li><i class="fa-solid fa-check"></i> Acceso irrestricto a la Biblioteca Territorial</li>
+                                <li><i class="fa-solid fa-check"></i> Participación en los foros de la Comunidad</li>
+                            </ul>
+                            <button type="button" class="btn-primary-natgeo" style="padding:0.6rem 1rem; font-size:0.85rem;" onclick="openSubscribeModal()">
+                                Suscribirme Gratis
+                            </button>
+                        </div>
+
+                        <div class="membership-card" style="background:#ffffff; border:2px solid var(--natgeo-yellow); position:relative;">
+                            <span style="position:absolute; top:-12px; right:15px; background:var(--natgeo-yellow); font-size:0.7rem; font-weight:800; padding:0.2rem 0.6rem; border-radius:4px; border:1px solid #111;">COMUNIDAD ACTIVA</span>
+                            <h4 class="membership-title">Amigo del Territorio</h4>
+                            <p style="font-size:0.85rem; color:#64748b;">Aporte solidario individual y sustentable.</p>
+                            <div class="membership-price" id="priceMemSolidario">$4.500 CLP <span style="font-size:0.85rem; color:#64748b; font-weight:normal;">/ mes</span></div>
+                            <ul class="membership-features">
+                                <li><i class="fa-solid fa-check"></i> Todo lo de la Suscripción Libre</li>
+                                <li><i class="fa-solid fa-check"></i> Acceso a webinars grabados y material complementario</li>
+                                <li><i class="fa-solid fa-check"></i> Descuento del 30% en cursos con arancel solidario</li>
+                                <li><i class="fa-solid fa-check"></i> Mención de agradecimiento en cada edición mensual</li>
+                            </ul>
+                            <button type="button" class="btn-primary-natgeo" style="padding:0.6rem 1rem; font-size:0.85rem; background:var(--natgeo-yellow); color:#000; font-weight:800;" onclick="joinMembership('Amigo del Territorio')">
+                                Hacerme Miembro Solidario
+                            </button>
+                        </div>
+
+                        <div class="membership-card">
+                            <h4 class="membership-title">Colectivo Protector</h4>
+                            <p style="font-size:0.85rem; color:#64748b;">Para organizaciones sociales, sindicatos o laboratorios.</p>
+                            <div class="membership-price" id="priceMemInst">$19.000 CLP <span style="font-size:0.85rem; color:#64748b; font-weight:normal;">/ mes</span></div>
+                            <ul class="membership-features">
+                                <li><i class="fa-solid fa-check"></i> Suscripción institucional múltiple (hasta 5 correos)</li>
+                                <li><i class="fa-solid fa-check"></i> Acceso prioritario al Fondo Pro-Bono de peritajes</li>
+                                <li><i class="fa-solid fa-check"></i> 1 Asesoría de orientación diagnóstica al semestre</li>
+                                <li><i class="fa-solid fa-check"></i> Destacado como aliado territorial en el portal</li>
+                            </ul>
+                            <button type="button" class="btn-primary-natgeo" style="padding:0.6rem 1rem; font-size:0.85rem;" onclick="joinMembership('Colectivo Protector')">
+                                Sumar a mi Organización
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN 3: LOS 6 SERVICIOS ESPECIALIZADOS EN FORMATO GRILLA 3X2 -->
+                    <div class="pricing-section-title-wrap">
+                        <span class="badge-tag yellow-tag"><i class="fa-solid fa-shapes"></i> CATÁLOGO DE PRESTACIONES</span>
+                        <h2 style="font-family:var(--font-heading); font-size:2rem; color:#0f172a; margin-top:0.4rem; margin-bottom:0.6rem;">Nuestros 6 Servicios Especializados</h2>
+                        <p style="color:#64748b; font-size:0.95rem;">Prestaciones modulares adaptadas con rigor a las necesidades específicas de tu equipo o comunidad.</p>
+                    </div>
+
+                    <div class="services-3x2-grid" id="servicesPublicGrid"></div>
+
+                    <!-- SECCIÓN 4: FORMULARIO DE COTIZACIÓN Y ASESORÍA -->
+                    <div id="serviceRequestFormBox" class="newsletter-sub-box" style="background:linear-gradient(135deg, #090d16 0%, #0f172a 100%); border:1px solid var(--natgeo-yellow); border-radius:12px; padding:2.5rem; margin-top:2rem;">
+                        <div style="max-width:720px; margin:0 auto; text-align:center;">
+                            <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-file-signature"></i> ASESORÍA & COTIZACIÓN RÁPIDA</span>
+                            <h2 style="font-family:var(--font-heading); color:#ffffff; font-size:1.8rem; margin-bottom:0.6rem;">¿Requieres Asesoría, Contratar un Plan o Montar tu Portal?</h2>
+                            <p style="color:#cbd5e1; font-size:0.95rem; line-height:1.6; margin-bottom:1.75rem;">
+                                Cuéntanos sobre tu centro de investigación, colectivo, tesis o informe técnico. Diseñamos presupuestos claros sin costos ocultos.
+                            </p>
+
+                            <form onsubmit="handleServiceRequest(event)" style="display:flex; flex-direction:column; gap:1rem; text-align:left;">
+                                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                                    <input type="text" id="serviceReqName" placeholder="Tu Nombre o Institución *" required style="padding:0.8rem 1rem; border-radius:6px; border:1px solid #334155; background:#0b0f19; color:#fff; outline:none;">
+                                    <input type="email" id="serviceReqEmail" placeholder="Correo Electrónico de Contacto *" required style="padding:0.8rem 1rem; border-radius:6px; border:1px solid #334155; background:#0b0f19; color:#fff; outline:none;">
+                                </div>
+                                <select id="serviceReqType" style="padding:0.8rem 1rem; border-radius:6px; border:1px solid #334155; background:#0b0f19; color:#fff; outline:none;">
+                                    <optgroup label="Planes Integrales">
+                                        <option value="Plan Semilla Territorial ($280.000 CLP)">Plan Semilla Territorial ($280.000 CLP)</option>
+                                        <option value="Plan Centro de Investigación ($650.000 CLP)" selected>Plan Centro de Investigación ($650.000 CLP)</option>
+                                        <option value="Plan Plataforma Web Completa ($1.400.000 CLP)">Plan Plataforma Web Completa ($1.400.000 CLP)</option>
+                                    </optgroup>
+                                    <optgroup label="Servicios Especializados (A la carta)">
+                                        <option value="Asesoría Comunicacional Científica & Storytelling">1. Asesoría Comunicacional Científica & Storytelling</option>
+                                        <option value="Talleres Prácticos & Capacitación en Divulgación">2. Talleres Prácticos & Capacitación en Divulgación</option>
+                                        <option value="Elaboración & Diseño Editorial de Informes Técnicos">3. Elaboración & Diseño Editorial de Informes Técnicos</option>
+                                        <option value="Montaje de Portales Web & Sistemas de Divulgación">4. Montaje de Portales Web & Sistemas de Divulgación</option>
+                                        <option value="Producción Audiovisual, Micro-Documentales & Podcasts">5. Producción Audiovisual, Micro-Documentales & Podcasts</option>
+                                        <option value="Acompañamiento a Colectivos & Ciencia Ciudadana">6. Acompañamiento a Colectivos & Ciencia Ciudadana (Fondo Pro-Bono)</option>
+                                    </optgroup>
+                                    <optgroup label="Otras Consultas">
+                                        <option value="Membresía / Apoyo Editorial">Membresía o Aporte Editorial Personalizado</option>
+                                        <option value="Otra Consulta Técnica">Otra Consulta Técnica o Peritaje</option>
+                                    </optgroup>
+                                </select>
+                                <textarea id="serviceReqDetails" rows="3" placeholder="Describe brevemente el proyecto, público objetivo o formato requerido..." required style="padding:0.8rem 1rem; border-radius:6px; border:1px solid #334155; background:#0b0f19; color:#fff; outline:none; font-family:var(--font-ui);"></textarea>
+                                <button type="submit" class="btn-primary-natgeo" style="align-self:center; padding:0.85rem 2.2rem; font-weight:800;">
+                                    <i class="fa-solid fa-paper-plane"></i> Enviar Solicitud de Propuesta
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PESTAÑA 9: CURSOS (GRATUITOS, PAGADOS Y WEBINARS) ================= -->
+        <section id="tab-cursos" class="tab-pane">
+            <div class="section-header-banner">
+                <div class="container">
+                    <span class="badge-tag green-tag">AULA TERRITORIAL & FORMACIÓN POPULAR</span>
+                    <h1 class="page-header-title" data-i18n="coursesHeaderTitle">Cursos Libres, Especializaciones & Webinars</h1>
+                    <p class="page-header-desc" data-i18n="coursesHeaderDesc">Formación científica crítica para la emancipación de los territorios: programas 100% gratuitos, especializaciones avanzadas con arancel solidario y webinars abiertos en vivo.</p>
+                </div>
+            </div>
+
+            <div class="section-padding">
+                <div class="container">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:2rem;">
+                        <div class="toolbar-pills-group" id="courseFilterGroup">
+                            <button type="button" class="toolbar-pill-btn active" onclick="filterCoursesDisplay('todos', this)"><i class="fa-solid fa-layer-group"></i> Todos los Programas</button>
+                            <button type="button" class="toolbar-pill-btn" onclick="filterCoursesDisplay('gratis', this)"><i class="fa-solid fa-gift text-green"></i> Cursos 100% Gratuitos</button>
+                            <button type="button" class="toolbar-pill-btn" onclick="filterCoursesDisplay('pagado', this)"><i class="fa-solid fa-award text-yellow"></i> Especializaciones Avanzadas</button>
+                            <button type="button" class="toolbar-pill-btn" onclick="filterCoursesDisplay('webinar', this)"><i class="fa-solid fa-video text-cyan"></i> Webinars Gratuitos</button>
+                        </div>
+                        <span style="font-size:0.88rem; color:var(--text-muted);"><i class="fa-solid fa-certificate text-green"></i> Certificación Comunitaria Incluida</span>
+                    </div>
+
+                    <div class="grid-2-cards" id="coursesPublicGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PESTAÑA 10: COMUNIDAD VIRTUAL ================= -->
+        <section id="tab-comunidad" class="tab-pane">
+            <div class="section-header-banner dark-banner" style="background-image:linear-gradient(180deg, rgba(7,10,18,0.85), rgba(7,10,18,0.98)), url('assets/atacama_sky.jpg');">
+                <div class="container">
+                    <span class="badge-tag yellow-tag"><i class="fa-solid fa-people-group"></i> CIENCIA POPULAR & INVESTIGACIÓN CIUDADANA</span>
+                    <h1 class="page-header-title text-white">Comunidad Virtual & Foro Territorial</h1>
+                    <p class="page-header-desc text-light">Muro abierto donde investigadoras, tesistas y colectivos comparten sus investigaciones, tesis con enlaces a documentos y fotografía de campo.</p>
+                </div>
+            </div>
+
+            <div class="section-padding">
+                <div class="container">
+                    <div class="community-header-actions">
+                        <div class="toolbar-pills-group" id="communityFilterGroup">
+                            <button type="button" class="toolbar-pill-btn active" onclick="filterCommunityDisplay('todos', this)">Todos los Aportes</button>
+                            <button type="button" class="toolbar-pill-btn" onclick="filterCommunityDisplay('Tesis de Grado', this)">Tesis de Grado</button>
+                            <button type="button" class="toolbar-pill-btn" onclick="filterCommunityDisplay('Monitoreo Comunitario', this)">Monitoreo Comunitario</button>
+                            <button type="button" class="toolbar-pill-btn" onclick="filterCommunityDisplay('Denuncia Ambiental', this)">Denuncia Ambiental</button>
+                        </div>
+
+                        <button class="btn-primary-natgeo" onclick="openCommunitySubmissionModal()">
+                            <i class="fa-solid fa-plus"></i> Publicar Aporte o Tesis
+                        </button>
+                    </div>
+
+                    <!-- Mensaje informativo de moderación -->
+                    <div style="background:#f1f5f9; border-left:4px solid var(--natgeo-yellow); padding:0.9rem 1.25rem; border-radius:4px; margin-bottom:2rem; font-size:0.9rem; color:#334155; display:flex; align-items:center; gap:0.75rem;">
+                        <i class="fa-solid fa-shield-halved text-yellow" style="font-size:1.2rem;"></i>
+                        <span><strong>Control Editorial Comunitario:</strong> Todos los aportes son revisados y aprobados en el Panel de Administrador antes de su publicación para asegurar rigor y veracidad territorial.</span>
+                    </div>
+
+                    <div class="grid-3-cards" id="communityWallGrid"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-col brand-col">
+                <div class="brand-logo mb-1" onclick="switchTab('inicio')" style="cursor:pointer;">
+                    <img src="assets/logo_nodo_territorio.svg" class="brand-logo-img" alt="Ciencia i Territorio Logo">
+                    <span class="brand-title">CIENCIA <span class="brand-accent">i</span> TERRITORIO</span>
+                </div>
+                <p class="footer-desc">Plataforma independiente de comunicación científica, ecología política y soberanía del conocimiento.</p>
+                <div class="social-links" style="gap:0.6rem; margin-top:1rem;">
+                    <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://x.com" target="_blank" rel="noopener" title="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://t.me" target="_blank" rel="noopener" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#inicio" onclick="switchTab('inicio')">Inicio</a></li>
+                    <li><a href="#blog" onclick="switchTab('blog')">Blog</a></li>
+                    <li><a href="#entrevistas" onclick="switchTab('entrevistas')">Entrevistas</a></li>
+                    <li><a href="#ciborg" onclick="switchTab('ciborg')">La Mente del Cíborg</a></li>
+                    <li><a href="#biblioteca" onclick="switchTab('biblioteca')">Biblioteca</a></li>
+                    <li><a href="#newsletter" onclick="switchTab('newsletter')">Newsletter</a></li>
+                    <li><a href="#somos" onclick="switchTab('somos')">Editorial</a></li>
+                    <li><a href="#servicios" onclick="switchTab('servicios')">Servicios</a></li>
+                    <li><a href="#cursos" onclick="switchTab('cursos')">Cursos</a></li>
+                    <li><a href="#comunidad" onclick="switchTab('comunidad')">Comunidad Virtual</a></li>
+                    <li><a href="#admin" onclick="window.adminSanctuary.openSanctuaryModal()" style="color:var(--natgeo-yellow); font-weight:700;"><i class="fa-solid fa-lock"></i> Acceso Admin (Sanctuary)</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 Ciencia i Territorio • Todos los derechos libres bajo licencia CC BY-SA 4.0</p>
+        </div>
+    </footer>
+
+    <!-- MODALES -->
+    <div id="teamModal" class="modal-overlay">
+        <div class="modal-content modal-large">
+            <button class="modal-close-btn" onclick="closeTeamModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div id="teamModalBody"></div>
+        </div>
+    </div>
+    <div id="articleModal" class="modal-overlay">
+        <div class="modal-content modal-large">
+            <button class="modal-close-btn" onclick="closeArticleModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div id="articleModalBody"></div>
+        </div>
+    </div>
+    <div id="interviewModal" class="modal-overlay">
+        <div class="modal-content modal-large">
+            <button class="modal-close-btn" onclick="closeInterviewModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div id="interviewModalBody"></div>
+        </div>
+    </div>
+    <div id="photoLightbox" class="modal-overlay dark-overlay">
+        <div class="modal-content modal-photo">
+            <button class="modal-close-btn" onclick="closePhotoLightbox()"><i class="fa-solid fa-xmark"></i></button>
+            <img id="lightboxImage" src="" alt="Fotografía" class="lightbox-img">
+            <div class="lightbox-details">
+                <h3 id="lightboxTitle">Título</h3>
+                <p id="lightboxLocation" class="text-cyan"><i class="fa-solid fa-location-dot"></i> Ubicación</p>
+                <p id="lightboxCredits" class="text-muted">Créditos</p>
+            </div>
+        </div>
+    </div>
+    <div id="videoModal" class="modal-overlay dark-overlay">
+        <div class="modal-content modal-video">
+            <button class="modal-close-btn" onclick="closeVideoModal()"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="videoModalTitle" class="video-modal-heading">Video</h3>
+            <div class="video-responsive-container">
+                <iframe id="videoIframe" src="" title="Video" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    <div id="googleAuthModal" class="modal-overlay">
+        <div class="modal-content modal-small">
+            <button class="modal-close-btn" onclick="closeGoogleAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="google-auth-box">
+                <h3>Conectar con Google</h3>
+                <p>Ingresa tu nombre para publicar comentarios:</p>
+                <input type="text" id="customGoogleName" placeholder="Tu Nombre..." class="input-form mb-1" style="width:100%; padding:0.6rem; border-radius:4px; border:1px solid #334155; background:#0f172a; color:#fff;">
+                <button class="btn-primary-natgeo w-100 mt-1" onclick="loginCustomUser()">Entrar como Usuario Google</button>
+            </div>
+        </div>
+    </div>
+    <div id="searchModal" class="modal-overlay">
+        <div class="modal-content modal-medium">
+            <button class="modal-close-btn" onclick="closeSearchModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="global-search-wrapper">
+                <h2>Búsqueda en Ciencia i Territorio</h2>
+                <input type="text" id="globalSearchInput" onkeyup="handleGlobalSearch()" placeholder="Buscar..." autofocus style="width:100%; padding:0.8rem; border-radius:4px; border:1px solid #334155; background:#0f172a; color:#fff;">
+                <div id="globalSearchResults" class="search-results-list mt-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE REPRODUCTOR DE DOCUMENTAL Y VIDEO TERRITORIAL -->
+    <div id="videoDocumentalModal" class="modal-overlay">
+        <div class="modal-content modal-large" style="background:#0b0f19; border:1px solid #334155; color:#ffffff;">
+            <button class="modal-close-btn" onclick="closeVideoDocumentalModal()" style="color:#ffffff;"><i class="fa-solid fa-xmark"></i></button>
+            <div style="padding:1rem 0.5rem;">
+                <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+                    <span class="badge-tag red-tag" id="videoModalTag"><i class="fa-solid fa-film"></i> DOCUMENTAL</span>
+                    <span style="font-size:0.85rem; color:#94a3b8;" id="videoModalDuration">45 min</span>
+                </div>
+                <h2 id="videoModalTitle" style="font-family:var(--font-heading); color:#ffffff; font-size:1.8rem; margin-bottom:0.75rem;">Título del Documental</h2>
+                
+                <div class="video-player-frame-wrap" id="videoFrameContainer">
+                    <!-- Dynamic iframe or video element -->
+                </div>
+
+                <div style="background:#0f172a; border-radius:8px; padding:1.25rem; border:1px solid #1e293b;">
+                    <h4 style="color:var(--natgeo-yellow); margin-bottom:0.35rem; font-size:1rem;"><i class="fa-solid fa-circle-info"></i> Sinopsis & Ficha Técnica</h4>
+                    <p id="videoModalSynopsis" style="color:#cbd5e1; font-size:0.95rem; line-height:1.6; margin-bottom:0.75rem;"></p>
+                    <div id="videoModalCredits" style="font-size:0.85rem; color:#94a3b8; display:flex; gap:1.5rem; flex-wrap:wrap;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL DE APORTE CIUDADANO (COMUNIDAD VIRTUAL: TESIS, ENLACES Y MÁX 1 FOTO) -->
+    <div id="communitySubmissionModal" class="modal-overlay">
+        <div class="modal-content modal-medium">
+            <button class="modal-close-btn" onclick="closeCommunitySubmissionModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div style="padding:1rem 0.5rem;">
+                <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-feather-pointed"></i> APORTE COMUNITARIO</span>
+                <h2 style="font-family:var(--font-heading); color:#0f172a; font-size:1.6rem; margin-bottom:0.4rem;">Publicar Aporte o Tesis en la Comunidad</h2>
+                <p style="color:#64748b; font-size:0.9rem; line-height:1.55; margin-bottom:1.5rem;">
+                    Comparte tu investigación de campo, tesis de grado o denuncia ambiental. Tu envío entrará en revisión editorial y será visible una vez aprobado en el Panel de Administrador.
+                </p>
+
+                <form onsubmit="handleCommunitySubmission(event)" style="display:flex; flex-direction:column; gap:1rem;">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                        <div>
+                            <label style="font-size:0.82rem; font-weight:700; color:#334155; display:block; margin-bottom:0.3rem;">Tu Nombre / Colectivo *</label>
+                            <input type="text" id="commSubAuthor" class="form-input" placeholder="Ej. Biol. Camila Sanhueza" required style="border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; width:100%; padding:0.65rem 0.85rem; border-radius:6px;">
+                        </div>
+                        <div>
+                            <label style="font-size:0.82rem; font-weight:700; color:#334155; display:block; margin-bottom:0.3rem;">Correo de Contacto *</label>
+                            <input type="email" id="commSubEmail" class="form-input" placeholder="nombre@correo.com" required style="border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; width:100%; padding:0.65rem 0.85rem; border-radius:6px;">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label style="font-size:0.82rem; font-weight:700; color:#334155; display:block; margin-bottom:0.3rem;">Título de la Investigación / Tesis *</label>
+                        <input type="text" id="commSubTitle" class="form-input" placeholder="Ej. Monitoreo Participativo de Microplásticos..." required style="border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; width:100%; padding:0.65rem 0.85rem; border-radius:6px;">
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                        <div>
+                            <label style="font-size:0.82rem; font-weight:700; color:#334155; display:block; margin-bottom:0.3rem;">Pilar Temático</label>
+                            <select id="commSubCategory" style="border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; width:100%; padding:0.65rem 0.85rem; border-radius:6px;">
+                                <option value="Tesis de Grado">Tesis de Grado</option>
+                                <option value="Monitoreo Comunitario">Monitoreo Comunitario</option>
+                                <option value="Denuncia Ambiental">Denuncia Ambiental</option>
+                                <option value="Saber Popular">Saber Popular & Pedagogía</option>
+                                <option value="Ecología Política">Ecología Política</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size:0.82rem; font-weight:700; color:#334155; display:block; margin-bottom:0.3rem;">Enlace a Tesis o Archivo (Drive / PDF / Zenodo)</label>
+                            <input type="url" id="commSubLink" class="form-input" placeholder="https://..." style="border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; width:100%; padding:0.65rem 0.85rem; border-radius:6px;">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label style="font-size:0.82rem; font-weight:700; color:#334155; display:block; margin-bottom:0.3rem;">Resumen o Síntesis del Trabajo *</label>
+                        <textarea id="commSubSummary" rows="3" placeholder="Explica de qué trata tu trabajo, metodología y conclusiones principales..." required style="border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; width:100%; padding:0.65rem 0.85rem; border-radius:6px; font-family:var(--font-ui);"></textarea>
+                    </div>
+
+                    <!-- Fotografía (Máximo 1 foto) -->
+                    <div>
+                        <label style="font-size:0.82rem; font-weight:700; color:#334155; display:block; margin-bottom:0.3rem;">
+                            <i class="fa-solid fa-camera text-yellow"></i> Fotografía del Proyecto (Máximo 1 foto)
+                        </label>
+                        <div style="display:flex; gap:0.75rem;">
+                            <input type="text" id="commSubPhotoUrl" placeholder="Ruta o URL de la foto..." style="border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; flex:1; padding:0.65rem 0.85rem; border-radius:6px;" onchange="previewCommunityPhoto(this.value)">
+                            <label class="btn-secondary-natgeo" style="cursor:pointer; white-space:nowrap; padding:0.65rem 1rem;">
+                                <i class="fa-solid fa-upload"></i> Subir Foto
+                                <input type="file" id="commSubFileInput" accept="image/*" style="display:none;" onchange="handleCommunityPhotoUpload(this)">
+                            </label>
+                        </div>
+                        <div id="commSubPhotoPreviewBox" style="display:none; margin-top:0.75rem; position:relative; border-radius:6px; overflow:hidden; border:1px solid #cbd5e1; max-height:160px;">
+                            <img id="commSubPhotoPreviewImg" src="" alt="Vista Previa" style="width:100%; height:160px; object-fit:cover;">
+                            <button type="button" onclick="clearCommunityPhotoPreview()" style="position:absolute; top:0.4rem; right:0.4rem; background:rgba(0,0,0,0.7); color:#fff; border:none; width:26px; height:26px; border-radius:4px; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1rem;">
+                        <button type="button" class="btn-text-link" onclick="closeCommunitySubmissionModal()">Cancelar</button>
+                        <button type="submit" class="btn-primary-natgeo"><i class="fa-solid fa-paper-plane"></i> Enviar a Moderación</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL DEL SANTUARIO DE ADMINISTRACIÓN EN LA APP ================= -->
+    <div id="adminSanctuaryModal" class="sanctuary-modal-overlay">
+        <!-- Barra de Salida Rápida -->
+        <div style="background:rgba(15,23,42,0.98); border-bottom:1px solid rgba(255,255,255,0.1); padding:0.6rem 1.75rem; display:flex; justify-content:space-between; align-items:center; z-index:100001;">
+            <div style="display:flex; align-items:center; gap:0.6rem; color:#fff; font-size:0.88rem; font-weight:700;">
+                <span class="yellow-box" style="width:8px; height:12px; display:inline-block;"></span>
+                <span>PANEL DE ADMINISTRACIÓN • MODO EDICIÓN EN VIVO</span>
+            </div>
+            <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.closeSanctuaryModal()">
+                <i class="fa-solid fa-eye"></i> Cerrar y Ver Cambios en la Web
+            </button>
+        </div>
+
+        <!-- Vista 1: Gatekeeper de Bloqueo -->
+        <div id="sanctuaryGatekeeperView" class="gatekeeper-container" style="flex:1;">
+            <div class="gatekeeper-card">
+                <div class="gatekeeper-icon-badge">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h1 class="gatekeeper-title">Admin Sanctuary</h1>
+                <p class="gatekeeper-subtitle">Ciencia i Territorio • Centro de Operaciones</p>
+
+                <div class="gatekeeper-pin-dots">
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                </div>
+
+                <div class="gatekeeper-input-wrap">
+                    <input type="password" id="gatekeeperPinInput" class="gatekeeper-pin-input" placeholder="••••" maxlength="8">
+                </div>
+
+                <div class="gatekeeper-keypad">
+                    <button type="button" class="keypad-btn" data-val="1">1</button>
+                    <button type="button" class="keypad-btn" data-val="2">2</button>
+                    <button type="button" class="keypad-btn" data-val="3">3</button>
+                    <button type="button" class="keypad-btn" data-val="4">4</button>
+                    <button type="button" class="keypad-btn" data-val="5">5</button>
+                    <button type="button" class="keypad-btn" data-val="6">6</button>
+                    <button type="button" class="keypad-btn" data-val="7">7</button>
+                    <button type="button" class="keypad-btn" data-val="8">8</button>
+                    <button type="button" class="keypad-btn" data-val="9">9</button>
+                    <button type="button" class="keypad-btn keypad-btn-special" data-val="clear"><i class="fa-solid fa-trash-can"></i></button>
+                    <button type="button" class="keypad-btn" data-val="0">0</button>
+                    <button type="button" class="keypad-btn keypad-btn-special" data-val="backspace"><i class="fa-solid fa-delete-left"></i></button>
+                </div>
+
+                <button type="button" id="gatekeeperSubmitBtn" class="gatekeeper-btn-submit">
+                    <i class="fa-solid fa-unlock-keyhole"></i> Desbloquear Sanctuary
+                </button>
+
+                <div id="gatekeeperErrorMsg" class="gatekeeper-error-msg"></div>
+
+                <div style="margin-top:1.5rem;">
+                    <button type="button" class="btn-text-link" onclick="window.adminSanctuary.closeSanctuaryModal()" style="color:var(--sanctuary-text-dim); font-size:0.82rem;">
+                        <i class="fa-solid fa-arrow-left"></i> Volver a la plataforma pública
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vista 2: Dashboard Completo -->
+        <div id="sanctuaryDashboardView" class="sanctuary-dashboard" style="display:none; flex:1;">
+            <header class="sanctuary-topbar">
+                <div class="sanctuary-brand">
+                    <img src="assets/logo_nodo_territorio.svg" alt="Logo" style="height:32px; width:auto;">
+                    <span class="sanctuary-brand-title">Ciencia <span style="color:var(--sanctuary-gold);">i</span> Territorio</span>
+                    <span class="sanctuary-brand-badge">Sanctuary v2.0</span>
+                </div>
+
+                <div class="sanctuary-topbar-actions">
+                    <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.openArticleEditor()">
+                        <i class="fa-solid fa-plus"></i> Nuevo Artículo
+                    </button>
+                    <button type="button" class="sanctuary-btn-pill" onclick="window.adminSanctuary.closeSanctuaryModal()">
+                        <i class="fa-solid fa-eye"></i> Ver Sitio Web
+                    </button>
+                    <button type="button" class="sanctuary-btn-pill btn-red" onclick="window.adminSanctuary.logout()">
+                        <i class="fa-solid fa-right-from-bracket"></i> Salir
+                    </button>
+                </div>
+            </header>
+
+            <div class="sanctuary-body">
+                <aside class="sanctuary-sidebar">
+                    <span class="sidebar-nav-title">Contenidos & Media</span>
+                    <button type="button" class="sidebar-nav-btn active" data-section="articulos" onclick="window.adminSanctuary.switchSection('articulos')">
+                        <div><i class="fa-solid fa-newspaper text-yellow"></i> Artículos & Blog</div>
+                    </button>
+                    <button type="button" class="sidebar-nav-btn" data-section="comunidad" onclick="window.adminSanctuary.switchSection('comunidad')">
+                        <div><i class="fa-solid fa-comments text-cyan"></i> Moderación Comunidad</div>
+                        <span id="sidebarCommunityBadge" class="sidebar-badge sidebar-badge-purple" style="display:none;">0</span>
+                    </button>
+                    <button type="button" class="sidebar-nav-btn" data-section="multimedia" onclick="window.adminSanctuary.switchSection('multimedia')">
+                        <div><i class="fa-solid fa-images"></i> Galerías & Fotos</div>
+                    </button>
+
+                    <span class="sidebar-nav-title">Estructura & Monetización</span>
+                    <button type="button" class="sidebar-nav-btn" data-section="menu" onclick="window.adminSanctuary.switchSection('menu')">
+                        <div><i class="fa-solid fa-bars-staggered text-green"></i> Menús & Navegación</div>
+                    </button>
+                    <button type="button" class="sidebar-nav-btn" data-section="servicios" onclick="window.adminSanctuary.switchSection('servicios')">
+                        <div><i class="fa-solid fa-briefcase"></i> Servicios & Tarifas</div>
+                    </button>
+                    <button type="button" class="sidebar-nav-btn" data-section="cursos" onclick="window.adminSanctuary.switchSection('cursos')">
+                        <div><i class="fa-solid fa-graduation-cap"></i> Cursos & Talleres</div>
+                    </button>
+
+                    <span class="sidebar-nav-title">Seguridad & Sistema</span>
+                    <button type="button" class="sidebar-nav-btn" data-section="respaldos" onclick="window.adminSanctuary.switchSection('respaldos')">
+                        <div><i class="fa-solid fa-database text-yellow"></i> Respaldos JSON</div>
+                    </button>
+                    <button type="button" class="sidebar-nav-btn" data-section="ajustes" onclick="window.adminSanctuary.switchSection('ajustes')">
+                        <div><i class="fa-solid fa-gear"></i> Ajustes & Clave PIN</div>
+                    </button>
+                </aside>
+
+                <main class="sanctuary-main">
+                    <!-- SECCIÓN 1: ARTÍCULOS -->
+                    <section id="section-articulos" class="sanctuary-section active">
+                        <div class="section-header-row">
+                            <div class="section-title-wrap">
+                                <h2>Gestor Editorial de Artículos</h2>
+                                <p>Crea, edita, publica o archiva reportajes e investigaciones territoriales.</p>
+                            </div>
+                            <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.openArticleEditor()">
+                                <i class="fa-solid fa-feather-pointed"></i> Redactar Nuevo Artículo
+                            </button>
+                        </div>
+                        <div class="sanctuary-toolbar">
+                            <input type="text" id="articleSearchInput" class="toolbar-search-input" placeholder="Buscar por título o autor..." oninput="window.adminSanctuary.articleSearch = this.value; window.adminSanctuary.switchSection('articulos');">
+                            <div class="toolbar-pills-group">
+                                <button type="button" class="toolbar-pill-btn active" onclick="document.querySelectorAll('#section-articulos .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.articleFilter='todos'; window.adminSanctuary.switchSection('articulos');">Todos</button>
+                                <button type="button" class="toolbar-pill-btn" onclick="document.querySelectorAll('#section-articulos .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.articleFilter='publicado'; window.adminSanctuary.switchSection('articulos');">Publicados</button>
+                                <button type="button" class="toolbar-pill-btn" onclick="document.querySelectorAll('#section-articulos .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.articleFilter='borrador'; window.adminSanctuary.switchSection('articulos');">Borradores</button>
+                                <button type="button" class="toolbar-pill-btn" onclick="document.querySelectorAll('#section-articulos .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.articleFilter='destacado'; window.adminSanctuary.switchSection('articulos');">Destacados</button>
+                            </div>
+                        </div>
+                        <div class="sanctuary-table-wrap">
+                            <table class="sanctuary-table">
+                                <thead>
+                                    <tr>
+                                        <th>Artículo & Pilar</th>
+                                        <th>Autor</th>
+                                        <th>Fecha</th>
+                                        <th>Estado</th>
+                                        <th>Lectura</th>
+                                        <th style="text-align:right;">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="articlesTableBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- SECCIÓN 2: MODERACIÓN COMUNIDAD -->
+                    <section id="section-comunidad" class="sanctuary-section">
+                        <div class="section-header-row">
+                            <div class="section-title-wrap">
+                                <h2>Bandeja de Moderación • Comunidad Virtual</h2>
+                                <p>Revisa y aprueba tesis de grado, investigaciones de campo y proyectos enviados por la ciudadanía.</p>
+                            </div>
+                        </div>
+                        <div class="sanctuary-toolbar">
+                            <div class="toolbar-pills-group">
+                                <button type="button" class="toolbar-pill-btn active" onclick="document.querySelectorAll('#section-comunidad .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.communityFilter='pendientes'; window.adminSanctuary.switchSection('comunidad');"><i class="fa-solid fa-clock"></i> Pendientes de Revisión</button>
+                                <button type="button" class="toolbar-pill-btn" onclick="document.querySelectorAll('#section-comunidad .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.communityFilter='aprobado'; window.adminSanctuary.switchSection('comunidad');"><i class="fa-solid fa-circle-check"></i> Aprobados</button>
+                                <button type="button" class="toolbar-pill-btn" onclick="document.querySelectorAll('#section-comunidad .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.communityFilter='rechazado'; window.adminSanctuary.switchSection('comunidad');"><i class="fa-solid fa-circle-xmark"></i> Rechazados</button>
+                                <button type="button" class="toolbar-pill-btn" onclick="document.querySelectorAll('#section-comunidad .toolbar-pill-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); window.adminSanctuary.communityFilter='todos'; window.adminSanctuary.switchSection('comunidad');">Todos</button>
+                            </div>
+                        </div>
+                        <div id="communityModerationContainer" class="moderation-grid"></div>
+                    </section>
+
+                    <!-- SECCIÓN 3: MULTIMEDIA -->
+                    <section id="section-multimedia" class="sanctuary-section">
+                        <div class="section-header-row">
+                            <div class="section-title-wrap">
+                                <h2>Galería Fotográfica del Repositorio</h2>
+                                <p>Vista unificada de todas las imágenes de portadas y colecciones complementarias del proyecto.</p>
+                            </div>
+                        </div>
+                        <div id="multimediaGalleryContainer" class="gallery-preview-grid"></div>
+                    </section>
+
+                    <!-- SECCIÓN 4: MENÚS -->
+                    <section id="section-menu" class="sanctuary-section">
+                        <div class="section-header-row">
+                            <div class="section-title-wrap">
+                                <h2>Arquitectura de Información & Menús</h2>
+                                <p>Modifica dinámicamente las etiquetas de los botones del menú y del pie de página sin tocar código fuente.</p>
+                            </div>
+                            <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.saveMenuLabels()">
+                                <i class="fa-solid fa-floppy-disk"></i> Guardar y Aplicar al Menú
+                            </button>
+                        </div>
+                        <div id="menuEditorGrid" class="menu-editor-grid"></div>
+                    </section>
+
+                    <!-- SECCIÓN 5: SERVICIOS -->
+                    <section id="section-servicios" class="sanctuary-section">
+                        <div class="section-header-row">
+                            <div class="section-title-wrap">
+                                <h2>Catálogo de Servicios Profesionales & Tarifas Éticas</h2>
+                                <p>Propuestas de consultoría, peritajes ambientales y apoyo técnico a comunidades.</p>
+                            </div>
+                        </div>
+                        <div id="servicesAdminContainer"></div>
+                    </section>
+
+                    <!-- SECCIÓN 6: CURSOS -->
+                    <section id="section-cursos" class="sanctuary-section">
+                        <div class="section-header-row">
+                            <div class="section-title-wrap">
+                                <h2>Oferta de Cursos Gratuitos y Especializaciones</h2>
+                                <p>Programas de formación popular y especializaciones técnicas avanzadas.</p>
+                            </div>
+                        </div>
+                        <div id="coursesAdminContainer"></div>
+                    </section>
+
+                    <!-- SECCIÓN 7: RESPALDOS -->
+                    <section id="section-respaldos" class="sanctuary-section">
+                        <div class="section-header-row">
+                            <div class="section-title-wrap">
+                                <h2>Persistencia & Copia de Seguridad JSON</h2>
+                                <p>Empaqueta o restaura todos los contenidos, menús, fotos en base64 y cursos en un único archivo portable.</p>
+                            </div>
+                        </div>
+                        <div class="backup-grid">
+                            <div class="backup-card">
+                                <div class="backup-card-icon export"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+                                <h3 style="font-family:var(--sanctuary-font-heading); font-size:1.3rem; color:#ffffff;">Exportar Respaldo JSON</h3>
+                                <p style="font-size:0.9rem; color:var(--sanctuary-text-muted); line-height:1.6;">Genera un archivo <code>.json</code> completo con todos los artículos, galerías, menús configurados y aportes.</p>
+                                <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.exportBackupJSON()">
+                                    <i class="fa-solid fa-download"></i> 📥 Exportar Respaldo JSON
+                                </button>
+                            </div>
+                            <div class="backup-card">
+                                <div class="backup-card-icon import"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                                <h3 style="font-family:var(--sanctuary-font-heading); font-size:1.3rem; color:#ffffff;">Importar Respaldo JSON</h3>
+                                <p style="font-size:0.9rem; color:var(--sanctuary-text-muted); line-height:1.6;">Restaura todos los datos de la plataforma en un clic desde un archivo JSON previo.</p>
+                                <label class="sanctuary-btn-pill" style="cursor:pointer;">
+                                    <i class="fa-solid fa-upload"></i> 📤 Seleccionar Archivo JSON
+                                    <input type="file" accept=".json" style="display:none;" onchange="window.adminSanctuary.importBackupJSON(this)">
+                                </label>
+                            </div>
+                            <div class="backup-card" style="grid-column: 1 / -1;">
+                                <div class="backup-card-icon reset"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                <h3 style="font-family:var(--sanctuary-font-heading); font-size:1.3rem; color:#ffffff;">Restablecer Datos de Fábrica (Seed)</h3>
+                                <p style="font-size:0.9rem; color:var(--sanctuary-text-muted); line-height:1.6;">Limpia las modificaciones guardadas y recarga los contenidos semilla originales de Ciencia i Territorio.</p>
+                                <button type="button" class="sanctuary-btn-pill btn-red" onclick="window.adminSanctuary.resetToSeedData()">
+                                    <i class="fa-solid fa-rotate-left"></i> Restablecer a Datos Iniciales
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECCIÓN 8: AJUSTES -->
+                    <section id="section-ajustes" class="sanctuary-section">
+                        <div class="section-header-row">
+                            <div class="section-title-wrap">
+                                <h2>Ajustes del Santuario & Seguridad</h2>
+                                <p>Configura la clave maestra o PIN de seguridad para acceder a este panel de administración.</p>
+                            </div>
+                        </div>
+                        <div style="background:var(--sanctuary-surface); border:1px solid var(--sanctuary-border); border-radius:var(--sanctuary-radius-lg); padding:2rem; max-width:600px;">
+                            <h3 style="font-family:var(--sanctuary-font-heading); font-size:1.2rem; color:#ffffff; margin-bottom:0.75rem;">
+                                <i class="fa-solid fa-key text-yellow"></i> Cambiar Clave Maestra / PIN
+                            </h3>
+                            <p style="font-size:0.9rem; color:var(--sanctuary-text-muted); line-height:1.6; margin-bottom:1.5rem;">
+                                El PIN actual por defecto es <code>2026</code>. Puedes cambiarlo por cualquier clave numérica o alfanumérica para proteger el acceso a la plataforma.
+                            </p>
+                            <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.changeMasterPin()">
+                                <i class="fa-solid fa-shield-halved"></i> Modificar Clave Maestra
+                            </button>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE EDICIÓN DE ARTÍCULOS -->
+    <div id="articleEditModal" class="sanctuary-edit-modal">
+        <div class="edit-modal-dialog">
+            <div class="edit-modal-header">
+                <h3 id="editModalHeading">Editar Artículo</h3>
+                <button type="button" class="btn-icon-action" onclick="window.adminSanctuary.closeArticleEditModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="edit-modal-body">
+                <input type="hidden" id="editArticleId">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Título (Español) *</label>
+                        <input type="text" id="editTitleEs" class="form-input" placeholder="Título del artículo...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Título (Inglés)</label>
+                        <input type="text" id="editTitleEn" class="form-input" placeholder="Title in English...">
+                    </div>
+                </div>
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label class="form-label">Categoría Clave</label>
+                        <select id="editCategory" class="form-select">
+                            <option value="territorios">Territorios & Glaciares</option>
+                            <option value="astronomia">Astronomía Popular</option>
+                            <option value="ecosistemas">Ecosistemas & Cuencas</option>
+                            <option value="oceanografia">Oceanografía & Mares</option>
+                            <option value="ciborg">Tecnología & Cíborg</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Etiqueta Visual (Pilar)</label>
+                        <input type="text" id="editCategoryNameEs" class="form-input" placeholder="ECOLOGÍA & VENTISQUEROS">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Autor / Equipo</label>
+                        <input type="text" id="editAuthor" class="form-input" placeholder="Nombre del autor...">
+                    </div>
+                </div>
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label class="form-label">Fecha de Publicación</label>
+                        <input type="text" id="editDate" class="form-input" placeholder="28 Ago 2026">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tiempo de Lectura</label>
+                        <input type="text" id="editReadTime" class="form-input" placeholder="10 min lectura">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Estado de Publicación</label>
+                        <select id="editStatus" class="form-select">
+                            <option value="publicado">Publicado</option>
+                            <option value="borrador">Borrador</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label style="display:flex; align-items:center; gap:0.6rem; cursor:pointer; color:var(--sanctuary-gold); font-weight:600; font-size:0.9rem;">
+                        <input type="checkbox" id="editFeatured" style="accent-color:var(--sanctuary-gold); width:18px; height:18px;">
+                        Fijar como Artículo Destacado de Portada en Inicio
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Imagen de Portada Principal (Banner)</label>
+                    <div style="display:flex; gap:0.75rem;">
+                        <input type="text" id="editCoverUrl" class="form-input" placeholder="Ruta local o URL externa (https://...)" onchange="window.adminSanctuary.updateCoverPreview(this.value)">
+                        <label class="sanctuary-btn-pill" style="cursor:pointer; white-space:nowrap;">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Subir desde Disco
+                            <input type="file" accept="image/*" style="display:none;" onchange="window.adminSanctuary.handleCoverFileUpload(this)">
+                        </label>
+                    </div>
+                    <div id="editCoverPreviewBox" class="cover-preview-card mt-1" style="display:none;">
+                        <span class="cover-preview-badge"><i class="fa-solid fa-star"></i> Portada Principal</span>
+                        <img id="editCoverPreviewImg" src="" alt="Portada" class="cover-preview-img">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                        <label class="form-label">Galería de Fotos Complementaria del Artículo</label>
+                        <div style="display:flex; gap:0.5rem;">
+                            <button type="button" class="sanctuary-btn-pill" onclick="window.adminSanctuary.addGalleryPhotoByUrl()">
+                                <i class="fa-solid fa-link"></i> Añadir por URL
+                            </button>
+                            <label class="sanctuary-btn-pill btn-gold" style="cursor:pointer;">
+                                <i class="fa-solid fa-plus"></i> Subir Foto Local
+                                <input type="file" accept="image/*" style="display:none;" onchange="window.adminSanctuary.handleGalleryFileUpload(this)">
+                            </label>
+                        </div>
+                    </div>
+                    <div id="editGalleryGrid" class="gallery-preview-grid"></div>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Enlace de Audio / Podcast (Opcional)</label>
+                        <input type="text" id="editAudioUrl" class="form-input" placeholder="https://soundcloud.com/... o enlace MP3">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Cita Destacada de Autor (Opcional)</label>
+                        <input type="text" id="editAuthorQuote" class="form-input" placeholder='"La ciencia comunitaria transforma la realidad..."'>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Resumen / Bajada Editorial</label>
+                    <textarea id="editExcerptEs" class="form-textarea" rows="2" placeholder="Breve síntesis..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Cuerpo del Artículo (Editor Visual & Markdown)</label>
+                    <div class="editor-toolbar">
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('**', '**')" title="Negrita"><i class="fa-solid fa-bold"></i></button>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('*', '*')" title="Cursiva"><i class="fa-solid fa-italic"></i></button>
+                        <span class="editor-toolbar-separator"></span>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('### ', '\n')" title="Encabezado 3">H3</button>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('#### ', '\n')" title="Encabezado 4">H4</button>
+                        <span class="editor-toolbar-separator"></span>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('> ', '\n')" title="Cita Destacada"><i class="fa-solid fa-quote-left"></i></button>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('- ', '\n')" title="Lista con Viñetas"><i class="fa-solid fa-list-ul"></i></button>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('[', '](https://...)')" title="Enlace"><i class="fa-solid fa-link"></i></button>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFormatting('```\n', '\n```')" title="Bloque de Código"><i class="fa-solid fa-code"></i></button>
+                        <span class="editor-toolbar-separator"></span>
+                        <button type="button" class="editor-tool-btn" onclick="window.adminSanctuary.insertFigureBlock()" title="Insertar Figura"><i class="fa-regular fa-image text-cyan"></i></button>
+                    </div>
+                    <textarea id="editContentEs" class="form-textarea editor-textarea" placeholder="Escribe el contenido del artículo..."></textarea>
+                </div>
+            </div>
+            <div class="edit-modal-footer">
+                <button type="button" class="sanctuary-btn-pill" onclick="window.adminSanctuary.closeArticleEditModal()">Cancelar</button>
+                <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.saveArticleFromModal()">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar Artículo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts de la Aplicación -->
+    <script src="app.js"></script>
+    <script src="admin-sanctuary.js"></script>
+</body>
+</html>

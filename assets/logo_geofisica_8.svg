@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <path id="textArcTop" d="M 80 250 A 170 170 0 0 1 420 250" fill="none"/>
+    <path id="textArcBot" d="M 420 250 A 170 170 0 0 1 80 250" fill="none"/>
+  </defs>
+
+  <!-- Deep Blue Orbit Frame -->
+  <circle cx="250" cy="250" r="190" fill="#081120" stroke="#2563eb" stroke-width="12"/>
+
+  <!-- Bright Ocean Globe (Tribute to original palette) -->
+  <circle cx="250" cy="250" r="178" fill="#0284c7"/>
+
+  <!-- Vibrant Green Continents -->
+  <path d="M 130 170 Q 180 160 210 210 Q 200 280 170 360 Q 155 390 165 400 Q 145 390 150 360 Q 170 300 150 250 Q 120 220 130 180 Z" fill="#22c55e"/>
+  <path d="M 180 130 Q 220 120 250 140 Q 240 170 200 150 Z" fill="#4ade80"/>
+  <!-- Antarctica Polar Ice -->
+  <path d="M 160 410 Q 250 395 340 410 A 178 178 0 0 1 160 410 Z" fill="#e0f2fe"/>
+
+  <!-- Stylized 3D Mantle & Core Cut (Faithful to Original Geometry) -->
+  <!-- Upper Cut -->
+  <path d="M 250 250 L 376 124 A 178 178 0 0 1 428 250 Z" fill="#f97316" stroke="#ffffff" stroke-width="3"/>
+  <!-- Lower Cut -->
+  <path d="M 250 250 L 428 250 A 178 178 0 0 1 376 376 Z" fill="#ea580c" stroke="#ffffff" stroke-width="3"/>
+
+  <!-- Glowing Yellow Core Slice -->
+  <path d="M 250 250 L 315 185 A 92 92 0 0 1 342 250 Z" fill="#fef08a" stroke="#ffffff" stroke-width="2"/>
+  <path d="M 250 250 L 342 250 A 92 92 0 0 1 315 315 Z" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
+
+  <circle cx="250" cy="250" r="22" fill="#ffffff"/>
+
+  <!-- Modern White Editorial Banner Overplay -->
+  <rect x="70" y="225" width="360" height="50" rx="25" fill="rgba(8,17,32,0.9)" stroke="#facc15" stroke-width="2"/>
+  <text x="250" y="258" fill="#ffffff" font-family="'Helvetica', sans-serif" font-size="20" font-weight="900" letter-spacing="4" text-anchor="middle">CIENCIA i TERRITORIO</text>
+  <text x="250" y="295" fill="#facc15" font-family="'Helvetica', sans-serif" font-size="10" font-weight="bold" letter-spacing="2" text-anchor="middle">HERENCIA GEOFÍSICA LIBRE</text>
+</svg>

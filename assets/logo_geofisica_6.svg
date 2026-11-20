@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <linearGradient id="polyCore" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Faceted Polygon Perimeter -->
+  <polygon points="250,75 325,95 385,145 420,210 420,290 385,355 325,405 250,425 175,405 115,355 80,290 80,210 115,145 175,95" fill="#0b1528" stroke="#38bdf8" stroke-width="2.5"/>
+
+  <!-- Internal Geodesic Triangles -->
+  <polygon points="175,95 250,75 215,150" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <polygon points="115,145 175,95 150,190" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <polygon points="80,210 115,145 140,250" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <polygon points="80,290 80,210 140,250" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <polygon points="115,355 80,290 160,330" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <polygon points="175,405 115,355 210,360" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <polygon points="250,425 175,405 250,350" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+
+  <!-- Continental Green Poly Facets -->
+  <polygon points="150,190 215,150 200,230" fill="#15803d" stroke="#38bdf8" stroke-width="1"/>
+  <polygon points="140,250 200,230 180,310" fill="#16a34a" stroke="#38bdf8" stroke-width="1"/>
+  <polygon points="160,330 180,310 170,380" fill="#22c55e" stroke="#38bdf8" stroke-width="1"/>
+
+  <!-- Faceted Isometric Cutaway Slice -->
+  <polygon points="250,250 370,130 420,210 420,250" fill="#ea580c" stroke="#facc15" stroke-width="2"/>
+  <polygon points="250,250 420,250 420,290 370,370" fill="#c2410c" stroke="#facc15" stroke-width="2"/>
+
+  <polygon points="250,250 330,170 370,250" fill="#f97316" stroke="#facc15" stroke-width="1.5"/>
+  <polygon points="250,250 370,250 330,330" fill="#b45309" stroke="#facc15" stroke-width="1.5"/>
+
+  <!-- Crystalline Hexagonal Core -->
+  <polygon points="250,250 290,210 320,250" fill="url(#polyCore)" stroke="#ffffff" stroke-width="2"/>
+  <polygon points="250,250 320,250 290,290" fill="url(#polyCore)" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="250" cy="250" r="12" fill="#ffffff"/>
+</svg>

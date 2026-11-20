@@ -1,0 +1,1185 @@
+/* ==========================================================================
+   CIENCIA i TERRITORIO - ADMIN SANCTUARY STYLESHEET
+   Refined Dark Mode • Neutral Stone & Amber Gold • Glassmorphic Editorial
+   ========================================================================== */
+
+:root {
+    --sanctuary-bg: #0b0f19;
+    --sanctuary-bg-card: rgba(17, 24, 39, 0.85);
+    --sanctuary-bg-card-hover: rgba(30, 41, 59, 0.95);
+    --sanctuary-surface: #131b2e;
+    --sanctuary-surface-alt: #1a253c;
+    --sanctuary-border: rgba(255, 255, 255, 0.08);
+    --sanctuary-border-focus: #ffcc00;
+    --sanctuary-border-light: rgba(255, 255, 255, 0.15);
+    
+    --sanctuary-gold: #ffcc00;
+    --sanctuary-gold-hover: #e6b800;
+    --sanctuary-gold-glow: rgba(255, 204, 0, 0.25);
+    --sanctuary-cyan: #38bdf8;
+    --sanctuary-cyan-glow: rgba(56, 189, 248, 0.2);
+    --sanctuary-green: #10b981;
+    --sanctuary-red: #ef4444;
+    --sanctuary-purple: #a855f7;
+
+    --sanctuary-text: #f8fafc;
+    --sanctuary-text-muted: #94a3b8;
+    --sanctuary-text-dim: #64748b;
+    
+    --sanctuary-font-heading: 'Merriweather', 'Lora', serif;
+    --sanctuary-font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --sanctuary-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --sanctuary-radius-sm: 6px;
+    --sanctuary-radius-md: 10px;
+    --sanctuary-radius-lg: 16px;
+    --sanctuary-radius-full: 9999px;
+    
+    --sanctuary-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    --sanctuary-shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* Base Sanctuary Container (Modal or Standalone) */
+.sanctuary-wrapper {
+    color: var(--sanctuary-text);
+    font-family: var(--sanctuary-font-ui);
+    background-color: var(--sanctuary-bg);
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Fullscreen Modal Overlay for in-app Sanctuary */
+.sanctuary-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(4, 7, 13, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    z-index: 100000;
+    display: none;
+    overflow-y: auto;
+    animation: sanctuaryFadeIn 0.25s ease-out forwards;
+}
+
+.sanctuary-modal-overlay.active {
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes sanctuaryFadeIn {
+    from { opacity: 0; transform: scale(0.99); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ==========================================================================
+   GATEKEEPER - LOCK SCREEN
+   ========================================================================== */
+.gatekeeper-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem 1.5rem;
+    position: relative;
+    background: radial-gradient(circle at top center, #1e293b 0%, #0b0f19 75%);
+}
+
+.gatekeeper-card {
+    background: var(--sanctuary-bg-card);
+    border: 1px solid var(--sanctuary-border-light);
+    border-radius: var(--sanctuary-radius-lg);
+    box-shadow: var(--sanctuary-shadow-lg);
+    width: 100%;
+    max-width: 440px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+}
+
+.gatekeeper-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #38bdf8, #ffcc00, #10b981);
+}
+
+.gatekeeper-icon-badge {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 1.25rem auto;
+    border-radius: var(--sanctuary-radius-full);
+    background: linear-gradient(135deg, rgba(255, 204, 0, 0.15), rgba(56, 189, 248, 0.15));
+    border: 1px solid rgba(255, 204, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: var(--sanctuary-gold);
+    box-shadow: 0 0 25px var(--sanctuary-gold-glow);
+}
+
+.gatekeeper-title {
+    font-family: var(--sanctuary-font-heading);
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.02em;
+}
+
+.gatekeeper-subtitle {
+    font-size: 0.9rem;
+    color: var(--sanctuary-text-muted);
+    margin-bottom: 2rem;
+}
+
+.gatekeeper-pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.pin-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--sanctuary-border-light);
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.pin-dot.filled {
+    background: var(--sanctuary-gold);
+    border-color: var(--sanctuary-gold);
+    box-shadow: 0 0 12px var(--sanctuary-gold-glow);
+    transform: scale(1.15);
+}
+
+.gatekeeper-input-wrap {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.gatekeeper-pin-input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--sanctuary-border-light);
+    border-radius: var(--sanctuary-radius-md);
+    padding: 0.9rem 1.25rem;
+    font-size: 1.25rem;
+    letter-spacing: 0.35em;
+    text-align: center;
+    color: #ffffff;
+    font-family: var(--sanctuary-font-mono);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.gatekeeper-pin-input:focus {
+    border-color: var(--sanctuary-gold);
+    box-shadow: 0 0 0 3px var(--sanctuary-gold-glow);
+}
+
+.gatekeeper-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.keypad-btn {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid var(--sanctuary-border);
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 0.85rem;
+    border-radius: var(--sanctuary-radius-md);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+
+.keypad-btn:hover {
+    background: rgba(51, 65, 85, 0.9);
+    border-color: var(--sanctuary-gold);
+    transform: translateY(-1px);
+}
+
+.keypad-btn:active {
+    transform: translateY(1px);
+    background: var(--sanctuary-gold);
+    color: #0b0f19;
+}
+
+.keypad-btn-special {
+    font-size: 0.9rem;
+    color: var(--sanctuary-text-muted);
+}
+
+.gatekeeper-btn-submit {
+    width: 100%;
+    background: var(--sanctuary-gold);
+    color: #0b0f19;
+    border: none;
+    border-radius: var(--sanctuary-radius-md);
+    padding: 0.95rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px var(--sanctuary-gold-glow);
+}
+
+.gatekeeper-btn-submit:hover {
+    background: var(--sanctuary-gold-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px var(--sanctuary-gold-glow);
+}
+
+.gatekeeper-error-msg {
+    color: var(--sanctuary-red);
+    font-size: 0.85rem;
+    margin-top: 0.8rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.gatekeeper-card.shake {
+    animation: shakeError 0.4s ease-in-out;
+}
+
+@keyframes shakeError {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+/* ==========================================================================
+   SANCTUARY DASHBOARD LAYOUT
+   ========================================================================== */
+.sanctuary-dashboard {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #0b0f19;
+}
+
+/* Top Navigation Bar */
+.sanctuary-topbar {
+    background: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid var(--sanctuary-border);
+    padding: 0.75rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.sanctuary-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.sanctuary-brand-badge {
+    background: linear-gradient(135deg, var(--sanctuary-gold), #f59e0b);
+    color: #0b0f19;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--sanctuary-radius-sm);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.sanctuary-brand-title {
+    font-family: var(--sanctuary-font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.sanctuary-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.sanctuary-btn-pill {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--sanctuary-border);
+    color: var(--sanctuary-text);
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--sanctuary-radius-full);
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.sanctuary-btn-pill:hover {
+    background: rgba(51, 65, 85, 0.9);
+    border-color: var(--sanctuary-gold);
+    color: #ffffff;
+}
+
+.sanctuary-btn-pill.btn-gold {
+    background: var(--sanctuary-gold);
+    color: #0b0f19;
+    border-color: var(--sanctuary-gold);
+}
+
+.sanctuary-btn-pill.btn-gold:hover {
+    background: var(--sanctuary-gold-hover);
+}
+
+.sanctuary-btn-pill.btn-red {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+}
+
+.sanctuary-btn-pill.btn-red:hover {
+    background: rgba(239, 68, 68, 0.3);
+    color: #ffffff;
+}
+
+/* Dashboard Body with Sidebar + Main Content */
+.sanctuary-body {
+    display: flex;
+    flex: 1;
+}
+
+/* Sidebar Navigation */
+.sanctuary-sidebar {
+    width: 260px;
+    background: rgba(15, 23, 42, 0.6);
+    border-right: 1px solid var(--sanctuary-border);
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.sidebar-nav-title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sanctuary-text-dim);
+    padding: 0.5rem 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.sidebar-nav-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--sanctuary-radius-md);
+    padding: 0.7rem 0.9rem;
+    color: var(--sanctuary-text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sidebar-nav-btn > div {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sidebar-nav-btn:hover {
+    background: rgba(30, 41, 59, 0.7);
+    color: #ffffff;
+}
+
+.sidebar-nav-btn.active {
+    background: rgba(255, 204, 0, 0.12);
+    border-color: rgba(255, 204, 0, 0.35);
+    color: var(--sanctuary-gold);
+}
+
+.sidebar-badge {
+    background: var(--sanctuary-gold);
+    color: #0b0f19;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--sanctuary-radius-full);
+}
+
+.sidebar-badge-purple {
+    background: var(--sanctuary-purple);
+    color: #ffffff;
+}
+
+/* Main Panel Area */
+.sanctuary-main {
+    flex: 1;
+    padding: 2rem 2.5rem;
+    background: radial-gradient(circle at top right, rgba(30, 41, 59, 0.35), transparent 60%);
+    overflow-y: auto;
+}
+
+/* Section Containers */
+.sanctuary-section {
+    display: none;
+    animation: sanctuaryFadeIn 0.2s ease-out;
+}
+
+.sanctuary-section.active {
+    display: block;
+}
+
+/* Section Header */
+.section-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.section-title-wrap h2 {
+    font-family: var(--sanctuary-font-heading);
+    font-size: 1.6rem;
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+}
+
+.section-title-wrap p {
+    font-size: 0.9rem;
+    color: var(--sanctuary-text-muted);
+}
+
+/* Filter & Search Toolbar */
+.sanctuary-toolbar {
+    background: var(--sanctuary-surface);
+    border: 1px solid var(--sanctuary-border);
+    border-radius: var(--sanctuary-radius-md);
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.toolbar-search-input {
+    background: rgba(11, 15, 25, 0.7);
+    border: 1px solid var(--sanctuary-border);
+    border-radius: var(--sanctuary-radius-sm);
+    padding: 0.55rem 1rem;
+    color: #ffffff;
+    font-size: 0.9rem;
+    width: 280px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.toolbar-search-input:focus {
+    border-color: var(--sanctuary-gold);
+}
+
+.toolbar-pills-group {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.toolbar-pill-btn {
+    background: transparent;
+    border: 1px solid var(--sanctuary-border);
+    color: var(--sanctuary-text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--sanctuary-radius-full);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.toolbar-pill-btn:hover {
+    background: rgba(51, 65, 85, 0.6);
+    color: #ffffff;
+}
+
+.toolbar-pill-btn.active {
+    background: var(--sanctuary-gold);
+    border-color: var(--sanctuary-gold);
+    color: #0b0f19;
+}
+
+/* ==========================================================================
+   ARTICLES & ITEMS TABLE / CARDS
+   ========================================================================== */
+.sanctuary-table-wrap {
+    background: var(--sanctuary-surface);
+    border: 1px solid var(--sanctuary-border);
+    border-radius: var(--sanctuary-radius-lg);
+    overflow: hidden;
+}
+
+.sanctuary-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.sanctuary-table th {
+    background: rgba(15, 23, 42, 0.7);
+    color: var(--sanctuary-text-dim);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--sanctuary-border);
+}
+
+.sanctuary-table td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--sanctuary-border);
+    color: var(--sanctuary-text);
+    vertical-align: middle;
+}
+
+.sanctuary-table tr:hover td {
+    background: rgba(30, 41, 59, 0.4);
+}
+
+.table-article-preview {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.table-thumb-img {
+    width: 60px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: var(--sanctuary-radius-sm);
+    border: 1px solid var(--sanctuary-border);
+}
+
+.table-article-info strong {
+    display: block;
+    color: #ffffff;
+    font-size: 0.92rem;
+    margin-bottom: 0.2rem;
+    max-width: 400px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.table-article-info span {
+    font-size: 0.78rem;
+    color: var(--sanctuary-text-dim);
+}
+
+/* Status Badges */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--sanctuary-radius-full);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.badge-status.publicado {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-status.borrador {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge-status.destacado {
+    background: rgba(255, 204, 0, 0.2);
+    color: #ffcc00;
+    border: 1px solid rgba(255, 204, 0, 0.4);
+}
+
+.badge-status.pendiente {
+    background: rgba(168, 85, 247, 0.15);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.badge-status.rechazado {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Row Action Buttons */
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-icon-action {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--sanctuary-border);
+    color: var(--sanctuary-text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: var(--sanctuary-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-icon-action:hover {
+    background: var(--sanctuary-surface-alt);
+    color: #ffffff;
+    border-color: var(--sanctuary-gold);
+}
+
+.btn-icon-action.delete:hover {
+    background: rgba(239, 68, 68, 0.25);
+    border-color: var(--sanctuary-red);
+    color: #f87171;
+}
+
+/* ==========================================================================
+   ARTICLE / FORM MODAL & EDITORS
+   ========================================================================== */
+.sanctuary-edit-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(4, 7, 13, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 100010;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.sanctuary-edit-modal.active {
+    display: flex;
+}
+
+.edit-modal-dialog {
+    background: var(--sanctuary-surface);
+    border: 1px solid var(--sanctuary-border-light);
+    border-radius: var(--sanctuary-radius-lg);
+    width: 100%;
+    max-width: 920px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--sanctuary-shadow-lg);
+}
+
+.edit-modal-header {
+    background: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid var(--sanctuary-border);
+    padding: 1.25rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.edit-modal-header h3 {
+    font-family: var(--sanctuary-font-heading);
+    font-size: 1.3rem;
+    color: #ffffff;
+}
+
+.edit-modal-body {
+    padding: 1.75rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.edit-modal-footer {
+    background: rgba(15, 23, 42, 0.95);
+    border-top: 1px solid var(--sanctuary-border);
+    padding: 1rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.85rem;
+}
+
+/* Form Groups & Inputs */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--sanctuary-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.form-input, .form-select, .form-textarea {
+    background: rgba(11, 15, 25, 0.8);
+    border: 1px solid var(--sanctuary-border);
+    border-radius: var(--sanctuary-radius-sm);
+    padding: 0.7rem 0.9rem;
+    color: #ffffff;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    font-family: var(--sanctuary-font-ui);
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--sanctuary-gold);
+}
+
+/* Rich Text / Markdown Editor Toolbar */
+.editor-toolbar {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--sanctuary-border);
+    border-bottom: none;
+    border-top-left-radius: var(--sanctuary-radius-sm);
+    border-top-right-radius: var(--sanctuary-radius-sm);
+    padding: 0.45rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.editor-tool-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--sanctuary-text-muted);
+    width: 28px;
+    height: 28px;
+    border-radius: var(--sanctuary-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.editor-tool-btn:hover {
+    background: rgba(51, 65, 85, 0.8);
+    color: #ffffff;
+}
+
+.editor-toolbar-separator {
+    width: 1px;
+    height: 18px;
+    background: var(--sanctuary-border);
+    margin: 0 0.2rem;
+}
+
+.editor-textarea {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    min-height: 220px;
+    line-height: 1.6;
+    font-family: var(--sanctuary-font-mono);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   MULTIMEDIA & PHOTO GALLERY MANAGER
+   ========================================================================== */
+.media-uploader-box {
+    border: 2px dashed var(--sanctuary-border-light);
+    border-radius: var(--sanctuary-radius-md);
+    padding: 1.5rem;
+    text-align: center;
+    background: rgba(15, 23, 42, 0.4);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.media-uploader-box:hover {
+    border-color: var(--sanctuary-gold);
+    background: rgba(255, 204, 0, 0.04);
+}
+
+.media-uploader-icon {
+    font-size: 2.2rem;
+    color: var(--sanctuary-gold);
+    margin-bottom: 0.6rem;
+}
+
+.cover-preview-card {
+    position: relative;
+    border-radius: var(--sanctuary-radius-md);
+    overflow: hidden;
+    border: 1px solid var(--sanctuary-border);
+    max-height: 240px;
+}
+
+.cover-preview-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.cover-preview-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--sanctuary-radius-full);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--sanctuary-gold);
+    border: 1px solid var(--sanctuary-gold);
+}
+
+/* Gallery Grid */
+.gallery-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.gallery-card {
+    position: relative;
+    border-radius: var(--sanctuary-radius-md);
+    overflow: hidden;
+    border: 1px solid var(--sanctuary-border);
+    background: rgba(15, 23, 42, 0.8);
+    transition: all 0.2s ease;
+}
+
+.gallery-card:hover {
+    border-color: var(--sanctuary-gold);
+    transform: translateY(-2px);
+}
+
+.gallery-card-img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-card-caption {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.78rem;
+    color: var(--sanctuary-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gallery-card-actions {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    display: flex;
+    gap: 0.3rem;
+}
+
+.gallery-action-btn {
+    background: rgba(11, 15, 25, 0.85);
+    border: 1px solid var(--sanctuary-border);
+    color: #ffffff;
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.gallery-action-btn:hover {
+    background: var(--sanctuary-gold);
+    color: #0b0f19;
+}
+
+.gallery-action-btn.btn-trash:hover {
+    background: var(--sanctuary-red);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   NAVIGATION & MENU ARCHITECTURE MANAGER
+   ========================================================================== */
+.menu-editor-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+}
+
+.menu-item-row {
+    background: var(--sanctuary-surface);
+    border: 1px solid var(--sanctuary-border);
+    border-radius: var(--sanctuary-radius-md);
+    padding: 0.9rem 1.25rem;
+    display: grid;
+    grid-template-columns: 110px 1.5fr 1.5fr 1fr 90px;
+    align-items: center;
+    gap: 1rem;
+}
+
+.menu-item-key {
+    font-family: var(--sanctuary-font-mono);
+    font-size: 0.78rem;
+    color: var(--sanctuary-cyan);
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   COMMUNITY MODERATION QUEUE CARDS
+   ========================================================================== */
+.moderation-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.moderation-card {
+    background: var(--sanctuary-surface);
+    border: 1px solid var(--sanctuary-border);
+    border-radius: var(--sanctuary-radius-lg);
+    padding: 1.5rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    transition: all 0.2s ease;
+}
+
+.moderation-card:hover {
+    border-color: var(--sanctuary-border-light);
+}
+
+.moderation-card-photo {
+    width: 140px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: var(--sanctuary-radius-md);
+    border: 1px solid var(--sanctuary-border);
+    flex-shrink: 0;
+}
+
+.moderation-card-content {
+    flex: 1;
+}
+
+.moderation-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--sanctuary-text-dim);
+    margin-bottom: 0.4rem;
+}
+
+.moderation-title {
+    font-family: var(--sanctuary-font-heading);
+    font-size: 1.15rem;
+    color: #ffffff;
+    margin-bottom: 0.4rem;
+}
+
+.moderation-excerpt {
+    font-size: 0.9rem;
+    color: var(--sanctuary-text-muted);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+}
+
+.moderation-link-thesis {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: var(--sanctuary-cyan);
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 0.85rem;
+}
+
+.moderation-link-thesis:hover {
+    text-decoration: underline;
+}
+
+.moderation-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+/* ==========================================================================
+   BACKUP & JSON RECOVERY CARDS
+   ========================================================================== */
+.backup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.backup-card {
+    background: var(--sanctuary-surface);
+    border: 1px solid var(--sanctuary-border);
+    border-radius: var(--sanctuary-radius-lg);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.backup-card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--sanctuary-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.backup-card-icon.export {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+}
+
+.backup-card-icon.import {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+}
+
+.backup-card-icon.reset {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+/* Toast Notifications */
+.sanctuary-toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid var(--sanctuary-border-light);
+    border-radius: var(--sanctuary-radius-md);
+    box-shadow: var(--sanctuary-shadow-lg);
+    padding: 0.9rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 100020;
+    color: #ffffff;
+    font-size: 0.92rem;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(12px);
+}
+
+.sanctuary-toast.active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.sanctuary-toast.success { border-left: 4px solid var(--sanctuary-green); }
+.sanctuary-toast.error { border-left: 4px solid var(--sanctuary-red); }
+.sanctuary-toast.info { border-left: 4px solid var(--sanctuary-gold); }
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+    .sanctuary-body {
+        flex-direction: column;
+    }
+    .sanctuary-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--sanctuary-border);
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0.75rem 1rem;
+    }
+    .sidebar-nav-title {
+        display: none;
+    }
+    .sanctuary-main {
+        padding: 1.5rem 1rem;
+    }
+    .form-grid-2, .form-grid-3, .backup-grid {
+        grid-template-columns: 1fr;
+    }
+    .menu-item-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+}

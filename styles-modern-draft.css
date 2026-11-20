@@ -1,0 +1,1531 @@
+/* ==========================================================================
+   CIENCIA i TERRITORIO - STYLESHEET (NATIONAL GEOGRAPHIC EDITORIAL SOBER DESIGN)
+   ========================================================================== */
+
+/* --- VARIABLES Y TEMA DEL DISEÑO --- */
+:root {
+    --bg-dark: #070a12;
+    --bg-darker: #04060c;
+    --bg-card: rgba(15, 23, 42, 0.85);
+    --bg-card-hover: rgba(30, 41, 59, 0.95);
+    --border-glass: rgba(255, 255, 255, 0.1);
+    --border-glow: rgba(56, 189, 248, 0.35);
+    
+    /* Colores Principales NatGeo */
+    --natgeo-yellow: #ffb703;
+    --natgeo-yellow-glow: rgba(255, 183, 3, 0.35);
+    --cyan-neon: #38bdf8;
+    --green-bio: #10b981;
+    --blue-deep: #1e3a8a;
+    
+    /* Texto */
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    
+    /* Tipografía Sobria y Moderna */
+    --font-heading: 'Merriweather', 'Lora', Georgia, serif;
+    --font-editorial: 'Lora', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-ui: 'Plus Jakarta Sans', sans-serif;
+    
+    /* Transiciones y Sombras */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --shadow-card: 0 14px 40px -10px rgba(0, 0, 0, 0.7);
+    --shadow-glow: 0 0 30px rgba(56, 189, 248, 0.25);
+}
+
+/* --- RESET & BASIC SETUP --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.65;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar Personalizado */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-darker); }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--natgeo-yellow); }
+
+.container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.max-w-900 {
+    max-width: 920px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- TOP BANNER (REDES SOCIALES ESTILIZADAS CON COLORES OFICIALES Y BRILLO) --- */
+.top-banner {
+    background: linear-gradient(90deg, #050b18 0%, #0f172a 50%, #064e3b 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.5rem 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.top-banner-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.top-notice-text {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.top-notice-text strong { color: var(--cyan-neon); }
+
+.top-right-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+/* REDES SOCIALES ICONOS DE DISEÑO PREMIUM CIRCULAR */
+.top-social-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.top-social-links a {
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border-glass);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.top-social-links a[title*="Instagram"]:hover {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: #ffffff;
+    border-color: #e1306c;
+    box-shadow: 0 0 15px rgba(225, 48, 108, 0.6);
+    transform: translateY(-2px) scale(1.1);
+}
+
+.top-social-links a[title*="Facebook"]:hover {
+    background: #1877f2;
+    color: #ffffff;
+    border-color: #1877f2;
+    box-shadow: 0 0 15px rgba(24, 119, 242, 0.6);
+    transform: translateY(-2px) scale(1.1);
+}
+
+.top-social-links a[title*="TikTok"]:hover {
+    background: #000000;
+    color: #00f2fe;
+    border-color: #00f2fe;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
+    transform: translateY(-2px) scale(1.1);
+}
+
+.top-social-links a[title*="YouTube"]:hover {
+    background: #ff0000;
+    color: #ffffff;
+    border-color: #ff0000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+    transform: translateY(-2px) scale(1.1);
+}
+
+.top-social-links a[title*="Twitter"]:hover,
+.top-social-links a[title*="X"]:hover {
+    background: #000000;
+    color: var(--cyan-neon);
+    border-color: var(--cyan-neon);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.6);
+    transform: translateY(-2px) scale(1.1);
+}
+
+.top-social-links a[title*="Telegram"]:hover {
+    background: #0088cc;
+    color: #ffffff;
+    border-color: #0088cc;
+    box-shadow: 0 0 15px rgba(0, 136, 204, 0.6);
+    transform: translateY(-2px) scale(1.1);
+}
+
+.lang-selector-btn-group {
+    display: flex;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border-glass);
+    border-radius: 30px;
+    padding: 0.15rem;
+}
+
+.btn-lang-option {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.btn-lang-option:hover { color: var(--text-primary); }
+
+.btn-lang-option.active {
+    background: var(--natgeo-yellow);
+    color: #000;
+    font-weight: 800;
+    box-shadow: 0 0 12px var(--natgeo-yellow-glow);
+}
+
+/* --- HEADER PRINCIPAL DESPEJADO --- */
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(7, 10, 18, 0.94);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-glass);
+    padding: 0.65rem 0;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.earth-network-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+}
+
+.svg-earth-globe {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45));
+    animation: slowRotate 50s linear infinite;
+}
+
+@keyframes slowRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.node-pulse {
+    animation: pulseGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% { r: 2.8px; opacity: 0.7; }
+    100% { r: 4.2px; opacity: 1; filter: drop-shadow(0 0 8px #38bdf8); }
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.brand-accent { color: var(--natgeo-yellow); font-style: normal; }
+
+.brand-sub {
+    font-family: var(--font-ui);
+    font-size: 0.64rem;
+    letter-spacing: 0.8px;
+    color: var(--cyan-neon);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* Nav Menu Proporcionado */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    background: rgba(15, 23, 42, 0.75);
+    padding: 0.25rem;
+    border-radius: 50px;
+    border: 1px solid var(--border-glass);
+}
+
+.nav-link {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-link.active {
+    color: #000;
+    background: var(--natgeo-yellow);
+    font-weight: 800;
+    box-shadow: 0 0 14px var(--natgeo-yellow-glow);
+}
+
+/* Header Actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+}
+
+.btn-search-trigger {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+}
+
+.btn-search-trigger:hover {
+    border-color: var(--cyan-neon);
+    color: var(--cyan-neon);
+    transform: scale(1.05);
+}
+
+.btn-community {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid var(--border-glow);
+    color: var(--cyan-neon);
+    padding: 0.45rem 0.95rem;
+    border-radius: 30px;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.btn-community:hover {
+    background: var(--cyan-neon);
+    color: #000;
+    box-shadow: var(--shadow-glow);
+}
+
+/* --- SPA TABS SYSTEM --- */
+.main-content { flex: 1; }
+
+.tab-pane {
+    display: none;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.tab-pane.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-padding { padding: 4.5rem 0; }
+
+.bg-darker {
+    background-color: var(--bg-darker);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sub-label {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--natgeo-yellow);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.section-heading {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.3px;
+    line-height: 1.25;
+}
+
+.section-desc {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    max-width: 720px;
+}
+
+.section-header { margin-bottom: 3rem; }
+
+.section-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+}
+
+.btn-text-link {
+    background: none;
+    border: none;
+    color: var(--cyan-neon);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.btn-text-link:hover { color: var(--natgeo-yellow); }
+
+/* --- PLANETA CENTRAL UNIFICADO NATGEO --- */
+.central-planet-hero-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.central-planet-svg-container {
+    width: 240px;
+    height: 240px;
+    position: relative;
+    filter: drop-shadow(0 0 45px rgba(56, 189, 248, 0.45));
+    transition: var(--transition-smooth);
+}
+
+.central-planet-svg-container:hover {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 60px rgba(56, 189, 248, 0.65));
+}
+
+/* --- HERO NATGEO --- */
+.hero-natgeo {
+    min-height: 90vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 5rem 0 4.5rem 0;
+    box-shadow: inset 0 -120px 100px rgba(7, 10, 18, 0.98);
+}
+
+.hero-container {
+    max-width: 1050px;
+    position: relative;
+    z-index: 2;
+}
+
+.natgeo-badge-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 2.5px;
+    color: #ffffff;
+    margin-bottom: 1.25rem;
+    text-transform: uppercase;
+}
+
+.yellow-box {
+    width: 16px;
+    height: 26px;
+    background-color: var(--natgeo-yellow);
+    display: inline-block;
+    box-shadow: 0 0 12px var(--natgeo-yellow-glow);
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 3.6rem;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.9);
+}
+
+.hero-subtitle {
+    font-family: var(--font-editorial);
+    font-size: 1.3rem;
+    line-height: 1.65;
+    color: #e2e8f0;
+    margin-bottom: 2.5rem;
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-bottom: 3.5rem;
+}
+
+.btn-primary-natgeo {
+    background: var(--natgeo-yellow);
+    color: #000;
+    border: none;
+    padding: 0.95rem 1.85rem;
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 0.92rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary-natgeo:hover {
+    background: #ffc107;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 183, 3, 0.4);
+}
+
+.btn-secondary-natgeo {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-glow);
+    color: var(--text-primary);
+    padding: 0.95rem 1.85rem;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 0.92rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.btn-secondary-natgeo:hover {
+    border-color: var(--cyan-neon);
+    color: var(--cyan-neon);
+    transform: translateY(-2px);
+}
+
+.thinkers-quote-banner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 2rem;
+    background: rgba(7, 10, 18, 0.88);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-left: 4px solid var(--natgeo-yellow);
+    border-radius: 8px;
+    padding: 1.75rem 2rem;
+    box-shadow: var(--shadow-card);
+}
+
+.divider-line {
+    width: 1px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.thinker-card {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.thinker-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--cyan-neon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    border: 1px solid var(--border-glow);
+}
+
+.thinker-info h4 {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--natgeo-yellow);
+    margin-bottom: 0.2rem;
+}
+
+.quote-text {
+    font-family: var(--font-editorial);
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+}
+
+/* --- GRIDS Y CARDS --- */
+.grid-3-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 2rem;
+}
+
+.grid-2-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+}
+
+/* CARDS DEL EQUIPO ("SOMOS") */
+.team-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    box-shadow: var(--shadow-card);
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cyan-neon);
+    box-shadow: var(--shadow-card), 0 0 25px rgba(56, 189, 248, 0.25);
+}
+
+.team-avatar-wrap {
+    height: 280px;
+    background-size: 200px 200px;
+    background-repeat: no-repeat;
+    background-position: center 25px;
+    background-color: #080e1c;
+    position: relative;
+}
+
+.team-avatar-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(7, 10, 18, 0.95) 100%);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.team-name {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.team-role {
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    color: var(--natgeo-yellow);
+    font-weight: 700;
+}
+
+.team-card-body {
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.team-location {
+    font-size: 0.82rem;
+    color: var(--cyan-neon);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.team-bio-short {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    flex: 1;
+}
+
+/* BLOG CARD */
+.blog-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    box-shadow: var(--shadow-card);
+}
+
+.blog-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--border-glow);
+    box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+
+.blog-card-img {
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.blog-card:hover .blog-card-img { transform: scale(1.05); }
+
+.badge-tag {
+    position: absolute;
+    top: 1.1rem;
+    left: 1.1rem;
+    background: rgba(7, 10, 18, 0.88);
+    backdrop-filter: blur(8px);
+    color: var(--cyan-neon);
+    border: 1px solid var(--border-glass);
+    padding: 0.35rem 0.85rem;
+    border-radius: 4px;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    z-index: 2;
+}
+
+.yellow-tag { color: var(--natgeo-yellow); }
+.green-tag { color: var(--green-bio); }
+
+.blog-card-body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.blog-meta {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.blog-title {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #ffffff;
+    margin-bottom: 0.85rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.blog-excerpt {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.blog-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.author-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ESTILOS EXCLUSIVOS "LA MENTE DEL CÍBORG" */
+.ciborg-banner {
+    background: linear-gradient(180deg, #022c22 0%, #040d1a 100%), url('assets/ocean.jpg');
+    border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.ciborg-card {
+    background: rgba(6, 30, 26, 0.85);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    box-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.8);
+}
+
+.ciborg-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cyan-neon);
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.35);
+}
+
+.ciborg-card-img {
+    height: 240px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.ciborg-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(4, 13, 26, 0.9);
+    border: 1px solid var(--green-bio);
+    color: var(--green-bio);
+    padding: 0.35rem 0.85rem;
+    border-radius: 4px;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.ciborg-card-body {
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.ciborg-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+    line-height: 1.35;
+}
+
+.ciborg-excerpt {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+}
+
+/* CARDS DE ENTREVISTAS */
+.interview-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    box-shadow: var(--shadow-card);
+}
+
+.interview-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--natgeo-yellow);
+    box-shadow: var(--shadow-card), 0 0 25px rgba(255, 183, 3, 0.2);
+}
+
+.interview-profile-header {
+    height: 240px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.interview-profile-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(15, 23, 42, 0.95) 100%);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.interviewee-name {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.interviewee-title {
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    color: var(--natgeo-yellow);
+    font-weight: 700;
+}
+
+.interview-body {
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.interview-bio-summary {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1.15rem;
+    font-style: italic;
+    border-left: 2px solid var(--cyan-neon);
+    padding-left: 0.75rem;
+}
+
+.interview-headline {
+    font-family: var(--font-heading);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+/* VIDEOS & FOTOGRAFÍAS */
+.video-thumbnail {
+    height: 230px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play-btn-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255, 183, 3, 0.92);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    padding-left: 3px;
+    transition: var(--transition-fast);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+}
+
+.video-card:hover .play-btn-circle {
+    transform: scale(1.15);
+    background: var(--natgeo-yellow);
+}
+
+.video-duration {
+    position: absolute;
+    bottom: 0.85rem;
+    right: 0.85rem;
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+}
+
+.video-content { padding: 1.5rem; }
+
+.video-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0.6rem 0;
+}
+
+/* BANNER ENCABEZADO DE PESTAÑAS */
+.section-header-banner {
+    background: linear-gradient(180deg, #091224 0%, var(--bg-dark) 100%);
+    padding: 4rem 0 2.5rem 0;
+    border-bottom: 1px solid var(--border-glass);
+    background-size: cover;
+    background-position: center;
+}
+
+.page-header-title {
+    font-family: var(--font-heading);
+    font-size: 2.7rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0.6rem 0;
+    line-height: 1.2;
+}
+
+.page-header-desc {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 780px;
+}
+
+/* BIBLIOTECA */
+.resource-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    padding: 1.85rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition-fast);
+}
+
+.resource-card:hover {
+    border-color: var(--green-bio);
+    transform: translateY(-4px);
+}
+
+.resource-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--green-bio);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+}
+
+.resource-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.resource-author {
+    font-size: 0.88rem;
+    color: var(--cyan-neon);
+    margin-bottom: 0.75rem;
+    font-family: var(--font-ui);
+}
+
+.resource-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+/* NEWSLETTER */
+.featured-newsletter-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glow);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 3.5rem;
+    box-shadow: var(--shadow-card);
+}
+
+.newsletter-header-bar {
+    background: linear-gradient(90deg, #172554 0%, #064e3b 100%);
+    padding: 1.15rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.newsletter-page-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.page-indicator-pill {
+    background: rgba(7, 10, 18, 0.85);
+    border: 1px solid var(--border-glow);
+    color: var(--cyan-neon);
+    padding: 0.4rem 0.85rem;
+    border-radius: 30px;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.edition-number {
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 0.88rem;
+    color: var(--natgeo-yellow);
+    letter-spacing: 1px;
+}
+
+.btn-download-pdf {
+    background: var(--natgeo-yellow);
+    color: #000;
+    border: none;
+    padding: 0.55rem 1.25rem;
+    border-radius: 4px;
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.btn-download-pdf:hover { background: #ffc107; }
+
+.newsletter-body { padding: 2.5rem; }
+
+.newsletter-page-slide { animation: fadeIn 0.3s ease-in-out; }
+
+/* MODALES */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.modal-overlay.active {
+    display: flex;
+    animation: fadeIn 0.25s ease-out;
+}
+
+.modal-content {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-glow);
+    border-radius: 12px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    width: 100%;
+}
+
+.modal-large { max-width: 940px; padding: 2.5rem; }
+.modal-medium { max-width: 720px; padding: 2.25rem; }
+.modal-small { max-width: 460px; padding: 2rem; }
+
+.modal-close-btn {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.1rem;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid var(--border-glass);
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    z-index: 10;
+    transition: var(--transition-fast);
+}
+
+.modal-close-btn:hover {
+    background: var(--natgeo-yellow);
+    color: #000;
+}
+
+/* FOOTER */
+.main-footer {
+    background: var(--bg-darker);
+    border-top: 1px solid var(--border-glass);
+    padding: 4rem 0 2rem 0;
+    margin-top: 4rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+}
+
+.social-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.social-links a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.social-links a:hover {
+    background: var(--natgeo-yellow);
+    color: #000;
+    border-color: var(--natgeo-yellow);
+}
+
+.footer-col h4 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.25rem;
+}
+
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 0.6rem; }
+
+.footer-col a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition-fast);
+}
+
+.footer-col a:hover { color: var(--cyan-neon); }
+
+.footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* UTILITIES */
+.text-cyan { color: var(--cyan-neon); }
+.text-yellow { color: var(--natgeo-yellow); }
+.text-green { color: var(--green-bio); }
+.text-red { color: #ef4444; }
+.text-muted { color: var(--text-muted); }
+.text-center { text-align: center; }
+.w-100 { width: 100%; }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mb-4 { margin-bottom: 2rem; }
+
+/* RESPONSIVE DESIGN DE ALTA DENSIDAD */
+@media (max-width: 1100px) {
+    .header-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .nav-menu {
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding: 0.4rem;
+    }
+
+    .top-banner-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 900px) {
+    .natgeo-editorial-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-title { font-size: 2.1rem; }
+    .footer-container { grid-template-columns: 1fr; }
+    .grid-3-cards, .grid-2-cards { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   SISTEMA EDITORIAL NATIONAL GEOGRAPHIC (PHOTO-LED MAGAZINE DESIGN)
+   ========================================================================== */
+
+/* RETÍCULA ASIMÉTRICA DE REVISTA */
+.natgeo-editorial-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 2rem;
+}
+
+.natgeo-featured-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* TARJETA EDITORIAL PRINCIPAL NATGEO */
+.natgeo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-top: 3px solid var(--natgeo-yellow);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition-smooth);
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+}
+
+.natgeo-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 183, 3, 0.6);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 183, 3, 0.2);
+}
+
+.natgeo-card-img-wrap {
+    width: 100%;
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+    background-color: #0b1120;
+}
+
+.natgeo-card-large .natgeo-card-img-wrap {
+    height: 380px;
+}
+
+.natgeo-card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+}
+
+.natgeo-card:hover .natgeo-card-img-wrap img {
+    transform: scale(1.05);
+    filter: brightness(1.08);
+}
+
+.natgeo-card-overlay-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(7, 10, 18, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    padding: 0.35rem 0.85rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--natgeo-yellow);
+    text-transform: uppercase;
+}
+
+.natgeo-card-body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.natgeo-tag {
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--natgeo-yellow);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.natgeo-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+    transition: color 0.3s ease;
+}
+
+.natgeo-card-large .natgeo-card-title {
+    font-size: 1.85rem;
+}
+
+.natgeo-card:hover .natgeo-card-title {
+    color: var(--natgeo-yellow);
+}
+
+.natgeo-card-excerpt {
+    font-family: var(--font-editorial);
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    flex: 1;
+}
+
+.natgeo-author-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.natgeo-author-info {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.natgeo-author-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--natgeo-yellow);
+}
+
+.natgeo-author-name {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.natgeo-read-time {
+    font-size: 0.76rem;
+    color: var(--cyan-neon);
+    font-weight: 600;
+}
+
+/* MARCO AMARILLO ICONOGRÁFICO DE MARCA */
+.natgeo-brand-frame {
+    border-left: 4px solid var(--natgeo-yellow);
+    padding-left: 1.25rem;
+}
+
