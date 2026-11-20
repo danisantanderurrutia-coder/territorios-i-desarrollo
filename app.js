@@ -1908,7 +1908,7 @@ function renderHomeBlogGrid() {
                 </div>
             </div>
             <div class="natgeo-card-body">
-                <span class="natgeo-tag"><i class="fa-solid fa-compass text-yellow"></i> ${l === 'es' ? 'HISTORIA DE PORTADA • FOTOGRAFÍA DOCUMENTAL' : 'COVER STORY • DOCUMENTARY PHOTO'}</span>
+                <span class="natgeo-tag"><i class="fa-solid fa-compass text-yellow"></i> ${(featured.editorialNatureLabel && featured.editorialNatureLabel[l]) || (l === 'es' ? 'HISTORIA DE PORTADA' : 'COVER STORY')}</span>
                 <h3 class="natgeo-card-title">${featured.title[l]}</h3>
                 <p class="natgeo-card-excerpt">${featured.excerpt[l]}</p>
                 <div class="natgeo-author-strip">
@@ -1964,7 +1964,7 @@ function renderBlogPostsGrid(category) {
                 </div>
             </div>
             <div class="natgeo-card-body">
-                <span class="natgeo-tag">${post.categoryName[l]}</span>
+                <span class="natgeo-tag">${(post.editorialNatureLabel && post.editorialNatureLabel[l]) || post.categoryName[l]}</span>
                 <h3 class="natgeo-card-title">${post.title[l]}</h3>
                 <p class="natgeo-card-excerpt">${post.excerpt[l]}</p>
                 <div class="natgeo-author-strip">
@@ -2062,7 +2062,8 @@ function openArticleModal(postId, updateHash = true) {
 
     modalBody.innerHTML = `
         <div style="margin-bottom:1.5rem;">
-            <span class="badge-tag yellow-tag">${(post.categoryName && post.categoryName[l]) || post.category}</span>
+            <span class="badge-tag ${(post.tagClass || 'yellow-tag')}" style="margin-right:0.5rem; display:inline-block;">${(post.editorialNatureLabel && post.editorialNatureLabel[l]) || (post.categoryName && post.categoryName[l]) || post.category}</span>
+            <span class="badge-tag" style="background:rgba(15,23,42,0.06); color:#475569; border:1px solid #cbd5e1; display:inline-block;">${(post.categoryName && post.categoryName[l])}</span>
             <h1 class="page-header-title mt-1" style="font-size:2.2rem; line-height:1.25; margin-bottom:0.6rem;">${post.title[l]}</h1>
             <div style="display:flex; align-items:center; gap:1rem; color:#64748b; font-size:0.9rem;">
                 <span><i class="fa-solid fa-feather text-yellow"></i> <strong>${post.author}</strong></span>
