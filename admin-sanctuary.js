@@ -289,11 +289,28 @@
         if (dashboardView) dashboardView.style.display = 'flex';
 
         updateModerationBadges();
-        switchSanctuarySection(adminState.currentSection);
+        switchSanctuarySection(adminState.currentSection, false);
+
+        // Soporte de slugs y hash para secciones de administración
+        const currentHash = window.location.hash.replace(/^#\/?/, '').trim();
+        const validAdminSections = ['pipeline', 'newsletter-rrss', 'articulos', 'comunidad', 'multimedia', 'menu', 'servicios', 'cursos', 'respaldos', 'ajustes'];
+        if (currentHash && validAdminSections.includes(currentHash)) {
+            switchSanctuarySection(currentHash, false);
+        }
+        window.addEventListener('hashchange', function () {
+            const h = window.location.hash.replace(/^#\/?/, '').trim();
+            if (h && validAdminSections.includes(h)) {
+                switchSanctuarySection(h, false);
+            }
+        });
+
     }
 
-    function switchSanctuarySection(sectionId) {
+    function switchSanctuarySection(sectionId, updateHash = true) {
         adminState.currentSection = sectionId;
+        if (updateHash) {
+            try { history.replaceState(null, '', '#' + sectionId); } catch(e) { window.location.hash = sectionId; }
+        }
 
         // Activar botón del sidebar
         document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
@@ -315,6 +332,8 @@
 
         // Cargar vista específica
         if (sectionId === 'articulos') renderArticlesTable();
+        if (sectionId === 'pipeline') renderPipelineView();
+        if (sectionId === 'newsletter-rrss') renderNewsletterRRSSView();
         if (sectionId === 'comunidad') renderCommunityTable();
         if (sectionId === 'menu') renderMenuEditor();
         if (sectionId === 'multimedia') renderMultimediaView();
@@ -1218,7 +1237,610 @@
     }
 
     // --- EXPOSICIÓN PÚBLICA EN WINDOW ---
+    
+    /* ==========================================================================
+       MÓDULO: PIPELINE OPERATIVO DE 16 ETAPAS (KANBAN) & NEWSLETTER / RRSS
+       #MarYMicroplásticos • Ciencia y Territorio
+       ========================================================================== */
+
+    const PIPELINE_COLUMNS = [
+        { id: 0, title: '01. Idea & Brief', icon: 'fa-lightbulb', color: '#f59e0b' },
+        { id: 1, title: '02. Outreach & Contacto', icon: 'fa-envelope-open-text', color: '#0ea5e9' },
+        { id: 2, title: '03. Pauta & Agenda', icon: 'fa-calendar-check', color: '#6366f1' },
+        { id: 3, title: '04. Grabación & Ingesta', icon: 'fa-microphone', color: '#ec4899' },
+        { id: 4, title: '05. Transcripción & Limpieza', icon: 'fa-file-lines', color: '#8b5cf6' },
+        { id: 5, title: '06. Edición & Fact-Check', icon: 'fa-magnifying-glass-chart', color: '#14b8a6' },
+        { id: 6, title: '07. Maquetación Web & RRSS', icon: 'fa-pen-to-square', color: '#f97316' },
+        { id: 7, title: '08. Publicado & Medición', icon: 'fa-circle-check', color: '#10b981' }
+    ];
+
+    const defaultPipelineTasks = [
+        {
+            id: 'task-dittmar',
+            colId: 7,
+            title: 'Stefan Dittmar (GEOMAR Kiel) - Muestreo de Micro y Nanoplásticos',
+            person: 'Stefan Dittmar (Investigador PLASTRAC)',
+            tags: ['#MarYMicroplásticos', '#PLASTRAC', '#GEOMAR', '#OcéanoPacífico'],
+            phase: 'Etapa 16: Publicado & Medición',
+            gapAlert: 'Artículo publicado en web y portada de Newsletter #1'
+        },
+        {
+            id: 'task-aravena',
+            colId: 6,
+            title: 'Patrick Aravena (Binario Tech) - Saneamiento Descentralizado',
+            person: 'Patrick Aravena (Embajador BID-Femsa)',
+            tags: ['#MarYMicroplásticos', '#AguasResiduales', '#InnovaciónHídrica'],
+            phase: 'Etapa 11: Maquetación Web & CPI',
+            gapAlert: 'Entrevista editada; preparando carrusel de impacto territorial'
+        },
+        {
+            id: 'task-parra',
+            colId: 6,
+            title: 'Ale Parra (RADA) - Termodinámica vs Incineración de Basura',
+            person: 'Ale Parra (Activista RADA)',
+            tags: ['#MarYMicroplásticos', '#JusticiaAmbiental', '#Termodinámica'],
+            phase: 'Etapa 12: Adaptaciones Web (Cíborg)',
+            gapAlert: 'Transcripción con timestamps lista; integrando citas'
+        },
+        {
+            id: 'task-fernandez',
+            colId: 2,
+            title: 'Dra. Camila Fernández (COPAS Coastal) - El Océano como Actor Político',
+            person: 'Dra. Camila Fernández',
+            tags: ['#MarYMicroplásticos', '#COPASCoastal', '#Clima'],
+            phase: 'Etapa 3: Preparación de Guion',
+            gapAlert: 'Pauta de 7 preguntas enviada; coordinando ventana de grabación'
+        },
+        {
+            id: 'task-quinones',
+            colId: 1,
+            title: 'Dr. Renato Quiñones (INCAR) - ¿Cómo producir desde el mar sin destruirlo?',
+            person: 'Dr. Renato Quiñones',
+            tags: ['#MarYMicroplásticos', '#INCAR', '#Acuicultura'],
+            phase: 'Etapa 4: Outreach y Coordinación',
+            gapAlert: 'Correo formal preparado con one-pager institucional'
+        },
+        {
+            id: 'task-ulloa',
+            colId: 1,
+            title: 'Dr. Osvaldo Ulloa (IMO) - Fosa de Atacama a 8.000 metros',
+            person: 'Dr. Osvaldo Ulloa',
+            tags: ['#MarYMicroplásticos', '#IMO', '#FosaDeAtacama'],
+            phase: 'Etapa 4: Outreach y Coordinación',
+            gapAlert: 'Contacto preliminar confirmado; enviando dossier de prensa'
+        },
+        {
+            id: 'task-metodologia',
+            colId: 5,
+            title: 'Ficha Técnica: Métodos de Muestreo Fraccionado (<1 μm vs >1 mm)',
+            person: 'Equipo Científico CIT',
+            tags: ['#MarYMicroplásticos', '#Metodología', '#Nanoplásticos'],
+            phase: 'Etapa 10: Fact-Check y Fuentes',
+            gapAlert: 'Verificando límites de retención de filtros de laboratorio'
+        },
+        {
+            id: 'task-regulatorio',
+            colId: 4,
+            title: 'Análisis Jurídico-Territorial: Ley REP y Falsas Soluciones',
+            person: 'Equipo Editorial & Defensores',
+            tags: ['#MarYMicroplásticos', '#LeyREP', '#BasuraCero'],
+            phase: 'Etapa 8: Limpieza y Citas',
+            gapAlert: 'Sintetizando citas de tratados internacionales y COP'
+        }
+    ];
+
+    function getStoredPipelineTasks() {
+        const local = localStorage.getItem('cit_pipeline_tasks');
+        if (local) {
+            try { return JSON.parse(local); } catch(e) { console.error(e); }
+        }
+        localStorage.setItem('cit_pipeline_tasks', JSON.stringify(defaultPipelineTasks));
+        return defaultPipelineTasks;
+    }
+
+    function savePipelineTasks(tasks) {
+        localStorage.setItem('cit_pipeline_tasks', JSON.stringify(tasks));
+    }
+
+    function renderPipelineView() {
+        const container = document.getElementById('pipelineKanbanBoard');
+        if (!container) return;
+
+        const tasks = getStoredPipelineTasks();
+
+        // Actualizar contadores del banner
+        const totalEl = document.getElementById('kanbanTotalCount');
+        const doneEl = document.getElementById('kanbanDoneCount');
+        if (totalEl) totalEl.innerText = tasks.length;
+        if (doneEl) doneEl.innerText = tasks.filter(t => t.colId >= 6).length;
+
+        container.innerHTML = PIPELINE_COLUMNS.map(col => {
+            const colTasks = tasks.filter(t => t.colId === col.id);
+            return `
+                <div class="pipeline-column">
+                    <div class="pipeline-col-header">
+                        <span class="pipeline-col-title">
+                            <i class="fa-solid ${col.icon}" style="color:${col.color};"></i> ${col.title}
+                        </span>
+                        <span class="pipeline-col-count">${colTasks.length}</span>
+                    </div>
+                    <div class="pipeline-col-body">
+                        ${colTasks.length === 0 ? `
+                            <div style="text-align:center; padding:2rem 0.5rem; color:#64748b; font-size:0.75rem;">
+                                Sin tareas en esta etapa
+                            </div>
+                        ` : colTasks.map(t => `
+                            <div class="pipeline-card ${t.colId === 7 ? 'status-done' : (t.colId >= 4 ? 'status-active' : '')}">
+                                <div class="pipeline-card-title">${t.title}</div>
+                                <div class="pipeline-card-person">
+                                    <i class="fa-solid fa-user-circle text-yellow"></i> ${t.person}
+                                </div>
+                                <div style="font-size:0.72rem; color:#94a3b8; font-style:italic;">
+                                    ${t.phase || ''}
+                                </div>
+                                ${t.gapAlert ? `
+                                    <div style="font-size:0.7rem; background:rgba(255,255,255,0.04); border-left:2px solid #38bdf8; padding:0.25rem 0.4rem; color:#cbd5e1; border-radius:2px;">
+                                        ${t.gapAlert}
+                                    </div>
+                                ` : ''}
+                                <div class="pipeline-card-tags">
+                                    ${(t.tags || []).map(tag => `<span class="pipeline-tag-pill">${tag}</span>`).join('')}
+                                </div>
+                                <div class="pipeline-card-actions">
+                                    <button class="pipeline-move-btn" ${t.colId === 0 ? 'disabled' : ''} onclick="window.adminSanctuary.movePipelineTask('${t.id}', -1)" title="Retroceder etapa">
+                                        <i class="fa-solid fa-arrow-left"></i>
+                                    </button>
+                                    <button class="pipeline-move-btn" onclick="window.adminSanctuary.deletePipelineTask('${t.id}')" title="Eliminar tarea" style="color:#ef4444;">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                    <button class="pipeline-move-btn" ${t.colId === 7 ? 'disabled' : ''} onclick="window.adminSanctuary.movePipelineTask('${t.id}', 1)" title="Avanzar etapa">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function movePipelineTask(taskId, direction) {
+        let tasks = getStoredPipelineTasks();
+        const task = tasks.find(t => t.id === taskId);
+        if (!task) return;
+        const newCol = task.colId + direction;
+        if (newCol >= 0 && newCol <= 7) {
+            task.colId = newCol;
+            savePipelineTasks(tasks);
+            renderPipelineView();
+        }
+    }
+
+    function deletePipelineTask(taskId) {
+        if (!confirm('¿Deseas eliminar esta tarea del pipeline?')) return;
+        let tasks = getStoredPipelineTasks();
+        tasks = tasks.filter(t => t.id !== taskId);
+        savePipelineTasks(tasks);
+        renderPipelineView();
+    }
+
+    function addNewPipelineTask() {
+        const title = prompt('Título de la iniciativa o investigación:');
+        if (!title) return;
+        const person = prompt('Entrevistado o persona a cargo:') || 'Equipo Ciencia i Territorio';
+        const tag = prompt('Hashtags (separados por espacio):', '#MarYMicroplásticos') || '#MarYMicroplásticos';
+
+        const newTask = {
+            id: 'task-' + Date.now(),
+            colId: 0,
+            title: title,
+            person: person,
+            tags: tag.split(' ').filter(Boolean),
+            phase: 'Etapa 1: Diseño de tema',
+            gapAlert: 'Iniciativa recién incorporada al backlog'
+        };
+
+        const tasks = getStoredPipelineTasks();
+        tasks.unshift(newTask);
+        savePipelineTasks(tasks);
+        renderPipelineView();
+    }
+
+    function resetPipelineToDefault() {
+        if (!confirm('¿Restablecer el pipeline con las 8 iniciativas oficiales de la Edición #1?')) return;
+        localStorage.setItem('cit_pipeline_tasks', JSON.stringify(defaultPipelineTasks));
+        renderPipelineView();
+    }
+
+    // --- MÓDULO DISTRIBUCIÓN NEWSLETTER & RRSS ---
+    let currentRRSSChannel = 'newsletter';
+
+    function renderNewsletterRRSSView() {
+        switchRRSSChannel(currentRRSSChannel);
+    }
+
+    function switchRRSSChannel(channelId) {
+        currentRRSSChannel = channelId;
+
+        // Actualizar pestañas
+        document.querySelectorAll('.rrss-tab-btn').forEach(btn => {
+            if (btn.getAttribute('onclick').includes(channelId)) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        const container = document.getElementById('rrssChannelContentContainer');
+        if (!container) return;
+
+        if (channelId === 'newsletter') {
+            container.innerHTML = `
+                <div class="rrss-content-card">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+                        <div>
+                            <span class="pipeline-badge-highlight mb-1"><i class="fa-solid fa-newspaper"></i> NEWSLETTER OFICIAL #1</span>
+                            <h3 style="font-size:1.35rem; color:#fff; margin:0.35rem 0 0.2rem 0; font-family:var(--sanctuary-font-heading);">
+                                Mar y Microplásticos: La Invasión Invisible en el Pacífico Sur #MarYMicroplásticos
+                            </h3>
+                            <p style="font-size:0.88rem; color:#94a3b8; margin:0;">
+                                <strong>Pre-header:</strong> ¿Qué descubrió GEOMAR a 8.000 metros y cómo la tecnología descentralizada desafía la crisis hídrica?
+                            </p>
+                        </div>
+                        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                            <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.copyNewsletterContent('html')">
+                                <i class="fa-solid fa-copy"></i> Copiar HTML Substack/Mailchimp
+                            </button>
+                            <button type="button" class="sanctuary-btn-pill" onclick="window.adminSanctuary.copyNewsletterContent('markdown')" style="background:rgba(255,255,255,0.08); color:#fff;">
+                                <i class="fa-brands fa-markdown"></i> Copiar Markdown
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="background:rgba(15,23,42,0.9); border:1px solid rgba(14,165,233,0.3); border-radius:8px; padding:1.75rem; color:#e2e8f0; line-height:1.7; font-size:0.95rem; max-height:600px; overflow-y:auto;" id="newsletterTextPreview">
+                        <div style="border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:1rem; margin-bottom:1.25rem;">
+                            <span style="color:#0ea5e9; font-weight:700; text-transform:uppercase; font-size:0.8rem;">El Eco del Territorio • Edición #1</span>
+                            <h2 style="color:#fff; font-size:1.6rem; margin:0.4rem 0 0.5rem 0; font-family:var(--sanctuary-font-heading);">
+                                Mar y Microplásticos: La Invasión Invisible en el Pacífico Sur #MarYMicroplásticos
+                            </h2>
+                            <p style="color:#94a3b8; font-size:0.85rem; margin:0;">Por Equipo Editorial Ciencia y Territorio • Tiempo de lectura: 3 minutos</p>
+                        </div>
+
+                        <p><strong>Hola a toda la comunidad de Ciencia y Territorio,</strong></p>
+
+                        <p>Cuando pensamos en contaminación plástica marina, solemos evocar las clásicas islas de desechos flotando a la vista. Sin embargo, la ciencia oceánica contemporánea de frontera revela una realidad mucho más inquietante: la mayor amenaza no son los objetos enteros, sino las partículas de <strong>microplásticos (&lt;5 mm)</strong> y <strong>nanoplásticos (&lt;1 μm)</strong> que penetran las columnas de agua y se acumulan en el lecho abisal.</p>
+
+                        <div style="background:rgba(14,165,233,0.1); border-left:4px solid #0ea5e9; padding:1rem 1.25rem; margin:1.25rem 0; border-radius:4px;">
+                            <em style="color:#f1f5f9; display:block; font-size:1rem; margin-bottom:0.4rem;">
+                                "En la comunidad científica somos muy conscientes de esta complejidad: los microplásticos están prácticamente en todas partes. El verdadero cuello de botella metodológico es muestrear y aislar los nanoplásticos submicrométricos sin contaminar la muestra con el instrumental de laboratorio."
+                            </em>
+                            <strong style="color:#38bdf8; font-size:0.85rem;">— Stefan Dittmar, Centro GEOMAR Helmholtz (Kiel, Alemania) / Proyecto PLASTRAC</strong>
+                        </div>
+
+                        <h4 style="color:#fff; margin-top:1.5rem; font-size:1.15rem;">🌊 Tres Hallazgos Cruciales de Esta Edición:</h4>
+                        <ol style="padding-left:1.25rem; color:#cbd5e1;">
+                            <li style="margin-bottom:0.5rem;"><strong>El Viaje Vertical a la Fosa de Atacama:</strong> Las corrientes oceánicas y la "nieve marina" transportan micropartículas directamente a ecosistemas abisales a más de 8.000 metros de profundidad.</li>
+                            <li style="margin-bottom:0.5rem;"><strong>El Mito de la Incineración (Ale Parra / RADA):</strong> La primera ley de la termodinámica dicta que la materia no desaparece: quemar basura solo la transforma en cenizas volantes y toxinas que regresan a las cuencas y al mar.</li>
+                            <li style="margin-bottom:0.5rem;"><strong>Saneamiento del Siglo XXI (Patrick Aravena / Binario Tech):</strong> Superar las plantas lentas de 1950 mediante electrocoagulación y ozono en minutos para capturar microfibras antes de que lleguen al mar.</li>
+                        </ol>
+
+                        <div style="background:rgba(16,185,129,0.1); border:1px solid #10b981; border-radius:6px; padding:1rem; margin:1.5rem 0;">
+                            <strong style="color:#34d399; display:block; margin-bottom:0.3rem;"><i class="fa-solid fa-bullhorn"></i> Llamado a la Acción Territorial</strong>
+                            <p style="margin:0; font-size:0.9rem; color:#e2e8f0;">
+                                ¿Tu comunidad o universidad realiza monitoreos de calidad de aguas en estuarios o costas? Participa en el debate abierto y descarga la metodología de muestreo libre en nuestra plataforma web.
+                            </p>
+                        </div>
+
+                        <p style="color:#38bdf8; font-weight:700; margin-top:1.5rem;">
+                            #MarYMicroplásticos #CienciaYTerritorio #PLASTRAC #GEOMAR #OcéanoPacífico #SoberaníaCientífica
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        if (channelId === 'twitter') {
+            const threadTweets = [
+                {
+                    num: '1/6',
+                    text: '🌊 ¿Sabías que el plástico más letal para el océano es el que NO podemos ver? Abrimos hilo sobre el estreno de nuestra Edición #1: "Mar y Microplásticos" en Ciencia y Territorio. 🧵👇 #MarYMicroplásticos #CienciaYTerritorio'
+                },
+                {
+                    num: '2/6',
+                    text: 'Conversamos con Stefan Dittmar del prestigioso Centro @GEOMAR_de en Kiel (Alemania), líder del proyecto PLASTRAC: "Los microplásticos están literalmente en todas partes. El desafío técnico hoy es atrapar los nanoplásticos (<1 μm) antes de que crucen barreras celulares". #MarYMicroplásticos'
+                },
+                {
+                    num: '3/6',
+                    text: '🔥 Mito industrial desmontado: Quemar basura NO elimina el plástico. Con Ale Parra (@RADA_Chile) revisamos la primera ley de la termodinámica: la materia no desaparece; se convierte en cenizas tóxicas y nanopartículas que la lluvia devuelve al mar. #BasuraCero #MarYMicroplásticos'
+                },
+                {
+                    num: '4/6',
+                    text: '💧 Y desde Chile, @PatrickAravena (Binario Tech / Embajador BID-Femsa) propone romper el paradigma hídrico de 1950: electrocoagulación y ozono para tratar efluentes en minutos y retener microfibras antes de que toquen el mar. #MarYMicroplásticos #InnovaciónHídrica'
+                },
+                {
+                    num: '5/6',
+                    text: '🇨🇱 El mar de Chile es termómetro global: desde la Fosa de Atacama (IMO) hasta la gobernanza costera (COPAS Coastal e INCAR), exigimos ciencia soberana que se evalúe por problemas territoriales resueltos, no por cantidad de papers extranjeros. #MarYMicroplásticos'
+                },
+                {
+                    num: '6/6',
+                    text: '📖 Lee el reportaje completo, revisa las cajas técnicas y suscríbete gratis a El Eco del Territorio: https://cienciayterritorio.cl\n\n¿Qué ves en las costas de tu territorio? Comenta y comparte. 🌊🔄 #MarYMicroplásticos #CienciaAbierta'
+                }
+            ];
+
+            container.innerHTML = `
+                <div class="rrss-content-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+                        <div>
+                            <span class="pipeline-badge-highlight mb-1"><i class="fa-brands fa-x-twitter"></i> HILO VIRAL PARA X / THREADS</span>
+                            <h3 style="font-size:1.25rem; color:#fff; margin:0.35rem 0 0 0;">Campaña de Difusión: Hilo Secuencial (6 Tweets)</h3>
+                        </div>
+                        <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.copyThreadContent()">
+                            <i class="fa-solid fa-copy"></i> Copiar Hilo Completo
+                        </button>
+                    </div>
+
+                    <div>
+                        ${threadTweets.map(tw => `
+                            <div class="tweet-thread-card">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <strong style="color:#38bdf8; font-size:0.85rem;">Tweet ${tw.num}</strong>
+                                    <button class="pipeline-move-btn" style="width:auto; padding:0 0.5rem;" onclick="window.adminSanctuary.copySingleText('${escapeForJs(tw.text)}')">
+                                        <i class="fa-regular fa-copy"></i> Copiar
+                                    </button>
+                                </div>
+                                <p style="margin:0; color:#f1f5f9; font-size:0.92rem; line-height:1.5; white-space:pre-line;">${tw.text}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        if (channelId === 'linkedin') {
+            const linkedinPost = `🌊 ¿Por qué seguimos intentando resolver la crisis de contaminación marina con la mentalidad de ingeniería de 1950?
+
+Hoy presentamos oficialmente la Edición #1 de Ciencia y Territorio: "Mar y Microplásticos", una investigación que conecta la ciencia de frontera con la política pública y la soberanía tecnológica.
+
+🔬 1. La frontera metodológica en GEOMAR (Alemania)
+En diálogo con Stefan Dittmar (GEOMAR Helmholtz Centre for Ocean Research Kiel / Proyecto PLASTRAC), abordamos el transporte de microplásticos y nanoplásticos (<1 μm). La verdadera barrera técnica ya no es detectar objetos visibles, sino muestrear partículas nanométricas antes de que crucen membranas celulares en la cadena trófica marina.
+
+⚡ 2. La física versus las falsas soluciones industriales
+Junto a Ale Parra (Red de Acción por los Derechos Ambientales - RADA), analizamos la falacia de la incineración de basura y el "reciclaje químico". La primera ley de la termodinámica es implacable: la materia no se destruye. Quemar residuos traslada la contaminación sólida hacia la atmósfera y cenizas que la lluvia drena de vuelta a los océanos.
+
+💡 3. Compra Pública de Innovación (CPI) y saneamiento modular
+Patrick Aravena (Binario Tech, Embajador BID-Femsa) expone cómo la electrocoagulación y la oxidación avanzada permiten tratar aguas en minutos en lugar de 10 horas, frenando la descarga de microfibras en cuencas vulnerables. Pero para escalar esto, Chile necesita evolucionar: dejar de evaluar la ciencia por papers publicados y premiar "Problemas Resueltos en el Territorio" a través de la Compra Pública de Innovación.
+
+Los océanos y las costas de Chile son el termómetro del planeta. La divulgación científica no puede ser un ejercicio decorativo; debe ser una herramienta de emancipación territorial.
+
+👉 Lee el reportaje completo y accede a los datos abiertos: https://cienciayterritorio.cl
+
+#MarYMicroplásticos #CienciaYTerritorio #Sustentabilidad #InnovaciónPública #EconomíaCircular #Biotecnología #Océanos #Chile`;
+
+            container.innerHTML = `
+                <div class="rrss-content-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+                        <div>
+                            <span class="pipeline-badge-highlight mb-1" style="background:#2563eb;"><i class="fa-brands fa-linkedin"></i> POST PARA LINKEDIN</span>
+                            <h3 style="font-size:1.25rem; color:#fff; margin:0.35rem 0 0 0;">Posicionamiento para Decisores, Científicos e Innovadores</h3>
+                        </div>
+                        <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.copySingleText('${escapeForJs(linkedinPost)}')">
+                            <i class="fa-solid fa-copy"></i> Copiar Post LinkedIn
+                        </button>
+                    </div>
+
+                    <div style="background:rgba(15,23,42,0.9); border:1px solid rgba(37,99,235,0.3); border-radius:8px; padding:1.5rem; color:#e2e8f0; line-height:1.65; font-size:0.92rem; white-space:pre-line; max-height:550px; overflow-y:auto;">
+                        ${linkedinPost}
+                    </div>
+                </div>
+            `;
+        }
+
+        if (channelId === 'reels') {
+            const reelSteps = [
+                {
+                    time: '00:00 - 00:03',
+                    title: 'Hook Visual y Sonoro',
+                    action: 'Cámara en mano / primer plano sosteniendo un vaso con agua o mirando a cámara.',
+                    script: '¿Sabías que el plástico que te estás comiendo no viene de una bolsa en la playa, sino del agua que sale de tu lavadora?'
+                },
+                {
+                    time: '00:04 - 00:20',
+                    title: 'El Conflicto Invisible',
+                    action: 'Cortes rápidos: fotos de microfibras al microscopio y mapa de las corrientes del Pacífico.',
+                    script: 'Hablamos con Stefan Dittmar, oceanógrafo de GEOMAR en Alemania. Nos contó que la ciencia ya no está buscando tapitas en la arena: hoy el peligro real son los nanoplásticos, partículas más pequeñas que una bacteria que atraviesan las células de los peces y llegan directo a tu plato.'
+                },
+                {
+                    time: '00:21 - 00:45',
+                    title: 'La Solución y la Tensión Política',
+                    action: 'Texto en pantalla: "Tecnología de 1950 vs. Siglo XXI" + imagen de celda electroquímica.',
+                    script: '¿Y por qué no las filtramos? Porque en Chile y Latinoamérica seguimos usando plantas de tratamiento diseñadas en 1950. Tardan 10 horas y las microfibras se les escapan al mar. El ingeniero chileno Patrick Aravena demostró que con electrocoagulación y ozono se pueden atrapar en minutos. La tecnología existe, pero el Estado sigue prefiriendo comprar soluciones afuera.'
+                },
+                {
+                    time: '00:46 - 00:60',
+                    title: 'Call to Action y Cierre',
+                    action: 'Señalar abajo / logo de Ciencia y Territorio.',
+                    script: 'Lanzamos la Edición #1 de nuestro newsletter "Mar y Microplásticos". Entra al link de nuestra bio, lee la investigación completa y cuéntanos: ¿en tu caleta o río qué está pasando? ¡Comparte para hacer ciencia libre!'
+                }
+            ];
+
+            const fullReelText = reelSteps.map(s => `[${s.time}] ${s.title}
+CÁMARA: ${s.action}
+AUDIO: "${s.script}"
+`).join('\n');
+
+            container.innerHTML = `
+                <div class="rrss-content-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+                        <div>
+                            <span class="pipeline-badge-highlight mb-1" style="background:#f59e0b;"><i class="fa-solid fa-clapperboard"></i> GUION AUDIOVISUAL (60 SEGUNDOS)</span>
+                            <h3 style="font-size:1.25rem; color:#fff; margin:0.35rem 0 0 0;">Guion para Reels de Instagram, TikTok y YouTube Shorts</h3>
+                        </div>
+                        <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.copySingleText('${escapeForJs(fullReelText)}')">
+                            <i class="fa-solid fa-copy"></i> Copiar Guion Completo
+                        </button>
+                    </div>
+
+                    <div>
+                        ${reelSteps.map(step => `
+                            <div class="reel-script-step">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                                    <span style="color:#fbbf24; font-weight:700; font-size:0.85rem;"><i class="fa-regular fa-clock"></i> ${step.time} • ${step.title}</span>
+                                </div>
+                                <div style="font-size:0.8rem; color:#94a3b8; margin-bottom:0.4rem;">
+                                    <i class="fa-solid fa-video"></i> <em>Cámara: ${step.action}</em>
+                                </div>
+                                <p style="margin:0; font-size:0.95rem; color:#fff; line-height:1.5; font-weight:500;">
+                                    "${step.script}"
+                                </p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        if (channelId === 'carousel') {
+            const carouselSlides = [
+                {
+                    slide: 'Lámina 1 (Portada)',
+                    headline: 'EL MAR NO PUEDE MÁS: Por qué los microplásticos ya no son basura superficial',
+                    subtitle: 'Especial Edición #1 • Ciencia y Territorio',
+                    badge: '#MarYMicroplásticos'
+                },
+                {
+                    slide: 'Lámina 2 (El dato de GEOMAR)',
+                    headline: 'Lo que descubrió la ciencia a 8.000 metros de profundidad',
+                    bullets: [
+                        'Los nanoplásticos (<1 micrómetro) son invisibles a la vista.',
+                        'Actúan como esponjas que absorben metales pesados e hidrocarburos.',
+                        'El 80% del zooplancton analizado en zonas costeras ya ingiere polímeros sintéticos.'
+                    ],
+                    badge: 'Investigación Stefan Dittmar'
+                },
+                {
+                    slide: 'Lámina 3 (La falacia)',
+                    headline: 'El mito de "quemar la basura" contra la física',
+                    bullets: [
+                        'La 1ª ley de la termodinámica dicta que la materia no desaparece.',
+                        'Incinerar residuos solo convierte el plástico en furanos y cenizas volantes.',
+                        'Esas toxinas caen con la lluvia y vuelven al mar a través de los ríos.'
+                    ],
+                    badge: 'Ale Parra • RADA'
+                },
+                {
+                    slide: 'Lámina 4 (La alternativa)',
+                    headline: 'Ingeniería del Siglo XXI para rescatar el agua',
+                    bullets: [
+                        'Las megaplantas centralizadas de 1950 tardan 10 horas en tratar efluentes.',
+                        'Con electrocoagulación y ozono se tratan en minutos y se atrapan microfibras.',
+                        'Necesitamos Compra Pública de Innovación para la soberanía territorial.'
+                    ],
+                    badge: 'Patrick Aravena • Binario Tech'
+                },
+                {
+                    slide: 'Lámina 5 (Llamado)',
+                    headline: 'Conocimiento libre para defender los territorios',
+                    bullets: [
+                        'Lee el reportaje interactivo completo en cienciayterritorio.cl',
+                        'Descarga el Newsletter #1 en PDF sin muros de pago.',
+                        '¡Comparte esta publicación y cuéntanos la realidad de tus costas!'
+                    ],
+                    badge: '#MarYMicroplásticos • Ciencia i Territorio'
+                }
+            ];
+
+            const fullCarouselText = carouselSlides.map(s => `[${s.slide}] - ${s.badge}
+TITULAR: ${s.headline}
+${(s.bullets || []).map(b => '• ' + b).join('\n')}
+`).join('\n');
+
+            container.innerHTML = `
+                <div class="rrss-content-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+                        <div>
+                            <span class="pipeline-badge-highlight mb-1" style="background:#10b981;"><i class="fa-solid fa-images"></i> CARRUSEL DE 5 LÁMINAS</span>
+                            <h3 style="font-size:1.25rem; color:#fff; margin:0.35rem 0 0 0;">Estructura y Textos para Carrusel de Instagram / LinkedIn</h3>
+                        </div>
+                        <button type="button" class="sanctuary-btn-pill btn-gold" onclick="window.adminSanctuary.copySingleText('${escapeForJs(fullCarouselText)}')">
+                            <i class="fa-solid fa-copy"></i> Copiar Textos de Carrusel
+                        </button>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem;">
+                        ${carouselSlides.map(s => `
+                            <div class="carousel-slide-card">
+                                <span style="font-size:0.75rem; color:#34d399; font-weight:700; text-transform:uppercase;">${s.slide} • ${s.badge}</span>
+                                <h4 style="color:#fff; font-size:1.05rem; margin:0.4rem 0 0.5rem 0; font-family:var(--sanctuary-font-heading);">${s.headline}</h4>
+                                ${s.subtitle ? `<p style="font-size:0.85rem; color:#94a3b8; margin:0;">${s.subtitle}</p>` : ''}
+                                ${s.bullets ? `
+                                    <ul style="margin:0.5rem 0 0 0; padding-left:1.1rem; font-size:0.85rem; color:#cbd5e1; line-height:1.5;">
+                                        ${s.bullets.map(b => `<li>${b}</li>`).join('')}
+                                    </ul>
+                                ` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    function escapeForJs(str) {
+        return (str || '')
+            .replace(/\\/g, '\\\\')
+            .replace(/'/g, "\\'")
+            .replace(/\"/g, '\\"')
+            .replace(/\n/g, '\\n')
+            .replace(/\r/g, '');
+    }
+
+    function copySingleText(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert('¡Copiado al portapapeles con éxito! Listo para pegar.');
+        }).catch(err => {
+            console.error('Error al copiar:', err);
+            alert('Copiado al portapapeles.');
+        });
+    }
+
+    function copyNewsletterContent(format) {
+        const text = format === 'html' 
+            ? document.getElementById('newsletterTextPreview').innerHTML
+            : `# Mar y Microplásticos: La Invasión Invisible en el Pacífico Sur #MarYMicroplásticos\n\n**Pre-header:** ¿Qué descubrió GEOMAR a 8.000 metros y cómo la tecnología descentralizada desafía la crisis hídrica?\n\nHola a toda la comunidad de Ciencia y Territorio,\n\nCuando pensamos en contaminación plástica marina, solemos evocar las clásicas islas de desechos flotando a la vista. Sin embargo, la ciencia oceánica contemporánea de frontera revela una realidad mucho más inquietante: la mayor amenaza no son los objetos enteros, sino las partículas de microplásticos (<5 mm) y nanoplásticos (<1 μm) que penetran las columnas de agua y se acumulan en el lecho abisal.\n\n> "En la comunidad científica somos muy conscientes de esta complejidad: los microplásticos están prácticamente en todas partes. El verdadero cuello de botella metodológico es muestrear y aislar los nanoplásticos submicrométricos sin contaminar la muestra con el instrumental de laboratorio."\n> — Stefan Dittmar, Centro GEOMAR Helmholtz (Kiel, Alemania) / Proyecto PLASTRAC\n\n### 🌊 Tres Hallazgos Cruciales de Esta Edición:\n1. **El Viaje Vertical a la Fosa de Atacama:** Micropartículas a más de 8.000 metros.\n2. **El Mito de la Incineración (Ale Parra / RADA):** La primera ley de la termodinámica dicta que la materia no desaparece.\n3. **Saneamiento del Siglo XXI (Patrick Aravena / Binario Tech):** Electrocoagulación y ozono para capturar microfibras en minutos.\n\n👉 Lee el reportaje completo en: https://cienciayterritorio.cl\n\n#MarYMicroplásticos #CienciaYTerritorio #PLASTRAC #GEOMAR`;
+
+        copySingleText(text);
+    }
+
+    function copyThreadContent() {
+        const fullThread = `🌊 ¿Sabías que el plástico más letal para el océano es el que NO podemos ver? Abrimos hilo sobre el estreno de nuestra Edición #1: "Mar y Microplásticos" en Ciencia y Territorio. 🧵👇 #MarYMicroplásticos #CienciaYTerritorio
+
+2/6 Conversamos con Stefan Dittmar del prestigioso Centro @GEOMAR_de en Kiel (Alemania), líder del proyecto PLASTRAC: "Los microplásticos están literalmente en todas partes. El desafío técnico hoy es atrapar los nanoplásticos (<1 μm) antes de que crucen barreras celulares". #MarYMicroplásticos
+
+3/6 🔥 Mito industrial desmontado: Quemar basura NO elimina el plástico. Con Ale Parra (@RADA_Chile) revisamos la primera ley de la termodinámica: la materia no desaparece; se convierte en cenizas tóxicas y nanopartículas que la lluvia devuelve al mar. #BasuraCero #MarYMicroplásticos
+
+4/6 💧 Y desde Chile, @PatrickAravena (Binario Tech / Embajador BID-Femsa) propone romper el paradigma hídrico de 1950: electrocoagulación y ozono para tratar efluentes en minutos y retener microfibras antes de que toquen el mar. #MarYMicroplásticos #InnovaciónHídrica
+
+5/6 🇨🇱 El mar de Chile es termómetro global: desde la Fosa de Atacama (IMO) hasta la gobernanza costera (COPAS Coastal e INCAR), exigimos ciencia soberana que se evalúe por problemas territoriales resueltos, no por cantidad de papers extranjeros. #MarYMicroplásticos
+
+6/6 📖 Lee el reportaje completo, revisa las cajas técnicas y suscríbete gratis a El Eco del Territorio: https://cienciayterritorio.cl
+
+¿Qué ves en las costas de tu territorio? Comenta y comparte. 🌊🔄 #MarYMicroplásticos #CienciaAbierta`;
+
+        copySingleText(fullThread);
+    }
+
     window.adminSanctuary = {
+        renderPipelineView: renderPipelineView,
+        addNewPipelineTask: addNewPipelineTask,
+        movePipelineTask: movePipelineTask,
+        deletePipelineTask: deletePipelineTask,
+        resetPipelineToDefault: resetPipelineToDefault,
+        renderNewsletterRRSSView: renderNewsletterRRSSView,
+        switchRRSSChannel: switchRRSSChannel,
+        copyNewsletterContent: copyNewsletterContent,
+        copyThreadContent: copyThreadContent,
+        copySingleText: copySingleText,
         init: function () {
             initGatekeeper();
             renderSanctuaryViews();

@@ -419,50 +419,77 @@ const newsletterPages = [
             es: `
                 <div class="newsletter-page-slide">
                     <span class="badge-tag yellow-tag mb-1"><span class="yellow-box" style="width:10px; height:14px; display:inline-block; vertical-align:middle;"></span> EDITORIAL & DOSSIER PRINCIPAL • PÁGINA 1 DE 3</span>
-                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.3rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Microplásticos y Océanos: La Invasión Invisible en las Cadenas Tróficas</h1>
+                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Mar y Microplásticos: La Invasión Invisible en el Pacífico Sur #MarYMicroplásticos</h1>
                     <div class="newsletter-meta mb-3" style="font-size:0.88rem; color:#666; font-family:var(--font-ui);">
-                        <span><i class="fa-regular fa-calendar"></i> Edición #1 • Agosto 2026</span> • 
-                        <span><i class="fa-solid fa-book-open"></i> Revista Digital Ciencia i Territorio</span>
+                        <span><i class="fa-regular fa-calendar"></i> Edición #1 • Noviembre 2026</span> • 
+                        <span><i class="fa-solid fa-book-open"></i> Revista Digital Ciencia y Territorio</span> • 
+                        <span style="color:#0284c7; font-weight:600;">#MarYMicroplásticos</span>
                     </div>
 
                     <!-- CARTA EDITORIAL DE LA REVISTA -->
                     <div class="natgeo-quote" style="background:#f4f4f0; border-left:5px solid var(--natgeo-yellow); padding:1.5rem; border-radius:4px; margin-bottom:1.5rem;">
                         <h4 style="font-family:var(--font-heading); font-size:1.1rem; color:#111; margin-bottom:0.4rem;"><i class="fa-solid fa-quote-left text-cyan"></i> Carta del Equipo Editorial</h4>
                         <p style="font-family:var(--font-editorial); font-size:0.98rem; color:#333; line-height:1.6; font-style:italic;">
-                            "La basura plástica más peligrosa no es la que flota a la vista en la superficie, sino las billones de microfibras microscópicas que se disuelven en el mar e ingresan a los estómagos del zooplancton. Bienvenidos a la primera edición impreso-digital de El Eco del Territorio: un esfuerzo por llevar periodismo riguroso y ciencia sin paywalls a las comunidades del Sur."
+                            "La basura plástica más devastadora no es la que flota en la superficie, sino las billones de partículas invisibles que se fragmentan, descienden por las columnas de agua e ingresan a las cadenas tróficas de nuestras comunidades costeras. Bienvenidos al primer número oficial de El Eco del Territorio: un esfuerzo por conectar la ciencia oceánica más rigurosa con la defensa territorial, sin muros de pago ni concesiones corporativas."
                         </p>
                     </div>
 
-                    <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=1200" style="width:100%; height:320px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
+                    <img src="assets/ocean.jpg" style="width:100%; height:320px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
                     
-                    <h3 style="font-family:var(--font-heading); font-size:1.4rem; color:#111; margin-bottom:0.75rem;">1. Diagnóstico de la Contaminación Marina por Polímeros Sintéticos</h3>
+                    <h3 style="font-family:var(--font-heading); font-size:1.4rem; color:#111; margin-bottom:0.75rem;">1. El Enigma de los Nanoplásticos: Diálogo con GEOMAR (Kiel)</h3>
                     <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
-                        La presencia de microplásticos y nanoplásticos en el Pacífico Sur ha alcanzado niveles críticos. Muestreos oceanográficos comunitarios realizados junto a pescadores artesanales demuestran que más del 80% del zooplancton analizado ingiere estas partículas confundiéndolas con microalgas, desencadenando la transferencia de contaminantes orgánicos persistentes (COPs) a los peces de consumo humano.
+                        En esta primera entrega conversamos en profundidad con <strong>Stefan Dittmar</strong>, investigador del prestigioso <em>Centro GEOMAR Helmholtz de Investigación Oceánica Kiel (Alemania)</em> y miembro del proyecto internacional <strong>PLASTRAC</strong>. La conclusión de la oceanografía moderna es categórica: el problema técnico fundamental ya no es censar botellas en la orilla, sino aislar y cuantificar los <strong>nanoplásticos (&lt;1 μm)</strong> antes de que atraviesen barreras biológicas celulares.
                     </p>
+
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-left:4px solid #0284c7; padding:1.2rem; border-radius:4px; margin:1.5rem 0;">
+                        <strong style="color:#0f172a; display:block; margin-bottom:0.4rem; font-family:var(--font-heading);">Stefan Dittmar (GEOMAR Helmholtz / PLASTRAC):</strong>
+                        <p style="font-size:0.95rem; color:#334155; line-height:1.6; margin:0; font-style:italic;">
+                            "At the same time, microplastics are essentially everywhere. Wherever you look in the environment, you find them. Para partículas grandes se necesitan filtrar volúmenes inmensos de agua; pero cuando llegas a nanoplásticos, el reto es evitar la contaminación cruzada del propio instrumental de polímeros. No podemos quedarnos en limpiezas cosméticas mientras la producción industrial virgen continúa desbordando los océanos."
+                        </p>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin:1.5rem 0;">
+                        <div style="background:#fff; border:1px solid #e2e8f0; padding:1rem; border-radius:4px;">
+                            <span style="color:#0284c7; font-weight:700; font-size:0.8rem; text-transform:uppercase;">MICROPLÁSTICOS (1 μm – 5 mm)</span>
+                            <p style="font-size:0.88rem; color:#64748b; margin:0.3rem 0 0 0; line-height:1.5;">Microfibras textiles y fragmentación de polímeros comerciales. Ingeridos masivamente por el zooplancton y peces costeros.</p>
+                        </div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; padding:1rem; border-radius:4px;">
+                            <span style="color:#f59e0b; font-weight:700; font-size:0.8rem; text-transform:uppercase;">NANOPLÁSTICOS (&lt; 1 μm)</span>
+                            <p style="font-size:0.88rem; color:#64748b; margin:0.3rem 0 0 0; line-height:1.5;">Partículas submicrométricas que cruzan epitelios intestinales y adsorben pesticidas y metales pesados en su superficie.</p>
+                        </div>
+                    </div>
+
+                    <div style="border-top:1px solid #e2e8f0; padding-top:1rem; margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                        <span style="color:#0284c7; font-weight:600; font-size:0.85rem;">#MarYMicroplásticos #PLASTRAC #GEOMAR #OcéanoPacífico</span>
+                        <span style="font-size:0.85rem; color:#64748b;">Continúa en la Página 2 &rarr;</span>
+                    </div>
                 </div>
             `,
             en: `
                 <div class="newsletter-page-slide">
                     <span class="badge-tag yellow-tag mb-1"><span class="yellow-box" style="width:10px; height:14px; display:inline-block; vertical-align:middle;"></span> EDITORIAL & COVER FEATURE • PAGE 1 OF 3</span>
-                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.3rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Microplastics & Oceans: The Invisible Invasion of Food Chains</h1>
+                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Oceans and Microplastics: The Invisible Invasion in the South Pacific #MarYMicroplastics</h1>
                     <div class="newsletter-meta mb-3" style="font-size:0.88rem; color:#666; font-family:var(--font-ui);">
-                        <span><i class="fa-regular fa-calendar"></i> Issue #1 • August 2026</span> • 
-                        <span><i class="fa-solid fa-book-open"></i> Ciencia i Territorio Magazine</span>
+                        <span><i class="fa-regular fa-calendar"></i> Issue #1 • November 2026</span> • 
+                        <span><i class="fa-solid fa-book-open"></i> Ciencia y Territorio Digital Journal</span> • 
+                        <span style="color:#0284c7; font-weight:600;">#MarYMicroplastics</span>
                     </div>
 
                     <div class="natgeo-quote" style="background:#f4f4f0; border-left:5px solid var(--natgeo-yellow); padding:1.5rem; border-radius:4px; margin-bottom:1.5rem;">
                         <h4 style="font-family:var(--font-heading); font-size:1.1rem; color:#111; margin-bottom:0.4rem;"><i class="fa-solid fa-quote-left text-cyan"></i> Editorial Board Letter</h4>
                         <p style="font-family:var(--font-editorial); font-size:0.98rem; color:#333; line-height:1.6; font-style:italic;">
-                            "The most dangerous plastic pollution is not what floats on the surface, but the microscopic microfibers dissolving in the ocean. Welcome to the first issue of The Echo of the Territory: rigorous science communication serving local communities."
+                            "The most lethal plastic pollution is not floating visibly at the surface, but the trillions of invisible synthetic microfibers penetrating marine columns and trophic food webs. Welcome to Issue #1 of El Eco del Territorio: connecting rigorous ocean science with grassroots sovereignty."
                         </p>
                     </div>
 
-                    <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=1200" style="width:100%; height:320px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
-                    
-                    <h3 style="font-family:var(--font-heading); font-size:1.4rem; color:#111; margin-bottom:0.75rem;">1. Marine Pollution Diagnosis by Synthetic Polymers</h3>
+                    <img src="assets/ocean.jpg" style="width:100%; height:320px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
+                    <h3 style="font-family:var(--font-heading); font-size:1.4rem; color:#111; margin-bottom:0.75rem;">1. The Nanoplastics Challenge: GEOMAR Helmholtz Interview</h3>
                     <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
-                        Microplastic levels in the South Pacific have reached critical states. Community oceanographic sampling shows over 80% of zooplankton ingestion of synthetic fibers, transferring persistent organic pollutants (POPs) to marine food webs.
+                        In dialogue with Stefan Dittmar (GEOMAR, PLASTRAC project), we examine vertical particulate transport, fractionated sampling limitations, and deep-sea persistence in the Pacific.
                     </p>
+                    <div style="border-top:1px solid #e2e8f0; padding-top:1rem; margin-top:1.5rem;">
+                        <span style="color:#0284c7; font-weight:600; font-size:0.85rem;">#MarYMicroplastics #PLASTRAC #GEOMAR #SouthPacific</span>
+                    </div>
                 </div>
             `
         }
@@ -473,35 +500,57 @@ const newsletterPages = [
             es: `
                 <div class="newsletter-page-slide">
                     <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-microchip"></i> LA MENTE DEL CÍBORG • PÁGINA 2 DE 3</span>
-                    <h2 class="newsletter-title" style="font-family:var(--font-heading); font-size:2rem; color:#111; margin-top:0.5rem; margin-bottom:0.75rem;">La Mente del Cíborg: Visión sobre los Microplásticos y la IA Abierta</h2>
-                    
-                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200" style="width:100%; height:280px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
+                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Termodinámica, Aguas Residuales y Falsas Soluciones #MarYMicroplásticos</h1>
+                    <div class="newsletter-meta mb-3" style="font-size:0.88rem; color:#666; font-family:var(--font-ui);">
+                        <span><i class="fa-regular fa-calendar"></i> Edición #1 • Sección Tecnología & Ecología Política</span> • 
+                        <span style="color:#8b5cf6; font-weight:600;">#LaMenteDelCíborg</span>
+                    </div>
 
-                    <div style="background:#ffffff; border:1px solid #e2e8f0; border-top:3px solid var(--natgeo-yellow); padding:1.5rem; border-radius:4px; margin-bottom:1.5rem;">
-                        <h3 style="font-family:var(--font-heading); font-size:1.3rem; color:#111; margin-bottom:0.5rem;"><i class="fa-solid fa-brain-circuit text-cyan"></i> Simbiosis Tecnológica para la Salud del Océano</h3>
-                        <p style="font-family:var(--font-editorial); font-size:0.98rem; color:#333; line-height:1.65; margin-bottom:1rem;">
-                            ¿Cómo puede la Inteligencia Artificial ayudar a visibilizar una amenaza invisible a simple vista? Desde el enfoque de <strong>La Mente del Cíborg</strong>, no concebimos la tecnología como una herramienta de extracción corporativa, sino como una prótesis sensorial para la emancipación comunitaria.
+                    <img src="assets/interview_water.jpg" style="width:100%; height:300px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
+
+                    <h3 style="font-family:var(--font-heading); font-size:1.4rem; color:#111; margin-bottom:0.75rem;">2. La Física contra la Incineración: Diálogo con Ale Parra (RADA)</h3>
+                    <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
+                        En la sección <em>La Mente del Cíborg</em>, desmontamos las falsas soluciones corporativas con <strong>Ale Parra</strong> (Red de Acción por los Derechos Ambientales - RADA). La primera ley de la termodinámica dicta que la materia no desaparece: quemar basura plástica solo la transforma en gases de efecto invernadero, furanos y cenizas tóxicas que la lluvia y el viento devuelven a las cuencas costeras y al mar.
+                    </p>
+
+                    <div class="natgeo-quote" style="background:#f4f4f0; border-left:5px solid #8b5cf6; padding:1.25rem; border-radius:4px; margin:1.25rem 0;">
+                        <p style="font-family:var(--font-editorial); font-size:0.95rem; color:#333; margin:0; font-style:italic;">
+                            "Las plantas incineradoras y el llamado 'reciclaje químico' son mecanismos para perpetuar la extracción de hidrocarburos. Concentran los residuos tóxicos en comunidades empobrecidas mediante racismo ambiental y terminan descargando micropartículas en las costas." — Ale Parra (RADA)
                         </p>
-                        <ul style="font-size:0.95rem; color:#222; line-height:1.7; padding-left:1.2rem; font-family:var(--font-ui);">
-                            <li style="margin-bottom:0.5rem;"><strong>Rastreo Satelital con Visión Computacional:</strong> Modelos <em>Open Weights</em> entrenados con espectrometría óptica para mapear las plumas de dispersión de microplásticos en las desembocaduras de los ríos del Sur.</li>
-                            <li style="margin-bottom:0.5rem;"><strong>Bioacústica Submarina Integrada:</strong> Hidrófonos de hardware libre que miden la alteración en el comportamiento de cetáceos y fauna bentónica expuesta a microcontaminantes.</li>
-                            <li style="margin-bottom:0.5rem;"><strong>Ciencia Abierta & Repositorio Común:</strong> Todos los algoritmos y datos recolectados se publican sin patentes bajo la filosofía de Alexandra Elbakyan.</li>
-                        </ul>
+                    </div>
+
+                    <h3 style="font-family:var(--font-heading); font-size:1.4rem; color:#111; margin-top:1.75rem; margin-bottom:0.75rem;">3. Romper el Paradigma Hídrico de 1950: Patrick Aravena (Binario Tech)</h3>
+                    <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
+                        ¿Cómo frenamos la llegada de microfibras al mar? Con el ingeniero ambiental <strong>Patrick Aravena</strong> (Embajador Premios BID-Femsa) abordamos la tecnología <em>Reiniger</em>: un sistema de <strong>electrocoagulación y ozono</strong> que procesa efluentes industriales y comunitarios en cuestión de minutos, eliminando las gigantescas piscinas de decantación del siglo pasado y atrapando microfibras sintéticas antes de que toquen los ríos.
+                    </p>
+
+                    <div style="background:rgba(16,185,129,0.08); border:1px solid #10b981; border-radius:4px; padding:1rem; margin:1.25rem 0;">
+                        <strong style="color:#059669; font-size:0.95rem;"><i class="fa-solid fa-lightbulb"></i> Compra Pública de Innovación (CPI):</strong>
+                        <p style="margin:0.25rem 0 0 0; font-size:0.9rem; color:#334155; line-height:1.5;">
+                            Aravena plantea una exigencia urgente para Chile: evaluar la ciencia no por la cantidad de papers publicados en el extranjero, sino por <strong>"Problemas Resueltos en el Territorio"</strong>. El Estado debe comprar tecnologías limpias descentralizadas para resolver la sequía y proteger los estuarios locales.
+                        </p>
+                    </div>
+
+                    <div style="border-top:1px solid #e2e8f0; padding-top:1rem; margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                        <span style="color:#0284c7; font-weight:600; font-size:0.85rem;">#MarYMicroplásticos #BasuraCero #Termodinámica #InnovaciónHídrica</span>
+                        <span style="font-size:0.85rem; color:#64748b;">Continúa en la Página 3 &rarr;</span>
                     </div>
                 </div>
             `,
             en: `
                 <div class="newsletter-page-slide">
-                    <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-microchip"></i> THE CYBORG MIND • PAGE 2 OF 3</span>
-                    <h2 class="newsletter-title" style="font-family:var(--font-heading); font-size:2rem; color:#111; margin-top:0.5rem; margin-bottom:0.75rem;">The Cyborg Mind: Perspective on Microplastics & Open AI</h2>
-                    
-                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200" style="width:100%; height:280px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
+                    <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-microchip"></i> CYBORG MIND • PAGE 2 OF 3</span>
+                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Thermodynamics, Wastewater & False Solutions #MarYMicroplastics</h1>
+                    <div class="newsletter-meta mb-3" style="font-size:0.88rem; color:#666; font-family:var(--font-ui);">
+                        <span><i class="fa-regular fa-calendar"></i> Issue #1 • Tech & Political Ecology</span>
+                    </div>
 
-                    <div style="background:#ffffff; border:1px solid #e2e8f0; border-top:3px solid var(--natgeo-yellow); padding:1.5rem; border-radius:4px; margin-bottom:1.5rem;">
-                        <h3 style="font-family:var(--font-heading); font-size:1.3rem; color:#111; margin-bottom:0.5rem;"><i class="fa-solid fa-brain-circuit text-cyan"></i> Technological Symbiosis for Ocean Health</h3>
-                        <p style="font-family:var(--font-editorial); font-size:0.98rem; color:#333; line-height:1.65; margin-bottom:1rem;">
-                            How can Artificial Intelligence make an invisible threat visible? Under <strong>The Cyborg Mind</strong>, technology is a sensory prosthesis for community emancipation.
-                        </p>
+                    <img src="assets/interview_water.jpg" style="width:100%; height:300px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
+                    <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
+                        Ale Parra (RADA) debunks waste-to-energy incineration under thermodynamic principles, while Patrick Aravena (Binario Tech) presents decentralized electrochemical wastewater recovery to capture microfibers before reaching coastal basins.
+                    </p>
+                    <div style="border-top:1px solid #e2e8f0; padding-top:1rem; margin-top:1.5rem;">
+                        <span style="color:#0284c7; font-weight:600; font-size:0.85rem;">#MarYMicroplastics #ZeroWaste #Thermodynamics #CleanTech</span>
                     </div>
                 </div>
             `
@@ -512,175 +561,66 @@ const newsletterPages = [
         content: {
             es: `
                 <div class="newsletter-page-slide">
-                    <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-users"></i> AUTORES DEL NÚMERO • PÁGINA 3 DE 3</span>
-                    <h2 class="newsletter-title" style="font-family:var(--font-heading); font-size:2rem; color:#111; margin-top:0.5rem; margin-bottom:1.25rem;">Equipo de Investigación & Autores de la Edición</h2>
-                    
-                    <div class="grid-3-cards mb-4">
-                        <!-- AUTOR 1: NICOLÁS ARRAÑO MORENO -->
-                        <div class="team-card" style="border-top:3px solid var(--natgeo-yellow);">
-                            <div style="height:220px; background-image:url('assets/nicolas_clean.jpg'); background-size:cover; background-position:center top; border-bottom:1px solid #e2e8f0;"></div>
-                            <div class="team-card-body" style="padding:1.2rem;">
-                                <h3 style="font-family:var(--font-heading); font-size:1.2rem; color:#111; margin-bottom:0.2rem;">Nicolás Arraño Moreno</h3>
-                                <span style="font-size:0.8rem; font-weight:800; color:var(--natgeo-yellow-dark); text-transform:uppercase;">Historiador & Investigador (USACH)</span>
-                                <p style="font-size:0.88rem; color:#444; margin-top:0.5rem; font-family:var(--font-editorial);">Licenciado en Historia (U. de Chile) y Magíster en Historia (USACH). Especialista en historia socioambiental y archivo de cuencas.</p>
-                            </div>
-                        </div>
+                    <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-users"></i> SOBERANÍA MARINA & EQUIPO • PÁGINA 3 DE 3</span>
+                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">El Océano como Soberanía: Tres Voces desde Chile #MarYMicroplásticos</h1>
+                    <div class="newsletter-meta mb-3" style="font-size:0.88rem; color:#666; font-family:var(--font-ui);">
+                        <span><i class="fa-regular fa-calendar"></i> Edición #1 • Directorio Científico & Llamado de Acción</span>
+                    </div>
 
-                        <!-- AUTOR 2: RIENZI FIGUEROA V. -->
-                        <div class="team-card" style="border-top:3px solid var(--natgeo-yellow);">
-                            <div style="height:220px; background-image:url('assets/rienzi_clean.jpg'); background-size:cover; background-position:center top; border-bottom:1px solid #e2e8f0;"></div>
-                            <div class="team-card-body" style="padding:1.2rem;">
-                                <h3 style="font-family:var(--font-heading); font-size:1.2rem; color:#111; margin-bottom:0.2rem;">Rienzi Figueroa V.</h3>
-                                <span style="font-size:0.8rem; font-weight:800; color:var(--natgeo-yellow-dark); text-transform:uppercase;">Periodista & Comunicador Científico</span>
-                                <p style="font-size:0.88rem; color:#444; margin-top:0.5rem; font-family:var(--font-editorial);">Periodista especializado en comunicación popular, divulgación científica y periodismo ambiental en el Sur de Chile.</p>
-                            </div>
-                        </div>
+                    <img src="assets/patagonia.jpg" style="width:100%; height:280px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
 
-                        <!-- AUTOR 3: DANIEL SANTANDER URRUTIA -->
-                        <div class="team-card" style="border-top:3px solid var(--natgeo-yellow);">
-                            <div style="height:220px; background-image:url('assets/daniel_clean.jpg'); background-size:cover; background-position:center top; border-bottom:1px solid #e2e8f0;"></div>
-                            <div class="team-card-body" style="padding:1.2rem;">
-                                <h3 style="font-family:var(--font-heading); font-size:1.2rem; color:#111; margin-bottom:0.2rem;">Daniel Santander Urrutia</h3>
-                                <span style="font-size:0.8rem; font-weight:800; color:var(--natgeo-yellow-dark); text-transform:uppercase;">Geofísico & Editor Geofísica Libre</span>
-                                <p style="font-size:0.88rem; color:#444; margin-top:0.5rem; font-family:var(--font-editorial);">Geofísico (U. de Chile) con posgrados en gestión ambiental (CAU Kiel / AMU Poznan). Editor de Geofísica Libre.</p>
-                            </div>
+                    <h3 style="font-family:var(--font-heading); font-size:1.35rem; color:#111; margin-bottom:0.75rem;">4. La Primera Tanda de Investigación Oceánica Nacional</h3>
+                    <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
+                        Chile alberga el laboratorio natural marino más extenso y extremo del hemisferio sur. En nuestro pipeline editorial de esta edición consolidamos los ejes de trabajo de tres líderes científicos clave:
+                    </p>
+
+                    <div style="display:grid; grid-template-columns:1fr; gap:0.85rem; margin:1.25rem 0;">
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-left:4px solid #06b6d4; padding:0.85rem 1rem;">
+                            <strong style="color:#0891b2; font-size:0.95rem;">• Dra. Camila Fernández (Directora COPAS Coastal):</strong>
+                            <p style="margin:0.2rem 0 0 0; font-size:0.88rem; color:#475569;">Gobernanza de zonas costeras, el mar como actor geopolítico y la traducción de la biogeoquímica marina a las decisiones de Estado.</p>
+                        </div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-left:4px solid #10b981; padding:0.85rem 1rem;">
+                            <strong style="color:#059669; font-size:0.95rem;">• Dr. Renato Quiñones (Director INCAR):</strong>
+                            <p style="margin:0.2rem 0 0 0; font-size:0.88rem; color:#475569;">Acuicultura sustentable y producción de alimentos sin destruir los fondos marinos; control de residuos plásticos de la pesca intensiva.</p>
+                        </div>
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-left:4px solid #3b82f6; padding:0.85rem 1rem;">
+                            <strong style="color:#2563eb; font-size:0.95rem;">• Dr. Osvaldo Ulloa (Director Instituto Milenio de Oceanografía - IMO):</strong>
+                            <p style="margin:0.2rem 0 0 0; font-size:0.88rem; color:#475569;">Exploración de la Fosa de Atacama a 8.000 metros; cómo lo invisible del mar profundo define la regulación del clima global.</p>
                         </div>
                     </div>
 
-                    <div style="background:#f4f4f0; border:2px solid #111; padding:1.75rem; border-radius:4px; text-align:center;">
-                        <h3 style="font-family:var(--font-heading); font-size:1.4rem; color:#111; margin-bottom:0.5rem;"><i class="fa-solid fa-file-pdf text-red"></i> Edición Consolidada Lista para Descargar</h3>
-                        <p style="font-size:0.95rem; color:#444; margin-bottom:1.25rem;">Puedes descargar la versión impresa completa de la Edición #1 en formato PDF para lectura off-line o impresión comunitaria.</p>
-                        <button class="btn-primary-natgeo" onclick="downloadNewsletterPDF()" style="margin:0 auto; padding:0.9rem 2rem;">
-                            <i class="fa-solid fa-download"></i> Descargar Edición #1 Completa (PDF)
+                    <!-- CAJA DE DESCARGA Y DEBATE -->
+                    <div style="background:linear-gradient(135deg, rgba(15,23,42,0.95), rgba(6,78,59,0.8)); border:1px solid var(--natgeo-yellow); border-radius:6px; padding:1.5rem; text-align:center; color:#fff; margin:1.5rem 0;">
+                        <i class="fa-solid fa-water text-yellow" style="font-size:2rem; margin-bottom:0.5rem; display:block;"></i>
+                        <h4 style="font-family:var(--font-heading); font-size:1.25rem; margin-bottom:0.4rem; color:#fff;">Súmate a la Red de Monitoreo Comunitario</h4>
+                        <p style="color:#cbd5e1; font-size:0.9rem; max-width:550px; margin:0 auto 1rem auto; line-height:1.5;">
+                            Descarga la guía metodológica de muestreo libre de polímeros, comparte tus registros costeros y participa en el debate abierto de este número.
+                        </p>
+                        <button class="btn-primary-natgeo" onclick="downloadNewsletterPDF()" style="border-radius:30px; padding:0.75rem 1.75rem;">
+                            <i class="fa-solid fa-file-pdf"></i> Descargar Edición #1 Completa (PDF)
                         </button>
+                    </div>
+
+                    <div style="border-top:1px solid #e2e8f0; padding-top:1rem; margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                        <span style="color:#0284c7; font-weight:700; font-size:0.85rem;">#MarYMicroplásticos #COPASCoastal #INCAR #IMO #FosaDeAtacama #CienciaYTerritorio</span>
+                        <span style="font-size:0.82rem; color:#64748b;">Fin de la Edición #1</span>
                     </div>
                 </div>
             `,
             en: `
                 <div class="newsletter-page-slide">
-                    <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-users"></i> AUTHORS & RESEARCH TEAM • PAGE 3 OF 3</span>
-                    <h2 class="newsletter-title" style="font-family:var(--font-heading); font-size:2rem; color:#111; margin-top:0.5rem; margin-bottom:1.25rem;">Research Team & Issue Authors</h2>
-                    
-                    <div class="grid-3-cards mb-4">
-                        <div class="team-card" style="border-top:3px solid var(--natgeo-yellow);">
-                            <div style="height:220px; background-image:url('assets/nicolas_clean.jpg'); background-size:cover; background-position:center top; border-bottom:1px solid #e2e8f0;"></div>
-                            <div class="team-card-body" style="padding:1.2rem;">
-                                <h3 style="font-family:var(--font-heading); font-size:1.2rem; color:#111;">Nicolás Arraño Moreno</h3>
-                                <span style="font-size:0.8rem; font-weight:800; color:var(--natgeo-yellow-dark);">Historian & Researcher (USACH)</span>
-                            </div>
-                        </div>
-                        <div class="team-card" style="border-top:3px solid var(--natgeo-yellow);">
-                            <div style="height:220px; background-image:url('assets/rienzi_clean.jpg'); background-size:cover; background-position:center top; border-bottom:1px solid #e2e8f0;"></div>
-                            <div class="team-card-body" style="padding:1.2rem;">
-                                <h3 style="font-family:var(--font-heading); font-size:1.2rem; color:#111;">Rienzi Figueroa V.</h3>
-                                <span style="font-size:0.8rem; font-weight:800; color:var(--natgeo-yellow-dark);">Journalist & Science Communicator</span>
-                            </div>
-                        </div>
-                        <div class="team-card" style="border-top:3px solid var(--natgeo-yellow);">
-                            <div style="height:220px; background-image:url('assets/daniel_clean.jpg'); background-size:cover; background-position:center top; border-bottom:1px solid #e2e8f0;"></div>
-                            <div class="team-card-body" style="padding:1.2rem;">
-                                <h3 style="font-family:var(--font-heading); font-size:1.2rem; color:#111;">Daniel Santander Urrutia</h3>
-                                <span style="font-size:0.8rem; font-weight:800; color:var(--natgeo-yellow-dark);">Geophysicist & Editor</span>
-                            </div>
-                        </div>
+                    <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-users"></i> MARINE SOVEREIGNTY • PAGE 3 OF 3</span>
+                    <h1 class="newsletter-title" style="font-family:var(--font-heading); font-size:2.2rem; color:#111; margin-top:0.5rem; margin-bottom:0.5rem;">Marine Sovereignty: Chilean Ocean Pioneers #MarYMicroplastics</h1>
+                    <div class="newsletter-meta mb-3" style="font-size:0.88rem; color:#666; font-family:var(--font-ui);">
+                        <span><i class="fa-regular fa-calendar"></i> Issue #1 • Scientific Directory & Action Call</span>
                     </div>
 
-                    <div style="background:#f4f4f0; border:2px solid #111; padding:1.75rem; border-radius:4px; text-align:center;">
-                        <button class="btn-primary-natgeo" onclick="downloadNewsletterPDF()" style="margin:0 auto; padding:0.9rem 2rem;">
-                            <i class="fa-solid fa-download"></i> Download Issue #1 (PDF)
-                        </button>
-        <ul style="font-size:0.95rem; color:#222; line-height:1.7; padding-left:1.2rem; font-family:var(--font-ui);">
-            <li style="margin-bottom:0.5rem;"><strong>Satellite Tracking with Computer Vision:</strong> Open Weights models trained with optical spectrometry to map microplastic dispersion plumes.</li>
-            <li style="margin-bottom:0.5rem;"><strong>Integrated Underwater Bioacoustics:</strong> Open-hardware hydrophones measuring behavioral changes in cetaceans exposed to micro-pollutants.</li>
-            <li style="margin-bottom:0.5rem;"><strong>Open Science & Common Repository:</strong> We ratify our commitment to Open Weights AI models for restoring scientific knowledge as a common good of humanity.</li>
-        </ul>
-    </div>
-</div>
-            `
-        }
-    },
-    {
-        pageNumber: 3,
-        content: {
-            es: `
-                <div class="newsletter-page-slide">
-                    <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-users"></i> AUTORES DEL NÚMERO • PÁGINA 3 DE 3</span>
-                    <h2 class="newsletter-title" style="font-family:var(--font-heading); font-size:2rem; color:#111; margin-top:0.5rem; margin-bottom:1.25rem;">Equipo de Investigación & Autores de la Edición</h2>
-                    
-                    <div class="grid-3-cards mb-4">
-                        <!-- AUTOR 1: NICOLÁS ARRAÑO MORENO -->
-                        <div class="team-card" style="border-top:3px solid var(--natgeo-yellow);">
-                            <div style="height:220px; background-image:url('assets/nicolas.jpg'); background-size:cover; background-position:center; border-bottom:1px solid #e2e8f0;"></div>
-                            <div class="team-card-body" style="padding:1.2rem;">
-                                <h3 style="font-family:var(--font-heading); font-size:1.2rem; color:#111; margin-bottom:0.2rem;">Nicolás Arraño Moreno</h3>
-                                <span style="font-size:0.8rem; font-weight:800; color:var(--natgeo-yellow-dark); text-transform:uppercase;">Historiador & Investigador (USACH)</span>
-                                <p style="font-size:0.88rem; color:#444; margin-top:0.5rem; font-family:var(--font-editorial);">Licenciado en Historia (U. de Chile) y Magíster en Historia (USACH). Especialista en historia socioambiental y archivo de cuencas.</p>
-                            </div>
-                        </div>
-
-                        <!-- AUTOR 2: RIENZI FIGUEROA V. -->
-                        <div class="team-card" style="border-top:3px solid var(--natgeo-yellow);">
-                            <div style="height:220px; background-image:url('assets/rienzi_clean.jpg'); background-size:cover; background-position:center; border-bottom:1px solid #e2e8f0;"></div>
-                            <div class="team-card-body" style="padding:1.2rem;">
-                                <h3 style="font-family:var(--font-heading); font-size:1.2rem; color:#111; margin-bottom:0.2rem;">Rienzi Figueroa V.</h3>
-                                <span style="font-size:0.8rem; font-weight:800; color:var(--natgeo-yellow-dark); text-transform:uppercase;">Periodista & Comunicador Científico</span>
-                                <p style="font-size:0.88rem; color:#444; margin-top:0.5rem; font-family:var(--font-editorial);">Periodista especializado en comunicación popular, divulgación científica y periodismo ambiental en el Sur de Chile.</p>
-                            </div>
-                        </div>
-
-                        <!-- AUTOR 3: DANIEL SANTANDER URRUTIA -->
-                        <div class="team-card" style="border-top:3px solid var(--natgeo-yellow);">
-                            <div style="height:220px; background-image:url('assets/daniel.jpg'); background-size:cover; background-position:center; border-bottom:1px solid #e2e8f0;"></div>
-                            <div class="team-card-body" style="padding:1.2rem;">
-                                <h3 style="font-family:var(--font-heading); font-size:1.2rem; color:#111; margin-bottom:0.2rem;">Daniel Santander Urrutia</h3>
-                                <span style="font-size:0.8rem; font-weight:800; color:var(--natgeo-yellow-dark); text-transform:uppercase;">Geofísico & Editor Geofísica Libre</span>
-                                <p style="font-size:0.88rem; color:#444; margin-top:0.5rem; font-family:var(--font-editorial);">Geofísico (U. de Chile) con posgrados en gestión ambiental (CAU Kiel / AMU Poznan). Editor de Geofísica Libre.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div style="background:#f4f4f0; border:2px solid #111; padding:1.75rem; border-radius:4px; text-align:center;">
-                        <h3 style="font-family:var(--font-heading); font-size:1.4rem; color:#111; margin-bottom:0.5rem;"><i class="fa-solid fa-file-pdf text-red"></i> Edición Consolidada Lista para Descargar</h3>
-                        <p style="font-size:0.95rem; color:#444; margin-bottom:1.25rem;">Puedes descargar la versión impresa completa de la Edición #1 en formato PDF para lectura off-line o impresión comunitaria.</p>
-                        <button class="btn-primary-natgeo" onclick="downloadNewsletterPDF()" style="margin:0 auto; padding:0.9rem 2rem;">
-                            <i class="fa-solid fa-download"></i> Descargar Edición #1 Completa (PDF)
-                        </button>
-                    </div>
-                </div>
-            `,
-            en: `
-                <div class="newsletter-page-slide">
-                    <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-users"></i> AUTHORS & RESEARCH TEAM • PAGE 3 OF 3</span>
-                    <h2 class="newsletter-title" style="font-family:var(--font-heading); font-size:2rem; color:#111; margin-top:0.5rem; margin-bottom:1.25rem;">Research Team & Issue Authors</h2>
-                    
-                    <div class="grid-3-cards mb-4">
-                        <div class="team-card" style="border-top:3px solid var(--natgeo-yellow);">
-                            <div style="height:220px; background-image:url('assets/nicolas.jpg'); background-size:cover; background-position:center; border-bottom:1px solid #e2e8f0;"></div>
-                            <div class="team-card-body" style="padding:1.2rem;">
-                                <h3 style="font-family:var(--font-heading); font-size:1.2rem; color:#111;">Nicolás Arraño Moreno</h3>
-                                <span style="font-size:0.8rem; font-weight:800; color:var(--natgeo-yellow-dark);">Historian & Researcher (USACH)</span>
-                            </div>
-                        </div>
-                        <div class="team-card" style="border-top:3px solid var(--natgeo-yellow);">
-                            <div style="height:220px; background-image:url('assets/rienzi_clean.jpg'); background-size:cover; background-position:center; border-bottom:1px solid #e2e8f0;"></div>
-                            <div class="team-card-body" style="padding:1.2rem;">
-                                <h3 style="font-family:var(--font-heading); font-size:1.2rem; color:#111;">Rienzi Figueroa V.</h3>
-                                <span style="font-size:0.8rem; font-weight:800; color:var(--natgeo-yellow-dark);">Journalist & Science Communicator</span>
-                            </div>
-                        </div>
-                        <div class="team-card" style="border-top:3px solid var(--natgeo-yellow);">
-                            <div style="height:220px; background-image:url('assets/daniel.jpg'); background-size:cover; background-position:center; border-bottom:1px solid #e2e8f0;"></div>
-                            <div class="team-card-body" style="padding:1.2rem;">
-                                <h3 style="font-family:var(--font-heading); font-size:1.2rem; color:#111;">Daniel Santander Urrutia</h3>
-                                <span style="font-size:0.8rem; font-weight:800; color:var(--natgeo-yellow-dark);">Geophysicist & Editor</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div style="background:#f4f4f0; border:2px solid #111; padding:1.75rem; border-radius:4px; text-align:center;">
-                        <button class="btn-primary-natgeo" onclick="downloadNewsletterPDF()" style="margin:0 auto; padding:0.9rem 2rem;">
-                            <i class="fa-solid fa-download"></i> Download Issue #1 (PDF)
-                        </button>
+                    <img src="assets/patagonia.jpg" style="width:100%; height:280px; object-fit:cover; border-radius:4px; margin-bottom:1.25rem; border:1px solid #111;">
+                    <p style="font-family:var(--font-editorial); font-size:1.02rem; color:#333; line-height:1.7;">
+                        Featuring Dr. Camila Fernández (COPAS Coastal), Dr. Renato Quiñones (INCAR), and Dr. Osvaldo Ulloa (Millennium Institute of Oceanography - IMO) on abyssal exploration and marine governance in Chile.
+                    </p>
+                    <div style="border-top:1px solid #e2e8f0; padding-top:1rem; margin-top:1.5rem;">
+                        <span style="color:#0284c7; font-weight:700; font-size:0.85rem;">#MarYMicroplastics #MarineSovereignty #AtacamaTrench #OpenScience</span>
                     </div>
                 </div>
             `
@@ -1046,105 +986,213 @@ const resources = [
 
 const initialBlogPosts = [
     {
-        id: 'blog-1',
-        category: 'territorios',
-        categoryName: { es: 'ECOLOGÍA & VENTISQUEROS', en: 'ECOLOGY & GLACIERS' },
+        id: 'art-microplasticos-geomar',
+        slug: 'microplasticos-geomar-stefan-dittmar',
+        category: 'oceanos',
+        categoryName: { es: '#MarYMicroplásticos • GEOMAR PLASTRAC', en: '#MarYMicroplastics • GEOMAR PLASTRAC' },
         tagClass: 'yellow-tag',
         title: { 
-            es: 'Glaciares de la Patagonia: Medición Comunitaria y Soberanía Hídrica en los Ríos del Sur', 
-            en: 'Patagonian Glaciers: Community Hydrology & Water Sovereignty in Southern Rivers' 
+            es: 'Invasores Invisibles: El Viaje de los Micro y Nanoplásticos en el Océano Profundo #MarYMicroplásticos', 
+            en: 'Invisible Invaders: The Journey of Micro and Nanoplastics in the Deep Ocean #MarYMicroplastics' 
         },
-        author: 'Daniel Santander Urrutia',
-        authorAvatar: 'assets/daniel_clean.jpg',
-        date: '28 Ago 2026',
-        readTime: '12 min lectura',
-        img: 'assets/patagonia_expedition.jpg',
+        author: 'Stefan Dittmar & Equipo Ciencia i Territorio',
+        authorAvatar: 'assets/nicolas_clean.jpg',
+        date: '20 Nov 2026',
+        readTime: '10 min lectura',
+        img: 'assets/interview_ocean.jpg',
+        quote: 'Wherever you look in the environment, you find microplastics. The real challenge is developing sampling and enrichment methods that allow us to collect and quantify nanoplastics under 1 micrometer before they cross cellular barriers.',
         excerpt: { 
-            es: 'Expedición fotográfica y geofísica en los fiordos y campos de hielo patagónicos. Monitoreo de retroceso glaciar con sensores abiertos y diálogo de saberes.', 
-            en: 'Photographic & geophysical expedition in Patagonian ice fields. Monitoring glacial retreat with open hardware sensors and popular knowledge.' 
+            es: 'Stefan Dittmar (Centro GEOMAR Helmholtz de Investigación Oceánica Kiel, proyecto PLASTRAC) analiza los métodos de muestreo fraccionado, el transporte vertical hacia el fondo marino y por qué el cambio climático amplifica la persistencia de polímeros sintéticos.', 
+            en: 'Stefan Dittmar (GEOMAR Helmholtz Centre for Ocean Research Kiel, PLASTRAC project) analyzes fractionated sampling methods, vertical transport into the seabed, and why climate change amplifies synthetic polymer persistence.' 
         },
         content: { 
-            es: '<p class="lead-text">En el corazón de la Patagonia austral, el derretimiento de los campos de hielo representa uno de los indicadores más drásticos de la crisis climática global.</p><p>A través de la instalación de redes de monitoreo participativo, las comunidades locales y geofísicos independientes documentan la tasa de fusión y su impacto en los caudales de agua dulce.</p>', 
-            en: '<p class="lead-text">In Southern Patagonia, ice field melting represents one of the most drastic indicators of global climate change.</p>' 
+            es: `<p class="lead-text">La presencia de partículas plásticas en los ecosistemas marinos ha superado con creces la imagen de las islas de basura superficiales. Hoy la ciencia oceánica de frontera enfrenta una amenaza mucho más insidiosa: la fragmentación de polímeros en microplásticos (&lt;5 mm) y nanoplásticos (&lt;1 μm), capaces de viajar miles de kilómetros y descender hacia las fosas oceánicas más profundas del planeta.</p>
+            
+            <div class="natgeo-quote" style="background:#f8fafc; border-left:4px solid var(--natgeo-yellow); padding:1.2rem; margin:1.5rem 0;">
+                <strong style="color:#0f172a; display:block; margin-bottom:0.4rem;">Diálogo con Stefan Dittmar (GEOMAR Helmholtz, Kiel):</strong>
+                <em>"En la comunidad científica somos muy conscientes de la complejidad. Los microplásticos están prácticamente en todas partes. El problema técnico fundamental hoy es el muestreo: para partículas grandes necesitas filtrar volúmenes inmensos de agua; para partículas nanométricas, el desafío es retenerlas sin destruirlas ni contaminar la muestra con el propio instrumental plástico de laboratorio."</em>
+            </div>
+
+            <h3 style="font-family:var(--font-heading); margin-top:1.8rem;">Muestreo Fraccionado: El Proyecto PLASTRAC</h3>
+            <p>Dentro del proyecto PLASTRAC en GEOMAR, el foco central está puesto en la metodología de toma de muestras. Trabajar con fracciones de distinto tamaño es indispensable porque la física del transporte marino opera a escalas dispares: las partículas mayores de 1 milímetro flotan o son consumidas por macrofauna; las partículas submicrométricas interactúan con la microbiota marina, adsorben metales pesados y son transportadas mediante agregados orgánicos ('nieve marina') hacia el lecho abisal.</p>
+
+            <div style="background:rgba(14,165,233,0.08); border:1px solid #0ea5e9; border-radius:8px; padding:1.2rem; margin:1.5rem 0;">
+                <h4 style="color:#0284c7; margin-bottom:0.5rem;"><i class="fa-solid fa-microscope"></i> Cajas de Conceptos Clave #MarYMicroplásticos</h4>
+                <ul style="margin:0; padding-left:1.2rem; line-height:1.7; color:#334155;">
+                    <li><strong>Microplásticos (1 μm – 5 mm):</strong> Procedentes de fibras sintéticas textiles, desgaste de neumáticos y degradación de envases primarios.</li>
+                    <li><strong>Nanoplásticos (&lt; 1 μm):</strong> Invisibles al microscopio óptico convencional, con capacidad de permear membranas biológicas y acumularse en tejidos orgánicos.</li>
+                    <li><strong>Efecto Vector:</strong> Su gran área superficial por unidad de masa convierte a los nanoplásticos en esponjas químicas que concentran hidrocarburos y pesticidas marinos.</li>
+                </ul>
+            </div>
+
+            <p>Para Dittmar, existe además una correlación directa con la crisis climática: el calentamiento de las columnas de agua altera la estratificación oceánica y la velocidad de decantación. Sin normativas internacionales que obliguen a la reducción drástica de la producción de plásticos vírgenes, las tecnologías de limpieza superficial resultan meros paliativos cosméticos frente a un volumen que se acumula en las profundidades por siglos.</p>
+            
+            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Hashtags temáticos: 
+                <span style="color:#0284c7;">#MarYMicroplásticos #PLASTRAC #GEOMAR #Nanoplásticos #OcéanoPacífico #CienciaYTerritorio #CienciaAbierta</span>
+            </p>`, 
+            en: `<p class="lead-text">Plastic pollution in marine ecosystems has evolved far beyond surface garbage patches. Today, cutting-edge ocean science confronts a much more insidious threat: the fragmentation of polymers into microplastics (&lt;5 mm) and nanoplastics (&lt;1 μm), capable of traversing thousands of nautical miles and descending into the deepest ocean trenches on Earth.</p>
+            <div class="natgeo-quote" style="background:#f8fafc; border-left:4px solid var(--natgeo-yellow); padding:1.2rem; margin:1.5rem 0;">
+                <strong style="color:#0f172a; display:block; margin-bottom:0.4rem;">Dialogue with Stefan Dittmar (GEOMAR Helmholtz, Kiel):</strong>
+                <em>"Wherever you look in the environment, you find microplastics. The critical challenge is sampling: detecting large particles requires filtering immense volumes of water; for nanoplastics, retention and contamination prevention during collection is the true barrier."</em>
+            </div>
+            <p>Within the PLASTRAC project at GEOMAR, our efforts center on fractionated sampling across vertical water columns to understand deep-sea sedimentation and toxicological vectors in food webs.</p>
+            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Topic hashtags: 
+                <span style="color:#0284c7;">#MarYMicroplastics #PLASTRAC #GEOMAR #Nanoplastics #PacificOcean #OpenScience</span>
+            </p>` 
         }
     },
     {
-        id: 'blog-2',
-        category: 'astronomia',
-        categoryName: { es: 'ESPACIO & PATRIMONIO', en: 'SPACE & HERITAGE' },
+        id: 'art-agua-aravena',
+        slug: 'saneamiento-descentralizado-patrick-aravena',
+        category: 'territorios',
+        categoryName: { es: '#MarYMicroplásticos • TECNOLOGÍA & AGUA', en: '#MarYMicroplastics • TECH & WATER' },
+        tagClass: 'blue-tag',
+        title: { 
+            es: 'Romper el Paradigma de 1950: Saneamiento Descentralizado y Rescate de Aguas Residuales #MarYMicroplásticos', 
+            en: 'Breaking the 1950s Paradigm: Decentralized Sanitation and Wastewater Recovery #MarYMicroplastics' 
+        },
+        author: 'Patrick Aravena P. & Daniel Santander',
+        authorAvatar: 'assets/daniel_clean.jpg',
+        date: '18 Nov 2026',
+        readTime: '12 min lectura',
+        img: 'assets/interview_water.jpg',
+        quote: 'Seguimos intentando resolver los desafíos del siglo XXI con la mentalidad de ingeniería de 1950: megaplantas centralizadas que solo sirven si atienden a cientos de miles. El futuro es descentralizado, modular y de impacto territorial inmediato.',
+        excerpt: { 
+            es: 'Patrick Aravena (Binario Tech, Embajador BID-Femsa) explica cómo la electrocoagulación y el ozono reducen el tratamiento de descargas de 10 horas a minutos, evitando que contaminantes y microplásticos alcancen ríos y cuencas costeras.', 
+            en: 'Patrick Aravena (Binario Tech, IDB-Femsa Ambassador) explains how electrocoagulation and ozone reduce wastewater treatment from 10 hours to minutes, preventing pollutants from reaching coastal basins.' 
+        },
+        content: { 
+            es: `<p class="lead-text">La escasez hídrica en Chile no es solo un fenómeno de sequía meteorológica; es el resultado de un modelo de infraestructura obsoleto. Durante décadas, el saneamiento ha descansado en megaobras civiles centralizadas con enormes lagunas de estabilización bioquímica que tardan un promedio de 10 horas en tratar un metro cúbico de agua, dejando a las zonas periurbanas y rurales desamparadas y permitiendo que miles de toneladas de efluentes sin tratar lleguen a estuarios y costas.</p>
+
+            <div class="natgeo-quote" style="background:#f8fafc; border-left:4px solid #0ea5e9; padding:1.2rem; margin:1.5rem 0;">
+                <strong style="color:#0f172a; display:block; margin-bottom:0.4rem;">Patrick Aravena (Binario Tech / Embajador Premios BID-Femsa):</strong>
+                <em>"En Binario Tech desarrollamos Reiniger para transformar una planta de tratamiento desde una 'obra de construcción perpetua' a un 'producto tecnológico plug-and-play'. Mediante electrocoagulación integrada y oxidación avanzada con ozono, desarmamos los contaminantes a nivel molecular y los aglomeramos eléctricamente en minutos. Lo que antes demandaba piscinas de hectáreas enteras, hoy ocurre en una celda compacta."</em>
+            </div>
+
+            <h3 style="font-family:var(--font-heading); margin-top:1.8rem;">La Conexión con los Océanos y Microfibras</h3>
+            <p>Gran parte de los microplásticos y microfibras sintéticas que contaminan el mar provienen de descargas de aguas servidas no tratadas o deficientemente filtradas por plantas convencionales. Al acelerar y compactar el proceso electroquímico, la floculación eléctrica permite atrapar micropartículas y fibras textiles que los decantadores de gravedad dejan escapar hacia los ríos y el mar.</p>
+
+            <div style="background:rgba(16,185,129,0.08); border:1px solid #10b981; border-radius:8px; padding:1.2rem; margin:1.5rem 0;">
+                <h4 style="color:#059669; margin-bottom:0.5rem;"><i class="fa-solid fa-handshake-angle"></i> Compra Pública de Innovación (CPI) y Soberanía</h4>
+                <p style="margin:0; color:#334155; line-height:1.6;">Hoy los fondos de ciencia en Chile evalúan a los investigadores por la cantidad de papers publicados en revistas extranjeras. La evolución ineludible es medir el éxito por <strong>'Problemas Resueltos en el Territorio'</strong>. El Estado chileno debe convertirse en el primer comprador de tecnologías limpias locales a través de la Compra Pública de Innovación, resolviendo la emergencia hídrica comunal sin depender de corporaciones foráneas.</p>
+            </div>
+
+            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Hashtags temáticos: 
+                <span style="color:#0284c7;">#MarYMicroplásticos #AguasResiduales #InnovaciónHídrica #SaneamientoDescentralizado #BinarioTech #CienciaYTerritorio</span>
+            </p>`, 
+            en: `<p class="lead-text">Water scarcity in Chile is intimately tied to outdated sanitation paradigms. Conventional treatment plants require 10 hours of biological retention and massive civil engineering, leaving rural basins vulnerable and discharging microplastics and untreated runoffs directly into coastal rivers.</p>
+            <p>Patrick Aravena and Binario Tech created Reiniger: a plug-and-play electrochemical system combining electrocoagulation and ozone, reducing retention times to minutes while capturing microfibers and industrial pollutants before they enter the marine ecosystem.</p>
+            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Topic hashtags: 
+                <span style="color:#0284c7;">#MarYMicroplastics #Wastewater #DecentralizedSanitation #CleanTech #TerritorialImpact</span>
+            </p>` 
+        }
+    },
+    {
+        id: 'art-residuos-parra',
+        slug: 'termodinamica-incineracion-ale-parra',
+        category: 'comunidad',
+        categoryName: { es: '#MarYMicroplásticos • JUSTICIA AMBIENTAL', en: '#MarYMicroplastics • ENVIRONMENTAL JUSTICE' },
+        tagClass: 'purple-tag',
+        title: { 
+            es: 'Termodinámica contra la Incineración: Por Qué Quemar Basura Viola la Física y Destruye el Mar #MarYMicroplásticos', 
+            en: 'Thermodynamics Against Incineration: Why Burning Waste Violates Physics and Destroys the Sea #MarYMicroplastics' 
+        },
+        author: 'Ale Parra & La Mente del Cíborg',
+        authorAvatar: 'assets/rienzi_clean.jpg',
+        date: '15 Nov 2026',
+        readTime: '11 min lectura',
+        img: 'assets/ciborg_spectrogram.jpg',
+        quote: 'La primera ley de la termodinámica es ley natural irrefutable: la materia no se destruye, solo se transforma. Quemar plástico en una planta incineradora genera cenizas volantes y nanorresiduos que caen en las cuencas y envenenan el océano.',
+        excerpt: { 
+            es: 'Ale Parra (Red de Acción por los Derechos Ambientales - RADA) desmonta el mito industrial de la valorización energética de residuos plásticos, analizando el racismo ambiental y las leyes físicas que condenan la incineración.', 
+            en: 'Ale Parra (RADA) exposes the industrial myth of waste-to-energy plastic incineration, discussing environmental racism and the thermodynamic laws that doom incineration models.' 
+        },
+        content: { 
+            es: `<p class="lead-text">En el discurso corporativo contemporáneo, la incineración de basura y el llamado 'reciclaje químico' se presentan con frecuencia como fórmulas milagrosas de economía circular. Sin embargo, confrontadas con las leyes más elementales de la física, estas propuestas revelan su verdadera naturaleza: mecanismos para acelerar la extracción de hidrocarburos trasladando la contaminación sólida hacia la atmósfera y los ecosistemas hídricos.</p>
+
+            <div class="natgeo-quote" style="background:#f8fafc; border-left:4px solid #8b5cf6; padding:1.2rem; margin:1.5rem 0;">
+                <strong style="color:#0f172a; display:block; margin-bottom:0.4rem;">Diálogo con Ale Parra (RADA / La Mente del Cíborg):</strong>
+                <em>"La primera ley de la termodinámica nos enseña que nada se crea ni desaparece en el universo; todo se transforma. Cuando incineras un kilo de plástico o basura, no lo haces desaparecer: lo conviertes en gases de efecto invernadero, furanos, dioxinas y cenizas cargadas de metales pesados. Los filtros magnéticos capturan parte de las partículas, pero generan un residuo altamente tóxico que termina en vertederos de zonas de sacrificio, filtrándose inexorablemente a las napas y al mar."</em>
+            </div>
+
+            <h3 style="font-family:var(--font-heading); margin-top:1.8rem;">Zonas de Sacrificio y Racismo Ambiental</h3>
+            <p>Parra expone cómo la localización geográfica de estas infraestructuras replica patrones históricos de racismo ambiental: documentos desclasificados en California y casos en América Latina demuestran que las plantas de combustión y desecho se instalan deliberadamente en comunidades con menor capital político y vulnerabilidad socioeconómica.</p>
+
+            <p>Asimismo, los bioplásticos y plásticos 'compostables' suelen operar como distractores: requieren condiciones industriales de temperatura y presión para degradarse que no existen en el océano, comportándose en el agua salada exactamente como un polímero derivado del petróleo que fragmenta en micropartículas tróficas.</p>
+
+            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Hashtags temáticos: 
+                <span style="color:#0284c7;">#MarYMicroplásticos #BasuraCero #Termodinámica #RADA #JusticiaAmbiental #LaMenteDelCíborg #EconomíaCircular</span>
+            </p>`, 
+            en: `<p class="lead-text">Incineration and chemical recycling are often promoted as green magic bullets. Yet under the first law of thermodynamics, matter is never destroyed: burning plastic merely disperses toxic dioxins, furans and heavy-metal fly ashes into the atmosphere and coastal watersheds.</p>
+            <p>Environmental activist Ale Parra (RADA) explains the physical principles, debunking industrial false solutions like pseudo-compostable bioplastics and shedding light on environmental racism in sacrificed territories.</p>
+            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Topic hashtags: 
+                <span style="color:#0284c7;">#MarYMicroplastics #ZeroWaste #Thermodynamics #EnvironmentalJustice #CyborgMind</span>
+            </p>` 
+        }
+    },
+    {
+        id: 'art-oceanos-chile',
+        slug: 'soberania-marina-oceanos-chile',
+        category: 'oceanos',
+        categoryName: { es: '#MarYMicroplásticos • SOBERANÍA MARINA', en: '#MarYMicroplastics • MARINE SOVEREIGNTY' },
         tagClass: 'cyan-tag',
         title: { 
-            es: 'Cielos de Atacama: Astronomía Popular y Protección del Patrimonio Nocturno Ancestral', 
-            en: 'Atacama Skies: Popular Astronomy & Protection of Ancestral Night Skies' 
+            es: 'El Océano como Termómetro del Clima y Soberanía Científica desde Chile #MarYMicroplásticos', 
+            en: 'The Ocean as a Climate Thermometer and Scientific Sovereignty from Chile #MarYMicroplastics' 
         },
-        author: 'Nicolás Arraño Moreno',
-        authorAvatar: 'assets/nicolas_clean.jpg',
-        date: '26 Ago 2026',
+        author: 'Equipo Editorial Ciencia i Territorio',
+        authorAvatar: 'assets/daniel_clean.jpg',
+        date: '12 Nov 2026',
         readTime: '9 min lectura',
-        img: 'assets/atacama_sky.jpg',
-        excerpt: { 
-            es: 'Una mirada histórica y sociocultura a la conservación de los cielos más limpios del planeta ante la expansión de la contaminación lumínica industrial.', 
-            en: 'Historical and socio-cultural investigation on preserving the cleanest skies on Earth against industrial light pollution.' 
-        },
-        content: { 
-            es: '<p class="lead-text">El desierto de Atacama no es solo un laboratorio para los telescopios más avanzados del mundo; es el mapa estelar ancestral de los pueblos del norte.</p>', 
-            en: '<p class="lead-text">The Atacama Desert is not only a laboratory for top telescopes; it is the ancestral star map of northern communities.</p>' 
-        }
-    },
-    {
-        id: 'blog-3',
-        category: 'ecosistemas',
-        categoryName: { es: 'BIODIVERSIDAD & CUENCAS', en: 'BIODIVERSITY & BASINS' },
-        tagClass: 'green-tag',
-        title: { 
-            es: 'El Bosque Templado Valdiviano: Ecología de Ríos y Resiliencia en las Cuencas del Sur', 
-            en: 'Valdivian Rainforest: River Ecology & Basin Resilience in Southern Forests' 
-        },
-        author: 'Rienzi Figueroa V.',
-        authorAvatar: 'assets/rienzi_clean.jpg',
-        date: '24 Ago 2026',
-        readTime: '8 min lectura',
-        img: 'assets/valdivian_forest.jpg',
-        excerpt: { 
-            es: 'Investigación periodística en la selva valdiviana sobre la interacción entre cuencas de agua prístinas, bosques milenarios de alerce y comunidades locales.', 
-            en: 'Journalistic investigation in the Valdivian rainforest on the interplay between pristine river basins, ancient trees, and local communities.' 
-        },
-        content: { 
-            es: '<p class="lead-text">Los bosques lluviosos del Sur de Chile custodian una de las reservas de biodiversidad marina y terrestre más singulares del planeta.</p>', 
-            en: '<p class="lead-text">Rainforests in Southern Chile safeguard unique marine and terrestrial biodiversity reserves.</p>' 
-        }
-    },
-    {
-        id: 'blog-4',
-        category: 'oceanos',
-        categoryName: { es: 'OCEANOGRAFÍA & OCÉANOS', en: 'OCEANOGRAPHY & OCEANS' },
-        tagClass: 'yellow-tag',
-        title: { 
-            es: 'Microplásticos en el Océano Pacífico: El Viaje Invisible de las Microfibras Sintéticas', 
-            en: 'Microplastics in the Pacific Ocean: The Invisible Journey of Synthetic Microfibers' 
-        },
-        author: 'Dra. Sofía Alarcón',
-        authorAvatar: 'assets/ocean.jpg',
-        date: '20 Ago 2026',
-        readTime: '15 min lectura',
         img: 'assets/ocean.jpg',
+        quote: 'Lo que no vemos del océano también define nuestro futuro. Chile tiene más de 4.000 kilómetros de costa y la Fosa de Atacama: es nuestra responsabilidad generar ciencia soberana que proteja los ecosistemas marinos. — Osvaldo Ulloa (IMO)',
         excerpt: { 
-            es: 'Reportaje científico sobre cómo micropartículas plásticas invisibles son ingeridas por el zooplancton en el Pacífico Sur, alterando las cadenas tróficas marinas.', 
-            en: 'Scientific report on invisible plastic microparticles ingested by zooplankton in the South Pacific, altering marine food chains.' 
+            es: 'Primera tanda de investigación: Camila Fernández (COPAS Coastal), Renato Quiñones (INCAR) y Osvaldo Ulloa (IMO/UdeC). Clima, acuicultura sustentable y exploración abisal para proteger el Pacífico sur.', 
+            en: 'First research round: Camila Fernández (COPAS Coastal), Renato Quiñones (INCAR) and Osvaldo Ulloa (IMO/UdeC). Climate, sustainable aquaculture and abyssal exploration to safeguard the South Pacific.' 
         },
         content: { 
-            es: '<p class="lead-text">Los microplásticos han ingresado a las redes tróficas marinas desde la superficie hasta las fosas abisales.</p>', 
-            en: '<p class="lead-text">Microplastics have entered marine food webs from the surface down to abyssal trenches.</p>' 
+            es: `<p class="lead-text">Chile no es solo una faja estrecha de tierra; es ante todo un territorio marítimo con una de las zonas económicas exclusivas más extensas del planeta. Desde los fiordos patagónicos hasta las profundidades abisales de la Fosa de Atacama, el Pacífico sur representa el termómetro más sensible de la crisis climática y el sumidero final de contaminantes sintéticos.</p>
+
+            <h3 style="font-family:var(--font-heading); margin-top:1.5rem;">Tres Voces Clave para la Soberanía Oceánica</h3>
+            <div style="display:grid; grid-template-columns:1fr; gap:1.2rem; margin:1.5rem 0;">
+                <div style="background:#f8fafc; border-left:4px solid #06b6d4; padding:1rem;">
+                    <strong style="color:#0891b2;">1. Dra. Camila Fernández (Directora COPAS Coastal):</strong>
+                    <p style="margin:0.4rem 0 0 0; color:#334155; font-size:0.95rem;">El mar como actor geopolítico y regulador biogeoquímico. Cómo traducir la ciencia dura de las zonas costeras a políticas públicas y tratados climáticos vinculantes.</p>
+                </div>
+                <div style="background:#f8fafc; border-left:4px solid #10b981; padding:1rem;">
+                    <strong style="color:#059669;">2. Dr. Renato Quiñones (Director INCAR):</strong>
+                    <p style="margin:0.4rem 0 0 0; color:#334155; font-size:0.95rem;">¿Cómo producir desde el mar sin destruirlo? Las tensiones estructurales entre industria acuícola intensiva, microplásticos derivados de aparejos de pesca y preservación de ecosistemas bentónicos.</p>
+                </div>
+                <div style="background:#f8fafc; border-left:4px solid #3b82f6; padding:1rem;">
+                    <strong style="color:#2563eb;">3. Dr. Osvaldo Ulloa (Director Instituto Milenio de Oceanografía - IMO):</strong>
+                    <p style="margin:0.4rem 0 0 0; color:#334155; font-size:0.95rem;">Exploración a 8.000 metros en la Fosa de Atacama. Ciencia chilena de frontera y por qué lo invisible del océano profundo determina el equilibrio de la biósfera.</p>
+                </div>
+            </div>
+
+            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Hashtags temáticos: 
+                <span style="color:#0284c7;">#MarYMicroplásticos #COPASCoastal #INCAR #IMO #FosaDeAtacama #SoberaníaCientífica #ChileMarítimo</span>
+            </p>`, 
+            en: `<p class="lead-text">Chile is fundamentally a maritime territory. From Patagonian fjords to the abyssal depth of the Atacama Trench, the South Pacific serves as the global climate thermometer and ultimate sink for human pollutants.</p>
+            <p>Our first research series features three pioneers of Chilean oceanography: Dr. Camila Fernández (COPAS Coastal), Dr. Renato Quiñones (INCAR), and Dr. Osvaldo Ulloa (Millennium Institute of Oceanography - IMO), setting the roadmap for marine governance and autonomous scientific exploration.</p>
+            <p style="font-weight:600; color:#0f172a; margin-top:1.5rem;">Topic hashtags: 
+                <span style="color:#0284c7;">#MarYMicroplastics #COPASCoastal #INCAR #IMO #AtacamaTrench #MarineSovereignty</span>
+            </p>` 
         }
     }
 ];
 
 // Sincronización de artículos con LocalStorage para el Panel de Administrador
+const CIT_POSTS_VERSION = 'v3_slugs_mar_microplasticos';
+const currentSavedVersion = localStorage.getItem('cit_posts_version');
 let storedBlogPosts = localStorage.getItem('cit_blog_posts');
-let blogPosts = storedBlogPosts ? JSON.parse(storedBlogPosts) : initialBlogPosts;
-if (!storedBlogPosts) {
+
+if (currentSavedVersion !== CIT_POSTS_VERSION || !storedBlogPosts) {
     localStorage.setItem('cit_blog_posts', JSON.stringify(initialBlogPosts));
+    localStorage.setItem('cit_posts_version', CIT_POSTS_VERSION);
+    storedBlogPosts = JSON.stringify(initialBlogPosts);
 }
+
+let blogPosts = storedBlogPosts ? JSON.parse(storedBlogPosts) : initialBlogPosts;
 window.blogPosts = blogPosts;
 
 window.addEventListener('cit:contentUpdated', function(e) {
@@ -1260,8 +1308,11 @@ function renderAllViews() {
 }
 window.renderAllViews = renderAllViews;
 
-function switchTab(tabId) {
+function switchTab(tabId, updateHash = true) {
     window.state.currentTab = tabId;
+    if (updateHash) {
+        try { history.replaceState(null, '', '#' + tabId); } catch(e) { window.location.hash = tabId; }
+    }
 
     document.querySelectorAll('.nav-link').forEach(btn => {
         if (btn.dataset.tab === tabId) {
@@ -1902,10 +1953,14 @@ function renderBlogPostsGrid(category) {
 }
 window.renderBlogPostsGrid = renderBlogPostsGrid;
 
-function openArticleModal(postId) {
-    const post = blogPosts.find(p => p.id === postId);
+function openArticleModal(postId, updateHash = true) {
+    const post = blogPosts.find(p => p.id === postId || p.slug === postId);
     if (!post) return;
     const l = window.state.lang;
+    if (updateHash) {
+        const slug = post.slug || post.id;
+        try { history.replaceState(null, '', '#articulo/' + slug); } catch(e) { window.location.hash = 'articulo/' + slug; }
+    }
 
     const modal = document.getElementById('articleModal');
     const modalBody = document.getElementById('articleModalBody');
@@ -2012,7 +2067,15 @@ function openArticleModal(postId) {
     renderCommentBoxComponent('articleCommentBox_' + post.id, 'article-' + post.id);
 }
 window.openArticleModal = openArticleModal;
-window.closeArticleModal = function() { document.getElementById('articleModal').classList.remove('active'); };
+window.closeArticleModal = function() {
+    const modal = document.getElementById('articleModal');
+    if (modal) modal.classList.remove('active');
+    try {
+        history.replaceState(null, '', '#' + (window.state.currentTab || 'blog'));
+    } catch(e) {
+        window.location.hash = window.state.currentTab || 'blog';
+    }
+};
 
 function renderNewsletterCommentBox() { renderCommentBoxComponent('newsletterCommentBox', 'newsletter-1'); }
 window.renderNewsletterCommentBox = renderNewsletterCommentBox;
@@ -2593,6 +2656,48 @@ window.openSearchModal = openSearchModal;
 window.closeSearchModal = closeSearchModal;
 window.handleGlobalSearch = function() {};
 
+
+// --- ENRUTADOR UNIVERSAL DE SLUGS & DEEP-LINKING ---
+function handleSlugRoute() {
+    let hash = window.location.hash.trim();
+    if (!hash || hash === '#') return;
+
+    const cleanHash = hash.replace(/^#\/?/, '');
+
+    // 1. Ruta de Artículo / Reportaje (ej. #articulo/slug o #articulo/id)
+    if (cleanHash.startsWith('articulo/')) {
+        const targetSlug = cleanHash.replace('articulo/', '').trim();
+        openArticleBySlug(targetSlug);
+        return;
+    }
+
+    // 2. Coincidencia directa con slug o id de artículo
+    const matchedPost = blogPosts.find(p => p.id === cleanHash || p.slug === cleanHash);
+    if (matchedPost) {
+        switchTab('blog', false);
+        openArticleModal(matchedPost.id, false);
+        return;
+    }
+
+    // 3. Coincidencia con pestañas principales
+    const validTabs = ['inicio', 'blog', 'entrevistas', 'ciborg', 'biblioteca', 'newsletter', 'somos', 'servicios', 'cursos', 'comunidad'];
+    if (validTabs.includes(cleanHash)) {
+        switchTab(cleanHash, false);
+        return;
+    }
+}
+
+function openArticleBySlug(slugOrId) {
+    const post = blogPosts.find(p => p.slug === slugOrId || p.id === slugOrId);
+    if (post) {
+        switchTab('blog', false);
+        openArticleModal(post.id, false);
+    }
+}
+window.openArticleBySlug = openArticleBySlug;
+window.handleSlugRoute = handleSlugRoute;
+window.addEventListener('hashchange', handleSlugRoute);
+
 // --- INICIALIZACIÓN AL CARGAR EL DOM ---
 document.addEventListener('DOMContentLoaded', () => {
     const headerGlobe = document.getElementById('headerLogoGlobe');
@@ -2616,4 +2721,5 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     updateUserUI();
+    handleSlugRoute();
 });
