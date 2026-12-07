@@ -826,6 +826,18 @@ body {
     max-width: 780px;
 }
 
+.section-header-banner.dark-banner .page-header-title,
+.dark-banner .page-header-title {
+    color: #ffffff !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.section-header-banner.dark-banner .page-header-desc,
+.dark-banner .page-header-desc {
+    color: #e2e8f0 !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
 /* FOOTER SOBRIO IMPRENTA */
 footer {
     background: #111111;
