@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CIENCIA i TERRITORIO - JAVASCRIPT APP LOGIC (BILINGUAL ES / EN)
+   TERRITORIOS i DESARROLLO - JAVASCRIPT APP LOGIC (BILINGUAL ES / EN)
    ========================================================================== */
 
 // --- ESTADO GLOBAL DE LA APLICACIÓN ---
@@ -136,7 +136,7 @@ const teamMembers = [
         },
         works: [
             { title: 'Perfil Verificado en LinkedIn', link: 'https://www.linkedin.com/in/rienzi-figueroa-b8b728140/', date: 'LinkedIn' },
-            { title: 'El Bosque Templado Valdiviano: Ecología de Ríos y Resiliencia', link: '#blog-3', date: 'Reportaje Ciencia i Territorio' }
+            { title: 'El Bosque Templado Valdiviano: Ecología de Ríos y Resiliencia', link: '#blog-3', date: 'Reportaje Territorios i Desarrollo' }
         ]
     },
     {
@@ -154,7 +154,7 @@ const teamMembers = [
             es: `
                 <h3 style="font-family:var(--font-heading); color:#0f172a; margin-bottom:0.75rem;"><i class="fa-solid fa-landmark text-yellow"></i> Investigación Histórica y Archivo Socioambiental</h3>
                 <p style="margin-bottom:1rem; font-size:1.02rem; line-height:1.7;"><strong>Nicolás Arraño Moreno</strong> es Licenciado en Historia por la Universidad de Chile y Magíster en Historia por la Universidad de Santiago de Chile (USACH). Investigador del Centro de Estudios Migratorios (CEM-USACH).</p>
-                <p style="margin-bottom:1rem; font-size:1.02rem; line-height:1.7;">Especializado en historia socioambiental, archivos comunitarios e historia social en Chile. Aporta a <em>Ciencia i Territorio</em> una visión histórica y documental indispensable para comprender el desarrollo de los conflictos territoriales y la conservación patrimonial.</p>
+                <p style="margin-bottom:1rem; font-size:1.02rem; line-height:1.7;">Especializado en historia socioambiental, archivos comunitarios e historia social en Chile. Aporta a <em>Territorios i Desarrollo</em> una visión histórica y documental indispensable para comprender el desarrollo de los conflictos territoriales y la conservación patrimonial.</p>
             `,
             en: `
                 <h3 style="font-family:var(--font-heading); color:#0f172a; margin-bottom:0.75rem;"><i class="fa-solid fa-landmark text-yellow"></i> Historical Research & Environmental Archives</h3>
@@ -163,7 +163,7 @@ const teamMembers = [
         },
         works: [
             { title: 'Perfil Verificado en LinkedIn', link: 'https://www.linkedin.com/in/nicolas-arra%C3%B1o-moreno-334266210/', date: 'LinkedIn' },
-            { title: 'Cielos de Atacama: Astronomía Popular y Patrimonio Nocturno', link: '#blog-2', date: 'Investigación Ciencia i Territorio' }
+            { title: 'Cielos de Atacama: Astronomía Popular y Patrimonio Nocturno', link: '#blog-2', date: 'Investigación Territorios i Desarrollo' }
         ]
     },
     {
@@ -373,7 +373,7 @@ const ciborgArticles = [
             es: 'IA Abierta para la Justicia Ambiental: Cómo los Modelos Open Weights Desbloquean la Ciencia Encerrada',
             en: 'Open AI for Environmental Justice: How Open Weights Unlock Paywalled Science'
         },
-        author: 'Equipo Ciencia i Territorio',
+        author: 'Equipo Territorios i Desarrollo',
         date: '27 Ago 2026',
         readTime: '10 min',
         img: 'assets/ciborg_open_ai.jpg',
@@ -868,7 +868,7 @@ const resources = [
         category: 'documental',
         type: 'DOCUMENTAL 4K',
         title: 'Glaciares de la Patagonia: Testigos del Tiempo Austral',
-        author: 'Expedición Ciencia i Territorio & CONAF',
+        author: 'Expedición Territorios i Desarrollo & CONAF',
         duration: '42 min',
         year: '2026',
         videoUrl: 'https://www.youtube.com/embed/ScMzIvxBSi4', // Embed format
@@ -916,7 +916,7 @@ const resources = [
         category: 'documental',
         type: 'EXPEDICIÓN MARINA',
         title: 'Abismo de Atacama: Muestreo a 8.000 Metros de Profundidad',
-        author: 'Instituto Milenio de Oceanografía & Ciencia i Territorio',
+        author: 'Instituto Milenio de Oceanografía & Territorios i Desarrollo',
         duration: '28 min',
         year: '2025',
         videoUrl: 'https://www.youtube.com/embed/kJQP7kiw5Fk',
@@ -950,7 +950,7 @@ const resources = [
         category: 'paper',
         type: 'PAPER OPEN ACCESS',
         title: 'Cuantificación de Microplásticos en Sedimentos Costeros de la Corriente de Humboldt',
-        author: 'Equipo Científico UNESCO & Ciencia i Territorio',
+        author: 'Equipo Científico UNESCO & Territorios i Desarrollo',
         institution: 'Marine Pollution Bulletin',
         year: '2026',
         doi: '10.1016/j.marpolbul.2026.114820',
@@ -1049,7 +1049,7 @@ const resources = [
         category: 'libro',
         type: 'MANUAL TÉCNICO ABIERTO',
         title: 'Geofísica de la Tierra Sólida: Procesos Dinámicos y Métodos de Campo',
-        author: 'Colectivo Editorial Ciencia i Territorio',
+        author: 'Colectivo Editorial Territorios i Desarrollo',
         institution: 'Manual Abierto CC-BY-NC',
         year: '2025',
         img: 'assets/ciborg_open_ai.jpg',
@@ -1334,7 +1334,7 @@ const initialBlogPosts = [
             es: 'El misterio de los nanoplásticos en el mar profundo: Stefan Dittmar y el proyecto PLASTRAC', 
             en: 'The Mystery of Deep-Sea Nanoplastics: Stefan Dittmar and the PLASTRAC Project' 
         },
-        author: 'Stefan Dittmar & Equipo Ciencia i Territorio',
+        author: 'Stefan Dittmar & Equipo Territorios i Desarrollo',
         authorAvatar: 'assets/nicolas_clean.jpg',
         date: '20 Nov 2026',
         readTime: '10 min lectura',
@@ -1804,7 +1804,7 @@ const initialBlogPosts = [
             es: 'Defender el territorio frente a la incineración: Ale Parra y la lucha contra el negocio de la basura', 
             en: 'Defending the Territory Against Incineration: Ale Parra and the Struggle Against the Waste Business' 
         },
-        author: 'Ale Parra & Equipo Ciencia i Territorio',
+        author: 'Ale Parra & Equipo Territorios i Desarrollo',
         authorAvatar: 'assets/rienzi_clean.jpg',
         date: '15 Nov 2026',
         readTime: '11 min lectura',
@@ -2951,12 +2951,12 @@ function toggleMembershipBilling(cycle) {
 window.toggleMembershipBilling = toggleMembershipBilling;
 
 function joinMembership(tierName) {
-    const email = prompt(`¡Gracias por apoyar a Ciencia i Territorio!\nPor favor ingresa tu correo electrónico para sumarte a la membresía "${tierName}":`);
+    const email = prompt(`¡Gracias por apoyar a Territorios i Desarrollo!\nPor favor ingresa tu correo electrónico para sumarte a la membresía "${tierName}":`);
     if (email && email.includes('@')) {
         let subs = JSON.parse(localStorage.getItem('cit_subscribers')) || [];
         subs.push({ email, tier: tierName, date: new Date().toISOString() });
         localStorage.setItem('cit_subscribers', JSON.stringify(subs));
-        alert(`¡Bienvenido a la red de Ciencia i Territorio!\nHemos registrado tu aporte para "${tierName}". Recibirás un correo de confirmación con las credenciales de acceso a la red.`);
+        alert(`¡Bienvenido a la red de Territorios i Desarrollo!\nHemos registrado tu aporte para "${tierName}". Recibirás un correo de confirmación con las credenciales de acceso a la red.`);
     }
 }
 window.joinMembership = joinMembership;
@@ -2966,7 +2966,7 @@ function handleServiceRequest(e) {
     const name = document.getElementById('serviceReqName').value;
     const email = document.getElementById('serviceReqEmail').value;
     const type = document.getElementById('serviceReqType').value;
-    alert(`¡Gracias ${name}!\nHemos recibido tu solicitud para "${type}".\nEl equipo editorial y técnico de Ciencia i Territorio se comunicará a ${email} en menos de 24 horas con una propuesta personalizada.`);
+    alert(`¡Gracias ${name}!\nHemos recibido tu solicitud para "${type}".\nEl equipo editorial y técnico de Territorios i Desarrollo se comunicará a ${email} en menos de 24 horas con una propuesta personalizada.`);
     e.target.reset();
 }
 window.handleServiceRequest = handleServiceRequest;
