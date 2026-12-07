@@ -49,7 +49,7 @@ const uiTranslations = {
         btnHeroCiborg: 'Explorar "La Mente del Cíborg"',
         freireQuote: '"La educación no cambia al mundo: cambia a las personas que van a cambiar el mundo. La ciencia debe ser un diálogo popular de saberes."',
         elbakyanQuote: '"El conocimiento científico es un bien común acumulado por la especie humana. No debe existir propiedad ni barreras comerciales sobre él."',
-        homeTeamTitle: 'El Equipo Detrás de Ciencia i Desarrollo',
+        homeTeamTitle: 'El Equipo Detrás de Territorios i Desarrollo',
         homeBlogTitle: 'Investigación & Reportajes Territoriales',
         homeVideoTitle: 'Canal de Contenido Audiovisual',
         blogHeaderTitle: 'Blog: Territorio y Saber',
@@ -62,7 +62,7 @@ const uiTranslations = {
         libraryHeaderDesc: 'Acceso libre y sin restricciones a guías técnicas, libros de pedagogía crítica, papers académicos e informes ambientales.',
         newsletterHeaderTitle: 'El Eco del Territorio — Newsletter Mensual',
         newsletterHeaderDesc: 'Edición interactiva desglosada en páginas deslizables que sintetiza los contenidos de microplásticos, entrevistas y soberanía del conocimiento.',
-        somosHeaderTitle: 'Proyecto Ciencia i Desarrollo',
+        somosHeaderTitle: 'Proyecto Territorios i Desarrollo',
         somosHeaderDesc: 'Espacio interdisciplinario de pensamiento, incubación cooperativa y divulgación basada en evidencia para el desarrollo de los territorios.',
         servicesHeaderTitle: 'Servicios Profesionales, Planes & Alianzas',
         servicesHeaderDesc: 'Ciencia aplicada independiente, peritajes socioambientales, asesoría editorial y plataformas de divulgación. Tarifas transparentes con aranceles solidarios y fondo pro-bono.',
@@ -88,7 +88,7 @@ const uiTranslations = {
         btnHeroCiborg: 'Explore "The Cyborg Mind"',
         freireQuote: '"Education does not change the world: it changes the people who are going to change the world. Science must be a popular dialogue of knowledges."',
         elbakyanQuote: '"Scientific knowledge is a common good accumulated by the human species. There should be no private property or commercial barriers over it."',
-        homeTeamTitle: 'The Team Behind Ciencia i Desarrollo',
+        homeTeamTitle: 'The Team Behind Territorios i Desarrollo',
         homeBlogTitle: 'Research & Territorial Reporting',
         homeVideoTitle: 'Audiovisual Content Channel',
         blogHeaderTitle: 'Blog: Territory & Knowledge',
@@ -101,7 +101,7 @@ const uiTranslations = {
         libraryHeaderDesc: 'Free and unrestricted access to technical manuals, critical pedagogy books, academic papers, and environmental reports.',
         newsletterHeaderTitle: 'The Echo of the Territory — Monthly Newsletter',
         newsletterHeaderDesc: 'Interactive multi-page issue summarizing microplastics, interviews, and knowledge sovereignty.',
-        somosHeaderTitle: 'Ciencia i Desarrollo Project',
+        somosHeaderTitle: 'Territorios i Desarrollo Project',
         somosHeaderDesc: 'An interdisciplinary space for applied research, cooperative incubation, and evidence-based outreach for territorial development.',
         servicesHeaderTitle: 'Professional Services & Territorial Expertises',
         servicesHeaderDesc: 'Independent applied science, rigorous socio-environmental expertises, and open hardware serving communities and local unions.',
@@ -190,7 +190,7 @@ const teamMembers = [
         },
         works: [
             { title: 'Perfil Verificado en LinkedIn', link: 'https://www.linkedin.com/in/santanderurrutia/', date: 'LinkedIn' },
-            { title: 'Glaciares de la Patagonia: Medición Comunitaria y Soberanía Hídrica', link: '#blog-1', date: 'Expedición Ciencia i Desarrollo' }
+            { title: 'Glaciares de la Patagonia: Medición Comunitaria y Soberanía Hídrica', link: '#blog-1', date: 'Expedición Territorios i Desarrollo' }
         ]
     },
     {
@@ -202,12 +202,12 @@ const teamMembers = [
         linkedin: '',
         img: '',
         shortBio: {
-            es: 'Encargado de diseño gráfico, identidad visual y piezas editoriales para Ciencia i Desarrollo.',
-            en: 'Graphic design, visual identity, and editorial layout for Ciencia i Desarrollo.'
+            es: 'Encargado de diseño gráfico, identidad visual y piezas editoriales para Territorios i Desarrollo.',
+            en: 'Graphic design, visual identity, and editorial layout for Territorios i Desarrollo.'
         },
         fullBio: {
-            es: `<p>Responsable de la línea visual, diagramación editorial y piezas gráficas para la Comisión de Divulgación de <em>Ciencia i Desarrollo</em>.</p>`,
-            en: `<p>Responsible for visual identity and editorial design within the Outreach Commission of <em>Ciencia i Desarrollo</em>.</p>`
+            es: `<p>Responsable de la línea visual, diagramación editorial y piezas gráficas para la Comisión de Divulgación de <em>Territorios i Desarrollo</em>.</p>`,
+            en: `<p>Responsible for visual identity and editorial design within the Outreach Commission of <em>Territorios i Desarrollo</em>.</p>`
         },
         works: []
     },
