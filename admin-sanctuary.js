@@ -160,15 +160,15 @@
                 ciborg: { es: 'La Mente del Cíborg', en: 'The Cyborg Mind', icon: 'fa-microchip' },
                 biblioteca: { es: 'Biblioteca', en: 'Library', icon: 'fa-book-bookmark' },
                 newsletter: { es: 'Newsletter', en: 'Newsletter', icon: 'fa-paper-plane' },
-                somos: { es: 'Editorial', en: 'Editorial', icon: 'fa-feather-pointed' },
+                somos: { es: 'Proyecto', en: 'Project', icon: 'fa-diagram-project' },
                 servicios: { es: 'Servicios', en: 'Services', icon: 'fa-briefcase' },
                 cursos: { es: 'Cursos', en: 'Courses', icon: 'fa-graduation-cap' },
                 comunidad: { es: 'Comunidad', en: 'Community', icon: 'fa-comments' }
             };
         } else {
-            // Migración garantizada: Somos -> Editorial y Servicios y tarifas -> Servicios
-            if (labels.somos && labels.somos.es === 'Somos') {
-                labels.somos = { es: 'Editorial', en: 'Editorial', icon: 'fa-feather-pointed' };
+            // Migración garantizada: Somos / Editorial -> Proyecto y Servicios y tarifas -> Servicios
+            if (labels.somos && (labels.somos.es === 'Somos' || labels.somos.es === 'Editorial')) {
+                labels.somos = { es: 'Proyecto', en: 'Project', icon: 'fa-diagram-project' };
             }
             if (labels.servicios && labels.servicios.es.includes('tarifas')) {
                 labels.servicios = { es: 'Servicios', en: 'Services', icon: 'fa-briefcase' };
