@@ -31,25 +31,25 @@ window.state = {
 // --- DICCIONARIO DE TRADUCCIÓN COMPLETO (BILINGÜE ES / EN) ---
 const uiTranslations = {
     es: {
-        topBannerNotice: 'Acceso libre al conocimiento sin barreras ni paywalls. Inspirados en Paulo Freire & Alexandra Elbakyan.',
+        topBannerNotice: 'Pensamiento, acción y divulgación en tecnología, desarrollo y territorios. Evidencia abierta para la toma de decisiones.',
         navInicio: 'Inicio',
         navBlog: 'Blog',
         navEntrevistas: 'Entrevistas',
         navCiborg: 'La Mente del Cíborg',
         navBiblioteca: 'Biblioteca',
         navNewsletter: 'Newsletter',
-        navSomos: 'Editorial',
+        navSomos: 'Proyecto',
         navServicios: 'Servicios',
         navCursos: 'Cursos',
         navComunidad: 'Comunidad',
-        heroBadge: 'HISTORIA DE PORTADA • CIENCIA & TERRITORIOS',
-        heroTitle: 'Conocimiento Libre para la Emancipación de los Territorios',
-        heroSubtitle: 'Investigación científica rigurosa, ecología política y comunicación popular al servicio de las comunidades. Transformamos la información técnica en decisiones transformadoras para la humanidad.',
-        btnHeroTeam: 'Conocer al Equipo Editorial',
+        heroBadge: 'PENSAMIENTO • ACCIÓN • DIVULGACIÓN',
+        heroTitle: 'Tecnología, Desarrollo y Territorios con la Ciencia como Medio',
+        heroSubtitle: 'Un espacio interdisciplinario de centro de pensamiento, incubadora de proyectos cooperativos y divulgación basada en evidencia abierta para fortalecer la toma de decisiones junto a comunidades, municipios, universidades y empresas.',
+        btnHeroTeam: 'Ver Proyecto y Comisiones',
         btnHeroCiborg: 'Explorar "La Mente del Cíborg"',
         freireQuote: '"La educación no cambia al mundo: cambia a las personas que van a cambiar el mundo. La ciencia debe ser un diálogo popular de saberes."',
         elbakyanQuote: '"El conocimiento científico es un bien común acumulado por la especie humana. No debe existir propiedad ni barreras comerciales sobre él."',
-        homeTeamTitle: 'El Equipo Editorial Detrás de Ciencia i Territorio',
+        homeTeamTitle: 'El Equipo Detrás de Ciencia i Desarrollo',
         homeBlogTitle: 'Investigación & Reportajes Territoriales',
         homeVideoTitle: 'Canal de Contenido Audiovisual',
         blogHeaderTitle: 'Blog: Territorio y Saber',
@@ -62,33 +62,33 @@ const uiTranslations = {
         libraryHeaderDesc: 'Acceso libre y sin restricciones a guías técnicas, libros de pedagogía crítica, papers académicos e informes ambientales.',
         newsletterHeaderTitle: 'El Eco del Territorio — Newsletter Mensual',
         newsletterHeaderDesc: 'Edición interactiva desglosada en páginas deslizables que sintetiza los contenidos de microplásticos, entrevistas y soberanía del conocimiento.',
-        somosHeaderTitle: 'Editorial Ciencia i Territorio',
-        somosHeaderDesc: 'Un equipo interdisciplinario de comunicadores, historiadores y geofísicos dedicados a la investigación abierta, la justicia ambiental y la popularización del saber.',
+        somosHeaderTitle: 'Proyecto Ciencia i Desarrollo',
+        somosHeaderDesc: 'Espacio interdisciplinario de pensamiento, incubación cooperativa y divulgación basada en evidencia para el desarrollo de los territorios.',
         servicesHeaderTitle: 'Servicios Profesionales, Planes & Alianzas',
         servicesHeaderDesc: 'Ciencia aplicada independiente, peritajes socioambientales, asesoría editorial y plataformas de divulgación. Tarifas transparentes con aranceles solidarios y fondo pro-bono.',
         coursesHeaderTitle: 'Cursos Libres, Especializaciones & Webinars',
         coursesHeaderDesc: 'Formación científica crítica para la emancipación de los territorios: programas 100% gratuitos, especializaciones avanzadas con arancel solidario y webinars abiertos en vivo.'
     },
     en: {
-        topBannerNotice: 'Free access to knowledge without paywalls. Inspired by Paulo Freire & Alexandra Elbakyan.',
+        topBannerNotice: 'Thought, action, and outreach in technology, development, and territories. Open evidence for decision-making.',
         navInicio: 'Home',
         navBlog: 'Blog',
         navEntrevistas: 'Interviews',
         navCiborg: 'The Cyborg Mind',
         navBiblioteca: 'Library',
         navNewsletter: 'Newsletter',
-        navSomos: 'Editorial',
+        navSomos: 'Project',
         navServicios: 'Services',
         navCursos: 'Courses',
         navComunidad: 'Community',
-        heroBadge: 'COVER STORY • SCIENCE & TERRITORIES',
-        heroTitle: 'Free Knowledge for Territorial Emancipation',
-        heroSubtitle: 'Rigorous scientific research, political ecology, and popular communication serving local communities. We turn technical data into transformative decisions for humanity.',
-        btnHeroTeam: 'Meet the Editorial Team',
+        heroBadge: 'THOUGHT • ACTION • OUTREACH',
+        heroTitle: 'Technology, Development, and Territories with Science as a Means',
+        heroSubtitle: 'An interdisciplinary space combining a think tank, cooperative project incubator, and open-evidence outreach to support communities, municipalities, universities, and enterprises.',
+        btnHeroTeam: 'View Project & Commissions',
         btnHeroCiborg: 'Explore "The Cyborg Mind"',
         freireQuote: '"Education does not change the world: it changes the people who are going to change the world. Science must be a popular dialogue of knowledges."',
         elbakyanQuote: '"Scientific knowledge is a common good accumulated by the human species. There should be no private property or commercial barriers over it."',
-        homeTeamTitle: 'The Editorial Team Behind Ciencia i Territorio',
+        homeTeamTitle: 'The Team Behind Ciencia i Desarrollo',
         homeBlogTitle: 'Research & Territorial Reporting',
         homeVideoTitle: 'Audiovisual Content Channel',
         blogHeaderTitle: 'Blog: Territory & Knowledge',
@@ -101,8 +101,8 @@ const uiTranslations = {
         libraryHeaderDesc: 'Free and unrestricted access to technical manuals, critical pedagogy books, academic papers, and environmental reports.',
         newsletterHeaderTitle: 'The Echo of the Territory — Monthly Newsletter',
         newsletterHeaderDesc: 'Interactive multi-page issue summarizing microplastics, interviews, and knowledge sovereignty.',
-        somosHeaderTitle: 'We Are Ciencia i Territorio',
-        somosHeaderDesc: 'An interdisciplinary team of journalists, historians, and geophysicists dedicated to open science and environmental justice.',
+        somosHeaderTitle: 'Ciencia i Desarrollo Project',
+        somosHeaderDesc: 'An interdisciplinary space for applied research, cooperative incubation, and evidence-based outreach for territorial development.',
         servicesHeaderTitle: 'Professional Services & Territorial Expertises',
         servicesHeaderDesc: 'Independent applied science, rigorous socio-environmental expertises, and open hardware serving communities and local unions.',
         coursesHeaderTitle: 'Open Courses & Technical Specializations',
@@ -190,8 +190,98 @@ const teamMembers = [
         },
         works: [
             { title: 'Perfil Verificado en LinkedIn', link: 'https://www.linkedin.com/in/santanderurrutia/', date: 'LinkedIn' },
-            { title: 'Glaciares de la Patagonia: Medición Comunitaria y Soberanía Hídrica', link: '#blog-1', date: 'Expedición Ciencia i Territorio' }
+            { title: 'Glaciares de la Patagonia: Medición Comunitaria y Soberanía Hídrica', link: '#blog-1', date: 'Expedición Ciencia i Desarrollo' }
         ]
+    },
+    {
+        id: 'team-4',
+        name: 'Maicol',
+        initials: 'MC',
+        role: { es: 'Diseño Visual & Identidad (Comisión Divulgación)', en: 'Visual Design & Identity (Outreach)' },
+        location: 'Chile',
+        linkedin: '',
+        img: '',
+        shortBio: {
+            es: 'Encargado de diseño gráfico, identidad visual y piezas editoriales para Ciencia i Desarrollo.',
+            en: 'Graphic design, visual identity, and editorial layout for Ciencia i Desarrollo.'
+        },
+        fullBio: {
+            es: `<p>Responsable de la línea visual, diagramación editorial y piezas gráficas para la Comisión de Divulgación de <em>Ciencia i Desarrollo</em>.</p>`,
+            en: `<p>Responsible for visual identity and editorial design within the Outreach Commission of <em>Ciencia i Desarrollo</em>.</p>`
+        },
+        works: []
+    },
+    {
+        id: 'team-5',
+        name: 'Benja',
+        initials: 'BJ',
+        role: { es: 'Ing. Info & Control de Gestión • Cooperativas (Pensamiento / Acción)', en: 'Mgmt Control Eng. • Cooperatives' },
+        location: 'Chile',
+        linkedin: '',
+        img: '',
+        shortBio: {
+            es: 'Ingeniero en Información y Control de Gestión, dirigente sindical municipal, activista ambiental y cooperativista.',
+            en: 'Information & Management Control Engineer, municipal union president, environmental activist, and cooperative member.'
+        },
+        fullBio: {
+            es: `<p>Aporta experiencia en control de gestión, organización sindical municipal, cooperativismo, activismo ambiental y disidencia sexual para el diseño de modelos organizacionales y métricas territoriales.</p>`,
+            en: `<p>Brings expertise in management control, municipal labor organization, cooperatives, and environmental activism.</p>`
+        },
+        works: []
+    },
+    {
+        id: 'team-6',
+        name: 'Silvana',
+        initials: 'SL',
+        role: { es: 'Psicóloga • Red Superación Modelo Forestal (Acción)', en: 'Psychologist • Post-Forestry Alternatives' },
+        location: 'Chile',
+        linkedin: '',
+        img: '',
+        shortBio: {
+            es: 'Psicóloga y fundadora de la Red por la Superación del Modelo Forestal; impulsa vías económicas para familias afectadas.',
+            en: 'Psychologist and founder of the Network to Overcome the Forestry Model; develops economic alternatives for affected families.'
+        },
+        fullBio: {
+            es: `<p>Psicóloga y fundadora de la Red por la Superación del Modelo Forestal, enfocada en articular alternativas económicas y productivas viables para familias y territorios impactados por el monocultivo forestal.</p>`,
+            en: `<p>Psychologist and founder of the Network to Overcome the Forestry Model, focused on economic alternatives for affected families.</p>`
+        },
+        works: []
+    },
+    {
+        id: 'team-7',
+        name: 'Cecilia',
+        initials: 'CC',
+        role: { es: 'Ingeniera en Construcción • Cooperativismo (Acción)', en: 'Construction Engineer • Cooperatives' },
+        location: 'Chile',
+        linkedin: '',
+        img: '',
+        shortBio: {
+            es: 'Ingeniera en construcción interesada en modelos cooperativos, infraestructura territorial y desarrollo local.',
+            en: 'Construction engineer focused on cooperative models, territorial infrastructure, and local development.'
+        },
+        fullBio: {
+            es: `<p>Ingeniera en construcción orientada al diseño de infraestructura sostenible y modelos de trabajo cooperativo para proyectos territoriales.</p>`,
+            en: `<p>Construction engineer focused on sustainable infrastructure and cooperative work models.</p>`
+        },
+        works: []
+    },
+    {
+        id: 'team-8',
+        name: 'Rafael',
+        initials: 'RF',
+        role: { es: 'Sociólogo • Gestión Municipal Renca (Pensamiento)', en: 'Sociologist • Municipal Governance' },
+        location: 'Renca, Santiago, Chile',
+        linkedin: '',
+        img: '',
+        shortBio: {
+            es: 'Sociólogo integrante del equipo de seguridad de la Municipalidad de Renca; análisis territorial e institucional.',
+            en: 'Sociologist in the Municipality of Renca security team; territorial and institutional analysis.'
+        },
+        fullBio: {
+            es: `<p>Sociólogo con experiencia en gestión pública local y seguridad territorial en la Municipalidad de Renca, aportando análisis institucional y social para la Comisión de Pensamiento.</p>`,
+            en: `<p>Sociologist with experience in local public management and territorial security in the Municipality of Renca.</p>`
+        },
+        works: []
     }
 ];
 
@@ -2331,15 +2421,19 @@ function closeVideoDocumentalModal() {
 window.closeVideoDocumentalModal = closeVideoDocumentalModal;
 
 
-function renderHomeTeamGrid() {
-    const container = document.getElementById('homeTeamGrid');
-    if (!container) return;
-    const l = window.state.lang;
+function renderTeamCard(member, l, isHome) {
+    const mediaHtml = member.img
+        ? `<img src="${member.img}" alt="${member.name}" class="team-avatar-img" loading="lazy">`
+        : `<div class="team-initials-placeholder">${member.initials || member.name.slice(0, 2).toUpperCase()}</div>`;
+    const footerLabel = isHome
+        ? (member.linkedin ? (l === 'es' ? 'Perfil LinkedIn & Trabajos' : 'LinkedIn Profile & Works') : (l === 'es' ? 'Ver ficha propuesta' : 'View proposed profile'))
+        : (l === 'es' ? 'Ver ficha & rol' : 'View profile & role');
+    const footerIcon = member.linkedin ? 'fa-brands fa-linkedin' : 'fa-solid fa-circle-info';
 
-    container.innerHTML = teamMembers.map(member => `
+    return `
         <div class="team-card" onclick="openTeamModal('${member.id}')">
             <div class="team-avatar-wrap">
-                <img src="${member.img}" alt="${member.name}" class="team-avatar-img" loading="lazy">
+                ${mediaHtml}
                 <div class="team-avatar-overlay">
                     <h3 class="team-name">${member.name}</h3>
                     <span class="team-role">${member.role[l]}</span>
@@ -2349,12 +2443,19 @@ function renderHomeTeamGrid() {
                 <span class="team-location"><i class="fa-solid fa-location-dot"></i> ${member.location}</span>
                 <p class="team-bio-short">${member.shortBio[l]}</p>
                 <div class="blog-card-footer mt-1">
-                    <span class="text-cyan"><i class="fa-brands fa-linkedin"></i> ${l === 'es' ? 'Perfil LinkedIn & Trabajos' : 'LinkedIn Profile & Works'}</span>
+                    <span class="text-cyan"><i class="${footerIcon}"></i> ${footerLabel}</span>
                     <i class="fa-solid fa-arrow-right text-yellow"></i>
                 </div>
             </div>
         </div>
-    `).join('');
+    `;
+}
+
+function renderHomeTeamGrid() {
+    const container = document.getElementById('homeTeamGrid');
+    if (!container) return;
+    const l = window.state.lang;
+    container.innerHTML = teamMembers.map(member => renderTeamCard(member, l, true)).join('');
 }
 window.renderHomeTeamGrid = renderHomeTeamGrid;
 
@@ -2362,26 +2463,7 @@ function renderTeamMembersGrid() {
     const container = document.getElementById('teamMembersGrid');
     if (!container) return;
     const l = window.state.lang;
-
-    container.innerHTML = teamMembers.map(member => `
-        <div class="team-card" onclick="openTeamModal('${member.id}')">
-            <div class="team-avatar-wrap">
-                <img src="${member.img}" alt="${member.name}" class="team-avatar-img" loading="lazy">
-                <div class="team-avatar-overlay">
-                    <h3 class="team-name">${member.name}</h3>
-                    <span class="team-role">${member.role[l]}</span>
-                </div>
-            </div>
-            <div class="team-card-body">
-                <span class="team-location"><i class="fa-solid fa-location-dot"></i> ${member.location}</span>
-                <p class="team-bio-short">${member.shortBio[l]}</p>
-                <div class="blog-card-footer mt-1">
-                    <span class="text-cyan"><i class="fa-solid fa-circle-info"></i> ${l === 'es' ? 'Más información & LinkedIn' : 'More info & LinkedIn'}</span>
-                    <i class="fa-solid fa-arrow-right text-yellow"></i>
-                </div>
-            </div>
-        </div>
-    `).join('');
+    container.innerHTML = teamMembers.map(member => renderTeamCard(member, l, false)).join('');
 }
 window.renderTeamMembersGrid = renderTeamMembersGrid;
 
@@ -2392,25 +2474,11 @@ function openTeamModal(memberId) {
 
     const modal = document.getElementById('teamModal');
     const modalBody = document.getElementById('teamModalBody');
-
-    modalBody.innerHTML = `
-        <div class="team-profile-modal-header">
-            <div class="team-modal-photo-wrap">
-                <img src="${member.img}" alt="${member.name}" class="team-modal-photo-img">
-            </div>
-            <div class="team-modal-info">
-                <span class="badge-tag yellow-tag" style="width:fit-content; margin-bottom:0.75rem;">${l === 'es' ? 'EQUIPO FUNDADOR' : 'FOUNDING TEAM'}</span>
-                <h1 style="font-family:var(--font-heading); font-size:2.2rem; color:#ffffff; margin-bottom:0.4rem; line-height:1.2;">${member.name}</h1>
-                <p style="font-size:1.05rem; color:var(--natgeo-yellow); font-weight:700; margin-bottom:0.6rem;">${member.role[l]}</p>
-                <p style="font-size:0.95rem; color:#38bdf8; font-weight:600;"><i class="fa-solid fa-location-dot"></i> ${member.location}</p>
-            </div>
-        </div>
-
-        <div class="newsletter-content-preview" style="font-family:var(--font-editorial); font-size:1.05rem; line-height:1.75; color:#334155;">
-            ${member.fullBio[l]}
-        </div>
-
-        <div class="mt-4">
+    const photoHtml = member.img
+        ? `<img src="${member.img}" alt="${member.name}" class="team-modal-photo-img">`
+        : `<div class="team-initials-placeholder" style="min-height:160px;">${member.initials || member.name.slice(0, 2).toUpperCase()}</div>`;
+    const worksHtml = (member.works && member.works.length > 0)
+        ? `<div class="mt-4">
             <h3 class="section-heading mb-2" style="font-size:1.35rem; color:#0f172a;"><i class="fa-brands fa-linkedin text-cyan"></i> ${l === 'es' ? 'Perfil Verificado & Trabajos Relevantes' : 'Verified Profile & Relevant Works'}</h3>
             <div class="work-links-list">
                 ${member.works.map(w => `
@@ -2423,7 +2491,27 @@ function openTeamModal(memberId) {
                     </a>
                 `).join('')}
             </div>
+        </div>`
+        : '';
+
+    modalBody.innerHTML = `
+        <div class="team-profile-modal-header">
+            <div class="team-modal-photo-wrap">
+                ${photoHtml}
+            </div>
+            <div class="team-modal-info">
+                <span class="badge-tag yellow-tag" style="width:fit-content; margin-bottom:0.75rem;">${l === 'es' ? 'PROPUESTA EQUIPO' : 'PROPOSED TEAM'}</span>
+                <h1 style="font-family:var(--font-heading); font-size:2.2rem; color:#ffffff; margin-bottom:0.4rem; line-height:1.2;">${member.name}</h1>
+                <p style="font-size:1.05rem; color:var(--natgeo-yellow); font-weight:700; margin-bottom:0.6rem;">${member.role[l]}</p>
+                <p style="font-size:0.95rem; color:#38bdf8; font-weight:600;"><i class="fa-solid fa-location-dot"></i> ${member.location}</p>
+            </div>
         </div>
+
+        <div class="newsletter-content-preview" style="font-family:var(--font-editorial); font-size:1.05rem; line-height:1.75; color:#334155;">
+            ${member.fullBio[l]}
+        </div>
+
+        ${worksHtml}
     `;
 
     modal.classList.add('active');

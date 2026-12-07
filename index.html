@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ciencia i Territorio | Soberanía y Popularización del Conocimiento</title>
-    <meta name="description" content="Plataforma de divulgación científica, justicia ambiental y comunicación popular inspirada en la ciencia al servicio de la humanidad y los territorios.">
+    <title>Ciencia i Desarrollo | Tecnología, Desarrollo y Territorios</title>
+    <meta name="description" content="Espacio de Pensamiento, Acción y Divulgación en tecnología, desarrollo y territorios, con la ciencia como medio.">
     
     <!-- Favicon del Navegador (Icono de Pestaña) -->
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -28,8 +28,8 @@
     <div class="top-banner">
         <div class="container top-banner-content">
             <div class="top-notice-text">
-                <i class="fa-solid fa-unlock-keyhole text-yellow"></i> <strong>Ciencia Abierta & Popular:</strong> 
-                <span data-i18n="topBannerNotice">Acceso libre al conocimiento sin barreras ni paywalls. Inspirados en Paulo Freire & Alexandra Elbakyan.</span>
+                <i class="fa-solid fa-compass-drafting text-yellow"></i> <strong>Ciencia i Desarrollo:</strong> 
+                <span data-i18n="topBannerNotice">Pensamiento, acción y divulgación en tecnología, desarrollo y territorios. Evidencia abierta para la toma de decisiones.</span>
             </div>
 
             <!-- DERECHA BARRA SUPERIOR: REDES SOCIALES + SELECTOR DE IDIOMA (ES/EN) + BOTÓN ADMIN -->
@@ -62,19 +62,15 @@
     <!-- NAVEGACIÓN PRINCIPAL DESPEJADA Y COMPACTA -->
     <header class="main-header">
         <div class="container header-container">
-            <div class="brand-logo" onclick="switchTab('inicio')">
-                <img src="assets/logo_nodo_territorio.svg" class="brand-logo-img" alt="Ciencia i Territorio Logo">
+            <div class="brand-logo" onclick="switchTab('inicio')" style="cursor:pointer;" title="Ir al Inicio">
                 <div class="brand-text">
-                    <span class="brand-title">CIENCIA <span class="brand-accent">i</span> TERRITORIO</span>
-                    <span class="brand-sub">Soberanía & Justicia Ambiental</span>
+                    <span class="brand-title">CIENCIA <span class="brand-accent">i</span> DESARROLLO</span>
+                    <span class="brand-sub">Tecnología, Desarrollo y Territorios</span>
                 </div>
             </div>
 
-            <!-- MENÚ DE PESTAÑAS PRINCIPAL DESPEJADO Y PROPORCIONADO (7 PESTAÑAS) -->
+            <!-- MENÚ DE PESTAÑAS PRINCIPAL -->
             <nav class="nav-menu">
-                <button class="nav-link active" data-tab="inicio" onclick="switchTab('inicio')">
-                    <i class="fa-solid fa-compass"></i> <span data-i18n="navInicio">Inicio</span>
-                </button>
 
                 <!-- DROPDOWN COMPACTO DE PUBLICACIONES -->
                 <div class="nav-dropdown" id="navDropdownPublicaciones">
@@ -110,7 +106,7 @@
                     <i class="fa-solid fa-briefcase"></i> <span data-i18n="navServicios">Servicios</span>
                 </button>
                 <button class="nav-link" data-tab="somos" onclick="switchTab('somos')">
-                    <i class="fa-solid fa-feather-pointed"></i> <span data-i18n="navSomos">Editorial</span>
+                    <i class="fa-solid fa-diagram-project"></i> <span data-i18n="navSomos">Proyecto</span>
                 </button>
             </nav>
 
@@ -137,50 +133,64 @@
                 <div class="container hero-container">
                     <div class="hero-editorial-box">
                         <div class="hero-split-layout">
-                            <!-- LEFT: Subtle Isotype Logo -->
-                            <div class="hero-logo-side">
-                                <img src="assets/logo_isotype.svg" class="hero-isotype-subtle" alt="Ciencia i Territorio Isotipo">
-                            </div>
-
-                            <!-- RIGHT: Presentation Text -->
-                            <div class="hero-text-side">
+                            <!-- RIGHT: Presentation Text (Full Focus) -->
+                            <div class="hero-text-side" style="grid-column: 1 / -1;">
                                 <div class="natgeo-badge-category">
-                                    <span class="yellow-box"></span> <span data-i18n="heroBadge">HISTORIA DE PORTADA • CIENCIA & TERRITORIOS</span>
+                                    <span class="yellow-box"></span> <span data-i18n="heroBadge">PENSAMIENTO • ACCIÓN • DIVULGACIÓN</span>
                                 </div>
-                                <h1 class="hero-title" data-i18n="heroTitle">Conocimiento Libre para la Emancipación de los Territorios</h1>
+                                <h1 class="hero-title" data-i18n="heroTitle">Tecnología, Desarrollo y Territorios con la Ciencia como Medio</h1>
                                 <p class="hero-subtitle" data-i18n="heroSubtitle">
-                                    Investigación científica rigurosa, ecología política y comunicación popular al servicio de las comunidades. Transformamos la información técnica en decisiones transformadoras para la humanidad.
+                                    Un espacio interdisciplinario de centro de pensamiento, incubadora de proyectos cooperativos y divulgación basada en evidencia abierta para fortalecer la toma de decisiones junto a comunidades, municipios, universidades y empresas.
                                 </p>
 
                                 <div class="hero-cta-group">
                                     <button class="btn-primary-natgeo" onclick="switchTab('somos')">
-                                        <i class="fa-solid fa-users"></i> <span data-i18n="btnHeroTeam">Conocer al Equipo (Somos)</span>
+                                        <i class="fa-solid fa-diagram-project"></i> <span data-i18n="btnHeroTeam">Ver Proyecto y Comisiones</span>
                                     </button>
-                                    <button class="btn-secondary-natgeo" onclick="switchTab('ciborg')">
-                                        <i class="fa-solid fa-microchip"></i> <span data-i18n="btnHeroCiborg">Explorar "La Mente del Cíborg"</span>
-                                    </button>
+                                    <a href="http://localhost:5173" target="_blank" rel="noopener" class="btn-secondary-natgeo" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem;">
+                                        <i class="fa-solid fa-flask"></i> <span>Abrir Hombros Lab</span>
+                                    </a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="thinkers-quote-banner text-left mt-4">
-                        <div class="thinker-card">
-                            <div class="thinker-avatar" style="background:var(--natgeo-yellow); color:#000; font-size:1.1rem;"><i class="fa-solid fa-graduation-cap"></i></div>
-                            <div class="thinker-info">
-                                <h4>Paulo Freire <span style="font-size:0.75rem; color:#64748b; font-family:var(--font-ui); font-weight:600;">• Pedagogía Crítica</span></h4>
-                                <p class="quote-text" data-i18n="freireQuote">"La educación no cambia al mundo: cambia a las personas que van a cambiar el mundo. La ciencia debe ser un diálogo popular de saberes."</p>
+                    <!-- TRES COMISIONES DE TRABAJO EN PORTADA -->
+                    <div class="commissions-grid mt-4">
+                        <div class="commission-card">
+                            <div>
+                                <span class="badge-tag cyan-tag mb-1"><i class="fa-solid fa-brain"></i> COMISIÓN 1 • PENSAMIENTO</span>
+                                <h3>Think Tank &amp; Modelación</h3>
+                                <p>Diagnóstico territorial, análisis de datos, políticas públicas locales y modelación cuantitativa aplicada a cuencas y comunas.</p>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:0.5rem; border-top:1px solid rgba(148,163,184,0.2); padding-top:0.85rem;">
+                                <span style="font-size:0.78rem; color:#94a3b8; font-weight:700; text-transform:uppercase;">Proyecto Activo</span>
+                                <a href="http://localhost:5173" target="_blank" rel="noopener" class="btn-primary-natgeo" style="text-decoration:none; justify-content:center; padding:0.55rem 0.9rem; font-size:0.85rem;">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Ir a Hombros Lab
+                                </a>
                             </div>
                         </div>
 
-                        <div class="divider-line"></div>
-
-                        <div class="thinker-card">
-                            <div class="thinker-avatar" style="background:#0284c7; color:#fff; font-size:1.1rem;"><i class="fa-solid fa-unlock-keyhole"></i></div>
-                            <div class="thinker-info">
-                                <h4>Alexandra Elbakyan <span style="font-size:0.75rem; color:#64748b; font-family:var(--font-ui); font-weight:600;">• Sci-Hub & Ciencia Abierta</span></h4>
-                                <p class="quote-text" data-i18n="elbakyanQuote">"El conocimiento científico es un bien común acumulado por la especie humana. No debe existir propiedad ni barreras comerciales sobre él."</p>
+                        <div class="commission-card" style="border-top-color:#22c55e;">
+                            <div>
+                                <span class="badge-tag green-tag mb-1"><i class="fa-solid fa-gears"></i> COMISIÓN 2 • ACCIÓN</span>
+                                <h3>Incubadora &amp; Cooperativismo</h3>
+                                <p>Diseño de modelos productivos regenerativos, gestión cooperativa, infraestructura y alternativas económicas viables en terreno.</p>
                             </div>
+                            <button type="button" class="btn-secondary-natgeo" onclick="switchTab('somos')" style="justify-content:center; padding:0.55rem 0.9rem; font-size:0.85rem;">
+                                <i class="fa-solid fa-seedling"></i> Ver Pilotos en Proyecto
+                            </button>
+                        </div>
+
+                        <div class="commission-card" style="border-top-color:#38bdf8;">
+                            <div>
+                                <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-newspaper"></i> COMISIÓN 3 • DIVULGACIÓN</span>
+                                <h3>Medio &amp; Evidencia Abierta</h3>
+                                <p>Reportajes, entrevistas y visualización de datos para poner información técnica rigurosa al alcance del público e instituciones.</p>
+                            </div>
+                            <button type="button" class="btn-secondary-natgeo" onclick="switchTab('blog')" style="justify-content:center; padding:0.55rem 0.9rem; font-size:0.85rem;">
+                                <i class="fa-solid fa-book-open"></i> Explorar Publicaciones
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -191,12 +201,12 @@
                 <div class="container">
                     <div class="section-header-flex">
                         <div>
-                            <span class="sub-label"><i class="fa-solid fa-users text-yellow"></i> SOMOS</span>
-                            <h2 class="section-heading" data-i18n="homeTeamTitle">El Equipo Detrás de Ciencia i Territorio</h2>
+                            <span class="sub-label"><i class="fa-solid fa-users text-yellow"></i> EQUIPO &amp; PROPUESTA</span>
+                            <h2 class="section-heading" data-i18n="homeTeamTitle">El Equipo Detrás de Ciencia i Desarrollo</h2>
                         </div>
-                        <button class="btn-text-link" onclick="switchTab('somos')">Ver perfiles <i class="fa-solid fa-arrow-right"></i></button>
+                        <button class="btn-text-link" onclick="switchTab('somos')">Ver proyecto y comisiones <i class="fa-solid fa-arrow-right"></i></button>
                     </div>
-                    <div class="grid-3-cards" id="homeTeamGrid"></div>
+                    <div class="team-grid-compact" id="homeTeamGrid"></div>
                 </div>
             </div>
 
@@ -244,9 +254,9 @@
                     <div class="cta-territorial-banner">
                         <div class="cta-header-wrap">
                             <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-bullhorn"></i> CONVOCATORIA ABIERTA</span>
-                            <h2 class="cta-title">¡Súmate a la Red Territorial de Ciencia Comunitaria!</h2>
+                            <h2 class="cta-title">¡Súmate a la Red de Ciencia i Desarrollo!</h2>
                             <p class="cta-subtitle">
-                                Ciencia i Territorio es una plataforma viva construida desde los saberes locales, la investigación rigurosa y la justicia ambiental. Existen tres caminos concretos para que participes y transformes tu realidad:
+                                Ciencia i Desarrollo articula investigación aplicada, incubación cooperativa y divulgación rigurosa junto a comunidades, universidades, municipios y empresas:
                             </p>
                         </div>
 
@@ -432,19 +442,96 @@
             </div>
         </section>
 
-        <!-- ================= PESTAÑA 7: EDITORIAL (CONSEJO EDITORIAL & MANIFIESTO) ================= -->
+        <!-- ================= PESTAÑA 7: PROYECTO (COMISIONES & EQUIPO PROPUESTO) ================= -->
         <section id="tab-somos" class="tab-pane">
             <div class="section-header-banner">
                 <div class="container">
-                    <span class="badge-tag yellow-tag">CONSEJO EDITORIAL & MANIFIESTO</span>
-                    <h1 class="page-header-title" data-i18n="somosHeaderTitle">Editorial Ciencia i Territorio</h1>
-                    <p class="page-header-desc" data-i18n="somosHeaderDesc">Un equipo interdisciplinario de comunicadores, historiadores y geofísicos al servicio de la soberanía del conocimiento.</p>
+                    <span class="badge-tag yellow-tag">PROYECTO • PENSAMIENTO, ACCIÓN Y DIVULGACIÓN</span>
+                    <h1 class="page-header-title" data-i18n="somosHeaderTitle">Proyecto Ciencia i Desarrollo</h1>
+                    <p class="page-header-desc" data-i18n="somosHeaderDesc">Espacio interdisciplinario de pensamiento, incubación cooperativa y divulgación basada en evidencia para el desarrollo de los territorios.</p>
                 </div>
             </div>
 
             <div class="section-padding">
                 <div class="container">
-                    <div class="grid-3-cards mb-4" id="teamMembersGrid"></div>
+                    <!-- AVISO DE PROPUESTA EN CONFORMACIÓN -->
+                    <div class="proposal-banner">
+                        <i class="fa-solid fa-circle-info text-yellow" style="font-size:1.3rem; margin-top:0.15rem;"></i>
+                        <div>
+                            <strong style="color:#ffffff; display:block; margin-bottom:0.25rem;">Documento de Propuesta en Conformación</strong>
+                            <span style="font-size:0.92rem; line-height:1.5;">
+                                La estructura de comisiones, pilotos y equipo presentada a continuación corresponde a una <strong>propuesta organizativa inicial</strong> para articular el espacio <em>Ciencia i Desarrollo</em>, sujeta a validación en conversaciones 1 a 1 y abierta a nuevas incorporaciones en cada comisión.
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- MISIÓN Y VISIÓN -->
+                    <div class="grid-2-cards mb-4" style="gap:1.5rem;">
+                        <div class="commission-card" style="border-top-color:#facc15;">
+                            <div>
+                                <span class="badge-tag yellow-tag mb-1">MISIÓN (BORRADOR)</span>
+                                <h3>Propósito</h3>
+                                <p>Diseñar, incubar y comunicar soluciones técnicas, económicas y organizacionales basadas en evidencia para fortalecer la sostenibilidad, productividad y autonomía de los territorios, articulando conocimiento científico, gestión cooperativa e innovación aplicada.</p>
+                            </div>
+                        </div>
+                        <div class="commission-card" style="border-top-color:#38bdf8;">
+                            <div>
+                                <span class="badge-tag cyan-tag mb-1">VISIÓN (BORRADOR)</span>
+                                <h3>Horizonte</h3>
+                                <p>Consolidarse como un referente técnico y territorial reconocido por transformar diagnósticos rigurosos en proyectos viables y medibles, impulsando modelos de desarrollo regenerativo y cooperativo respaldados por información abierta y alianzas con universidades, municipios y empresas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 COMISIONES DE TRABAJO -->
+                    <div class="section-header mb-2">
+                        <span class="sub-label"><i class="fa-solid fa-layer-group text-yellow"></i> ESTRUCTURA OPERATIVA</span>
+                        <h2 class="section-heading">Las 3 Comisiones de Trabajo y Pilotos</h2>
+                    </div>
+
+                    <div class="commissions-grid">
+                        <div class="commission-card">
+                            <div>
+                                <span class="badge-tag cyan-tag mb-1"><i class="fa-solid fa-brain"></i> COMISIÓN 1</span>
+                                <h3>Pensamiento</h3>
+                                <p><strong>Foco:</strong> Diagnóstico territorial, análisis de datos, políticas públicas locales y modelación cuantitativa.</p>
+                                <p style="margin-top:0.5rem;"><strong>Piloto (60–90 días):</strong> <em>Radiografía Territorial Aplicada</em> — aplicar la matriz de capacidad portante y variables socio-ambientales/económicas en 1 comuna o cuenca real para generar un <em>Policy Brief</em>.</p>
+                            </div>
+                            <div style="border-top:1px solid rgba(148,163,184,0.2); padding-top:0.9rem;">
+                                <span style="font-size:0.78rem; color:#94a3b8; display:block; margin-bottom:0.45rem;">Proyecto integrado en esta comisión:</span>
+                                <a href="http://localhost:5173" target="_blank" rel="noopener" class="btn-primary-natgeo" style="text-decoration:none; width:100%; justify-content:center;">
+                                    <i class="fa-solid fa-flask"></i> Acceder a Hombros Lab
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="commission-card" style="border-top-color:#22c55e;">
+                            <div>
+                                <span class="badge-tag green-tag mb-1"><i class="fa-solid fa-gears"></i> COMISIÓN 2</span>
+                                <h3>Acción</h3>
+                                <p><strong>Foco:</strong> Incubadora de proyectos, cooperativismo, infraestructura y economía regenerativa.</p>
+                                <p style="margin-top:0.5rem;"><strong>Piloto (60–90 días):</strong> <em>Modelo Productivo Cooperativo Post-Forestal</em> — estructurar una alternativa económica viable para familias afectadas por el modelo forestal, lista para postular a fondos o alianzas.</p>
+                            </div>
+                            <span style="font-size:0.8rem; color:#86efac; border-top:1px solid rgba(148,163,184,0.2); padding-top:0.75rem;">Entregable: Perfil técnico-económico de proyecto incubado</span>
+                        </div>
+
+                        <div class="commission-card" style="border-top-color:#38bdf8;">
+                            <div>
+                                <span class="badge-tag yellow-tag mb-1"><i class="fa-solid fa-newspaper"></i> COMISIÓN 3</span>
+                                <h3>Divulgación</h3>
+                                <p><strong>Foco:</strong> Medio de comunicación basado en evidencia, datos abiertos, entrevistas y diseño editorial.</p>
+                                <p style="margin-top:0.5rem;"><strong>Piloto (60–90 días):</strong> <em>Dossier N°1: Tecnología, Desarrollo y Territorios</em> — relanzamiento editorial conectando los hallazgos de Pensamiento, los casos de Acción y entrevistas técnicas.</p>
+                            </div>
+                            <span style="font-size:0.8rem; color:#bae6fd; border-top:1px solid rgba(148,163,184,0.2); padding-top:0.75rem;">Entregable: Dossier multimedia + actualización de plataforma</span>
+                        </div>
+                    </div>
+
+                    <!-- INTEGRANTES PROPUESTOS -->
+                    <div class="section-header mb-2">
+                        <span class="sub-label"><i class="fa-solid fa-users text-yellow"></i> EQUIPO PROPUESTO</span>
+                        <h2 class="section-heading">Integrantes por Comisión (Propuesta Inicial)</h2>
+                    </div>
+                    <div class="team-grid-compact mb-4" id="teamMembersGrid"></div>
                 </div>
             </div>
         </section>
