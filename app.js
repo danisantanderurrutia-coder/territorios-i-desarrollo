@@ -197,7 +197,7 @@ const teamMembers = [
         id: 'team-4',
         name: 'Maicol',
         initials: 'MC',
-        role: { es: 'Diseño Visual & Identidad (Comisión Divulgación)', en: 'Visual Design & Identity (Outreach)' },
+        role: { es: 'Diseño Visual & Identidad Editorial', en: 'Visual Design & Editorial Identity' },
         location: 'Chile',
         linkedin: '',
         img: '',
@@ -206,8 +206,8 @@ const teamMembers = [
             en: 'Graphic design, visual identity, and editorial layout for Territorios i Desarrollo.'
         },
         fullBio: {
-            es: `<p>Responsable de la línea visual, diagramación editorial y piezas gráficas para la Comisión de Divulgación de <em>Territorios i Desarrollo</em>.</p>`,
-            en: `<p>Responsible for visual identity and editorial design within the Outreach Commission of <em>Territorios i Desarrollo</em>.</p>`
+            es: `<p>Responsable de la línea visual, diagramación editorial y piezas gráficas de divulgación en <em>Territorios i Desarrollo</em>.</p>`,
+            en: `<p>Responsible for visual identity, editorial layout, and outreach graphics at <em>Territorios i Desarrollo</em>.</p>`
         },
         works: []
     },
@@ -215,7 +215,7 @@ const teamMembers = [
         id: 'team-5',
         name: 'Benja',
         initials: 'BJ',
-        role: { es: 'Ing. Info & Control de Gestión • Cooperativas (Pensamiento / Acción)', en: 'Mgmt Control Eng. • Cooperatives' },
+        role: { es: 'Ing. Info & Control de Gestión • Cooperativas', en: 'Mgmt Control Eng. • Cooperatives' },
         location: 'Chile',
         linkedin: '',
         img: '',
@@ -233,7 +233,7 @@ const teamMembers = [
         id: 'team-6',
         name: 'Silvana',
         initials: 'SL',
-        role: { es: 'Psicóloga • Red Superación Modelo Forestal (Acción)', en: 'Psychologist • Post-Forestry Alternatives' },
+        role: { es: 'Psicóloga • Transición Post-Forestal', en: 'Psychologist • Post-Forestry Alternatives' },
         location: 'Chile',
         linkedin: '',
         img: '',
@@ -251,7 +251,7 @@ const teamMembers = [
         id: 'team-7',
         name: 'Cecilia',
         initials: 'CC',
-        role: { es: 'Ingeniera en Construcción • Cooperativismo (Acción)', en: 'Construction Engineer • Cooperatives' },
+        role: { es: 'Ingeniera en Construcción • Cooperativismo', en: 'Construction Engineer • Cooperatives' },
         location: 'Chile',
         linkedin: '',
         img: '',
@@ -269,7 +269,7 @@ const teamMembers = [
         id: 'team-8',
         name: 'Rafael',
         initials: 'RF',
-        role: { es: 'Sociólogo • Gestión Municipal Renca (Pensamiento)', en: 'Sociologist • Municipal Governance' },
+        role: { es: 'Sociólogo • Gestión Municipal y Territorial', en: 'Sociologist • Municipal Governance' },
         location: 'Renca, Santiago, Chile',
         linkedin: '',
         img: '',
@@ -278,7 +278,7 @@ const teamMembers = [
             en: 'Sociologist in the Municipality of Renca security team; territorial and institutional analysis.'
         },
         fullBio: {
-            es: `<p>Sociólogo con experiencia en gestión pública local y seguridad territorial en la Municipalidad de Renca, aportando análisis institucional y social para la Comisión de Pensamiento.</p>`,
+            es: `<p>Sociólogo con experiencia en gestión pública local y seguridad territorial en la Municipalidad de Renca, aportando análisis institucional y social para proyectos territoriales.</p>`,
             en: `<p>Sociologist with experience in local public management and territorial security in the Municipality of Renca.</p>`
         },
         works: []
