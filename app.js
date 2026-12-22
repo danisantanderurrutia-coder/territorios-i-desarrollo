@@ -194,24 +194,6 @@ const teamMembers = [
         ]
     },
     {
-        id: 'team-4',
-        name: 'Maicol',
-        initials: 'MC',
-        role: { es: 'Diseño Visual & Identidad Editorial', en: 'Visual Design & Editorial Identity' },
-        location: 'Chile',
-        linkedin: '',
-        img: '',
-        shortBio: {
-            es: 'Encargado de diseño gráfico, identidad visual y piezas editoriales para Territorios i Desarrollo.',
-            en: 'Graphic design, visual identity, and editorial layout for Territorios i Desarrollo.'
-        },
-        fullBio: {
-            es: `<p>Responsable de la línea visual, diagramación editorial y piezas gráficas de divulgación en <em>Territorios i Desarrollo</em>.</p>`,
-            en: `<p>Responsible for visual identity, editorial layout, and outreach graphics at <em>Territorios i Desarrollo</em>.</p>`
-        },
-        works: []
-    },
-    {
         id: 'team-5',
         name: 'Benja',
         initials: 'BJ',
@@ -262,24 +244,6 @@ const teamMembers = [
         fullBio: {
             es: `<p>Ingeniera en construcción orientada al diseño de infraestructura sostenible y modelos de trabajo cooperativo para proyectos territoriales.</p>`,
             en: `<p>Construction engineer focused on sustainable infrastructure and cooperative work models.</p>`
-        },
-        works: []
-    },
-    {
-        id: 'team-8',
-        name: 'Rafael',
-        initials: 'RF',
-        role: { es: 'Sociólogo • Gestión Municipal y Territorial', en: 'Sociologist • Municipal Governance' },
-        location: 'Renca, Santiago, Chile',
-        linkedin: '',
-        img: '',
-        shortBio: {
-            es: 'Sociólogo integrante del equipo de seguridad de la Municipalidad de Renca; análisis territorial e institucional.',
-            en: 'Sociologist in the Municipality of Renca security team; territorial and institutional analysis.'
-        },
-        fullBio: {
-            es: `<p>Sociólogo con experiencia en gestión pública local y seguridad territorial en la Municipalidad de Renca, aportando análisis institucional y social para proyectos territoriales.</p>`,
-            en: `<p>Sociologist with experience in local public management and territorial security in the Municipality of Renca.</p>`
         },
         works: []
     }
